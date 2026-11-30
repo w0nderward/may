@@ -367,6 +367,69 @@
     {% endif %}
 </div>
 
+<!-- Safety Recalls (US, NHTSA) -->
+{% if vehicle.make and vehicle.model and vehicle.year and (current_user.currency == 'USD' or vehicle.recalls_checked_at) %}
+{% set open_recalls = vehicle.open_recalls() %}
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg mb-8" id="recalls" data-recalls-section>
+    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 {{ 'text-red-500' if open_recalls else 'text-green-500' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Safety Recalls') }}</h2>
+            {% if open_recalls %}
+            <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">{{ open_recalls|length }} {{ _('open') }}</span>
+            {% endif %}
+        </div>
+        {% if can_write('vehicles') %}
+        <form method="POST" action="{{ url_for('vehicles.check_recalls', vehicle_id=vehicle.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="inline-flex items-center px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                {{ _('Check now') }}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="px-6 py-4 space-y-4">
+        {% if not vehicle.recalls_checked_at %}
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('Not checked yet. "Check now" looks up %(year)s %(make)s %(model)s in the NHTSA recall database.', year=vehicle.year, make=vehicle.make, model=vehicle.model) }}</p>
+        {% elif not open_recalls %}
+        <p class="text-sm text-green-700 dark:text-green-400">{{ _('No open recalls for %(year)s %(make)s %(model)s.', year=vehicle.year, make=vehicle.make, model=vehicle.model) }}</p>
+        {% endif %}
+        {% for r in open_recalls %}
+        <div class="rounded-lg border {{ 'border-red-400 bg-red-50 dark:bg-red-900/30' if r.park_it or r.park_outside else 'border-gray-200 dark:border-gray-700' }} p-4">
+            {% if r.park_it %}<p class="mb-2 text-sm font-bold text-red-700 dark:text-red-300">{{ _('Do not drive: NHTSA advises parking this vehicle until it is repaired.') }}</p>
+            {% elif r.park_outside %}<p class="mb-2 text-sm font-bold text-red-700 dark:text-red-300">{{ _('Fire risk: NHTSA advises parking outside, away from buildings, until repaired.') }}</p>{% endif %}
+            <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                    <p class="text-sm font-medium text-gray-900 dark:text-white">{{ r.component or _('Recall') }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        <a href="{{ r.url }}" target="_blank" rel="noopener" class="text-primary-600 hover:underline">{{ r.campaign }}</a>
+                        {% if r.report_date %} · {{ r.report_date|format_date }}{% endif %}
+                    </p>
+                </div>
+                {% if can_write('vehicles') %}
+                <form method="POST" action="{{ url_for('vehicles.dismiss_recall', vehicle_id=vehicle.id, recall_id=r.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 underline">{{ _('Mark as fixed / not applicable') }}</button>
+                </form>
+                {% endif %}
+            </div>
+            <details class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+                <summary class="cursor-pointer text-primary-600 dark:text-primary-400">{{ _('Details') }}</summary>
+                {% if r.summary %}<p class="mt-2"><strong>{{ _('Problem') }}:</strong> {{ r.summary }}</p>{% endif %}
+                {% if r.consequence %}<p class="mt-2"><strong>{{ _('Risk') }}:</strong> {{ r.consequence }}</p>{% endif %}
+                {% if r.remedy %}<p class="mt-2"><strong>{{ _('Remedy') }}:</strong> {{ r.remedy }}</p>{% endif %}
+            </details>
+        </div>
+        {% endfor %}
+        {% if vehicle.recalls_checked_at %}
+        <p class="text-xs text-gray-400">{{ _('Last checked') }}: {{ vehicle.recalls_checked_at|format_date }} · {{ _('Recalls are matched by make, model and year; enter your VIN at nhtsa.gov/recalls to confirm one applies to your car.') }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
 <!-- DVLA Status Section (UK Vehicles) -->
 {% if vehicle.registration and dvla_configured %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg mb-8" id="dvla-section">

@@ -25,6 +25,25 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   installed app icon (long-press on Android / desktop).
 - Quick Fuel Entry opens the decimal keypad on phones and puts the cursor in
   the first field.
+- **Scan receipt** on Quick Fuel Entry: take a photo of the pump receipt and
+  the gallons, price and total are filled in. OCR runs on your own server
+  (Tesseract, now in the image) and the photo is attached to the fill-up.
+- **Same as last time** on Quick Fuel Entry copies the station, fuel, grade
+  and full-tank setting from the vehicle's previous fill-up.
+- **Nearest station**: Quick Fuel Entry picks the closest saved station from
+  your phone's location. Stations get an "I'm at this station" button to save
+  their location. The Permissions-Policy header now allows geolocation for
+  May's own pages.
+- **NHTSA safety recalls** (US): a Safety Recalls section on each vehicle
+  with "Check now", an optional daily check for all vehicles, and
+  notifications for new recalls (urgent "park it" recalls flagged).
+- **VIN lookup** (US): fills in make, model, year and fuel from NHTSA vPIC on
+  the vehicle form.
+- **Average price comparison** (US): with a free EIA API key, Quick Fuel Entry
+  shows your area's weekly average and each fill-up says how far above or
+  below it you paid. Set up under Settings → Integrations → US Services.
+- **Fuel economy alerts**: a notification when a full tank is noticeably worse
+  than the vehicle's usual (15% by default; Settings → Notifications).
 
 ## [0.47.2] - 2026-11-29
 

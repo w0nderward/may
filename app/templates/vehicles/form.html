@@ -136,10 +136,40 @@
 
                 <div>
                     <label for="vin" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('VIN') }}</label>
+                    <div class="mt-1 flex gap-2">
                     <input type="text" name="vin" id="vin"
                            value="{{ vehicle.vin if vehicle else '' }}"
                            placeholder="{{ _('Vehicle Identification Number') }}"
-                           class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                           autocapitalize="characters" maxlength="17"
+                           class="block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <button type="button" id="vin-lookup" data-vin-lookup
+                            class="shrink-0 px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                        {{ _('Look up') }}
+                    </button>
+                    </div>
+                    <p id="vin-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400" aria-live="polite">{{ _('US vehicles: fills in make, model, year and fuel from NHTSA.') }}</p>
+                    <script>
+                    document.getElementById('vin-lookup').addEventListener('click', function () {
+                        const status = document.getElementById('vin-status');
+                        const vin = document.getElementById('vin').value.trim();
+                        status.textContent = {{ _('Looking up…')|tojson }};
+                        fetch({{ url_for('vehicles.vin_lookup')|tojson }} + '?vin=' + encodeURIComponent(vin), {credentials: 'same-origin'})
+                            .then(function (r) { return r.json(); })
+                            .then(function (d) {
+                                if (d.error) { status.textContent = d.error; return; }
+                                const set = function (id, v) { const el = document.getElementById(id); if (el && v != null && v !== '') el.value = v; };
+                                set('vin', d.vin); set('make', d.make); set('model', d.model); set('year', d.year);
+                                const fuel = document.getElementById('fuel_type');
+                                if (fuel && d.fuel_type && fuel.querySelector('option[value="' + d.fuel_type + '"]')) {
+                                    fuel.value = d.fuel_type; fuel.dispatchEvent(new Event('change'));
+                                }
+                                const name = document.getElementById('name');
+                                if (name && !name.value && d.make) name.value = [d.year, d.make, d.model].filter(Boolean).join(' ');
+                                status.textContent = [d.year, d.make, d.model, d.trim, d.engine].filter(Boolean).join(' · ');
+                            })
+                            .catch(function () { status.textContent = {{ _('The NHTSA VIN service could not be reached.')|tojson }}; });
+                    });
+                    </script>
                 </div>
             </div>
         </div>

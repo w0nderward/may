@@ -163,6 +163,8 @@ class User(UserMixin, db.Model):
     show_quick_entry = db.Column(db.Boolean, default=False)  # Show quick entry button in navbar
     # Floating "log fuel" button on phones; on unless switched off
     show_quick_fab = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
+    # Alert when a full tank's economy is this % worse than usual; 0 = off
+    economy_alert_threshold = db.Column(db.Integer, default=15, nullable=False, server_default='15')
 
     # Relationships
     owned_vehicles = db.relationship('Vehicle', backref='owner', lazy='dynamic',
@@ -323,6 +325,9 @@ class Vehicle(db.Model):
     tessie_battery_range = db.Column(db.Float)  # Last fetched range in km
     tessie_last_updated = db.Column(db.DateTime)  # When Tessie data was last fetched
 
+    # NHTSA safety recalls (US): when this vehicle was last checked
+    recalls_checked_at = db.Column(db.DateTime)
+
     # Annual mileage tracking
     annual_mileage_limit = db.Column(db.Float, nullable=True)
     annual_mileage_start_date = db.Column(db.Date, nullable=True)
@@ -346,6 +351,12 @@ class Vehicle(db.Model):
                             cascade='all, delete-orphan')
     charging_sessions = db.relationship('ChargingSession', backref='vehicle', lazy='dynamic',
                                         cascade='all, delete-orphan')
+    recalls = db.relationship('VehicleRecall', backref='vehicle', lazy='dynamic',
+                              cascade='all, delete-orphan')
+
+    def open_recalls(self):
+        return self.recalls.filter_by(dismissed=False).order_by(
+            VehicleRecall.report_date.desc()).all()
 
     def tracks_hours(self):
         """True when this vehicle's readings are engine hours, not distance (#323).
@@ -1448,6 +1459,30 @@ class Reminder(db.Model):
             'days_until_due': self.days_until_due(),
             'created_at': self.created_at.isoformat() if self.created_at else None
         }
+
+
+class VehicleRecall(db.Model):
+    """A US safety recall (NHTSA) that applies to a vehicle's make/model/year."""
+    __tablename__ = 'vehicle_recalls'
+    __table_args__ = (db.UniqueConstraint('vehicle_id', 'campaign', name='uq_vehicle_recall_campaign'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False, index=True)
+    campaign = db.Column(db.String(20), nullable=False)
+    component = db.Column(db.String(255))
+    summary = db.Column(db.Text)
+    consequence = db.Column(db.Text)
+    remedy = db.Column(db.Text)
+    report_date = db.Column(db.Date)
+    park_it = db.Column(db.Boolean, default=False)
+    park_outside = db.Column(db.Boolean, default=False)
+    first_seen = db.Column(db.DateTime, default=utcnow)
+    dismissed = db.Column(db.Boolean, default=False, nullable=False)
+    dismissed_at = db.Column(db.DateTime)
+
+    @property
+    def url(self):
+        return f'https://www.nhtsa.gov/recalls?nhtsaId={self.campaign}'
 
 
 class AppSettings(db.Model):

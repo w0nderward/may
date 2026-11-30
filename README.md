@@ -38,6 +38,9 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **⛽ Favorite Stations**: Save and quickly select your preferred fuel stations
 - **👥 Multi-User**: Share vehicles between family members or team members
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
+- **🇺🇸 US Services**: VIN lookup and safety recall alerts from NHTSA, and weekly average fuel prices from the EIA
+- **📸 Receipt Scanning**: Photograph a pump receipt and May fills in the fill-up, with OCR running on your own server
+- **📉 Fuel Economy Alerts**: Get notified when a tank is noticeably worse than usual
 - **🔑 Single Sign-On**: Sign in with Authentik or any OpenID Connect provider, with group-based admin and roles ([setup guide](docs/oidc-authentik.md))
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts
 - **📎 Attachment Support**: Upload receipts and documents to fuel logs and expenses

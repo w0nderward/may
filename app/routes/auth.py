@@ -414,6 +414,18 @@ def settings():
             'retailer_count': len(UKFuelPriceService.get_feeds()),
         }
 
+    # US services (NHTSA recalls, EIA prices) for admins
+    us_settings = {}
+    if current_user.is_admin:
+        from app.services import eia_prices, recalls
+        us_settings = {
+            'recalls_enabled': recalls.auto_check_enabled(),
+            'eia_key_saved': eia_prices.is_configured(),
+            'region': AppSettings.get(eia_prices.SETTING_REGION) or 'NUS',
+            'regions': eia_prices.REGIONS,
+            'sample': eia_prices.get_average('petrol', allow_fetch=False),
+        }
+
     # Get registration setting
     registration_enabled = AppSettings.get('registration_enabled', 'true') == 'true'
 
@@ -426,6 +438,7 @@ def settings():
                            dvla_settings=dvla_settings,
                            tessie_settings=tessie_settings,
                            uk_fuel_settings=uk_fuel_settings,
+                           us_settings=us_settings,
                            app_version=DISPLAY_VERSION,
                            release_channel=RELEASE_CHANNEL,
                            github_repo=GITHUB_REPO,
@@ -462,6 +475,9 @@ def notifications():
     elif request.form.get('ntfy_token', '').strip():
         current_user.ntfy_token = request.form.get('ntfy_token').strip()
     current_user.pushover_user_key = request.form.get('pushover_user_key') or None
+    threshold = request.form.get('economy_alert_threshold', type=int)
+    if threshold is not None and 0 <= threshold <= 100:
+        current_user.economy_alert_threshold = threshold
     db.session.commit()
     flash(_('Notification preferences updated'), 'success')
     return redirect(url_for('auth.settings') + '#notifications')
@@ -596,6 +612,38 @@ def dvla_settings():
 
     flash(_('DVLA settings updated'), 'success')
     return redirect(url_for('auth.settings') + '#services-dvla')
+
+
+@bp.route('/us-services-settings', methods=['POST'])
+@login_required
+@admin_required
+def us_services_settings():
+    """NHTSA recall checks and EIA price comparison (admin only)."""
+    from app.services import eia_prices, recalls
+    AppSettings.set(recalls.SETTING_ENABLED, 'true' if request.form.get('recalls_enabled') else 'false')
+
+    region = request.form.get('eia_region') or 'NUS'
+    if region not in eia_prices.REGION_NAMES:
+        region = 'NUS'
+    old_region = AppSettings.get(eia_prices.SETTING_REGION)
+    AppSettings.set(eia_prices.SETTING_REGION, region)
+
+    new_key = (request.form.get('eia_api_key') or '').strip()
+    if request.form.get('clear_eia_key'):
+        AppSettings.set(eia_prices.SETTING_KEY, '')
+    elif new_key:
+        try:
+            eia_prices.fetch_latest(new_key, region, 'EPMR')
+        except eia_prices.EIAError as e:
+            flash(_('EIA key not saved: %(error)s', error=str(e)), 'error')
+            return redirect(url_for('auth.settings') + '#services-us-services')
+        AppSettings.set(eia_prices.SETTING_KEY, new_key)
+    if new_key or old_region != region or request.form.get('clear_eia_key'):
+        AppSettings.set(eia_prices.SETTING_CACHE, '{}')
+        eia_prices.get_average('petrol', allow_fetch=True)
+
+    flash(_('US services updated'), 'success')
+    return redirect(url_for('auth.settings') + '#services-us-services')
 
 
 @bp.route('/uk-fuel-settings', methods=['POST'])

@@ -899,6 +899,28 @@
                             {% endif %}
                         </button>
 
+                        <!-- US Services Card (Admin Only): NHTSA recalls + EIA prices -->
+                        <button type="button" onclick="showIntegration('us-services')" data-us-services-card
+                                class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 text-left hover:shadow-md hover:border-primary-300 border-2 border-transparent transition-all">
+                            <div class="flex items-center mb-3">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center">
+                                    <svg class="h-6 w-6 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _('US Services') }}</h3>
+                                    <span class="px-1.5 py-0.5 text-xs font-medium bg-amber-100 text-amber-800 rounded">{{ _('Admin') }}</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('NHTSA safety recalls and EIA average fuel prices') }}</p>
+                            {% if us_settings.recalls_enabled or us_settings.eia_key_saved %}
+                            <span class="mt-3 inline-flex items-center px-2 py-0.5 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 rounded">{{ _('Configured') }}</span>
+                            {% else %}
+                            <span class="mt-3 inline-flex items-center px-2 py-0.5 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded">{{ _('Not configured') }}</span>
+                            {% endif %}
+                        </button>
+
                         <!-- Tessie Card (Admin Only) -->
                         <button type="button" onclick="showIntegration('tessie')"
                                 class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 text-left hover:shadow-md hover:border-primary-300 border-2 border-transparent transition-all">
@@ -1198,6 +1220,65 @@
                     </div>
                 </div>
 
+                <!-- US Services Detail (Admin Only) -->
+                {% if current_user.is_admin %}
+                <div id="integration-us-services" class="integration-detail hidden">
+                    <div class="mb-6">
+                        <button type="button" onclick="hideIntegration()" class="inline-flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 mb-4">
+                            <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            {{ _('Back to Integrations') }}
+                        </button>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 shadow rounded-lg divide-y divide-gray-200 dark:divide-gray-700">
+                        <div class="p-6">
+                            <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('US Services') }}</h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('VIN lookup works without any setup. Recalls and price comparison are configured here.') }}</p>
+                        </div>
+                        <form method="POST" action="{{ url_for('auth.us_services_settings') }}" class="p-6 space-y-6">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" name="recalls_enabled" id="recalls_enabled" {% if us_settings.recalls_enabled %}checked{% endif %}
+                                       class="mt-1 h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-primary-600 focus:ring-primary-500">
+                                <label for="recalls_enabled" class="text-sm text-gray-700 dark:text-gray-300">
+                                    <span class="font-medium">{{ _('Check for NHTSA safety recalls every day') }}</span><br>
+                                    {{ _('Vehicles with a make, model and year are checked once a day, and owners are notified about new recalls. Free, no key needed.') }}
+                                </label>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _('Average fuel prices (EIA)') }}</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    {{ _('Compares what you paid with the weekly average for your area, for accounts that use US dollars.') }}
+                                    <a href="https://www.eia.gov/opendata/register.php" target="_blank" rel="noopener" class="text-primary-600 underline">{{ _('Get a free EIA API key') }}</a>
+                                </p>
+                                <div>
+                                    <label for="eia_api_key" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ _('EIA API Key') }}</label>
+                                    <input type="password" name="eia_api_key" id="eia_api_key" autocomplete="off"
+                                           placeholder="{{ _('Saved, leave blank to keep') if us_settings.eia_key_saved else _('Paste your EIA API key') }}"
+                                           class="w-full rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm">
+                                    {% if us_settings.eia_key_saved %}
+                                    <label class="mt-1 inline-flex items-center gap-2 text-xs text-gray-500"><input type="checkbox" name="clear_eia_key"> {{ _('Remove saved key') }}</label>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <label for="eia_region" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ _('Compare with') }}</label>
+                                    <select name="eia_region" id="eia_region" class="w-full sm:w-72 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm">
+                                        {% for code, label in us_settings.regions %}
+                                        <option value="{{ code }}" {% if code == us_settings.region %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                {% if us_settings.sample %}
+                                <p class="text-sm text-green-700 dark:text-green-400">{{ _('Latest regular gasoline average') }}: ${{ '%.3f'|format(us_settings.sample.price) }}/gal ({{ us_settings.sample.region_name }}, {{ us_settings.sample.period }})</p>
+                                {% endif %}
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-4 py-2 rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">{{ _('Save US Services') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+
                 <!-- Tessie Integration Detail -->
                 <div id="integration-tessie" class="integration-detail hidden">
                     <div class="mb-6">
@@ -1392,6 +1473,18 @@
                                         <option value="7" {% if current_user.reminder_days_before == 7 %}selected{% endif %}>{{ _('1 week before') }}</option>
                                         <option value="14" {% if current_user.reminder_days_before == 14 %}selected{% endif %}>{{ _('2 weeks before') }}</option>
                                         <option value="30" {% if current_user.reminder_days_before == 30 %}selected{% endif %}>{{ _('1 month before') }}</option>
+                                    </select>
+                                </div>
+
+                                <!-- Fuel economy alerts -->
+                                <div>
+                                    <label for="economy_alert_threshold" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Fuel Economy Alerts') }}</label>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">{{ _('Warn me when a full tank is this much worse than my usual economy') }}</p>
+                                    <select name="economy_alert_threshold" id="economy_alert_threshold"
+                                            class="block w-full sm:w-48 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                                        {% for pct in [0, 10, 15, 20, 25, 30] %}
+                                        <option value="{{ pct }}" {% if (current_user.economy_alert_threshold if current_user.economy_alert_threshold is not none else 15) == pct %}selected{% endif %}>{% if pct == 0 %}{{ _('Off') }}{% else %}{{ pct }}% {{ _('worse') }}{% endif %}</option>
+                                        {% endfor %}
                                     </select>
                                 </div>
 

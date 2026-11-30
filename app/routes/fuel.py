@@ -1,7 +1,7 @@
 import os
 import uuid
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app import db
@@ -24,6 +24,49 @@ MAX_PRICE_PER_UNIT = 1_000_000
 MAX_TOTAL_COST = 100_000_000
 
 bp = Blueprint('fuel', __name__, url_prefix='/fuel')
+
+
+def _after_fill_up(log):
+    """Price-vs-average note and economy alert after a fill-up is saved.
+    Neither may ever stop the save, so both are best-effort."""
+    try:
+        from app.services import eia_prices
+        cmp = eia_prices.compare(log.price_per_unit, current_user.volume_unit,
+                                 current_user.currency, log.effective_fuel_type, log.fuel_grade)
+        if cmp:
+            diff = cmp['difference']
+            if abs(diff) < 0.005:
+                flash(_('You paid the %(area)s average (%(avg).3f) for the week of %(period)s.',
+                        area=cmp['region_name'], avg=cmp['average'], period=cmp['period']), 'info')
+            else:
+                flash(_('You paid %(diff).3f %(dir)s the %(area)s average of %(avg).3f (week of %(period)s).',
+                        diff=abs(diff), dir=_('above') if diff > 0 else _('below'),
+                        area=cmp['region_name'], avg=cmp['average'], period=cmp['period']),
+                      'info')
+    except Exception as e:  # pragma: no cover - defensive
+        current_app.logger.warning(f'Price comparison failed: {e}')
+
+    from app.services import economy_alerts
+    drop = economy_alerts.check(log, current_user)
+    if drop:
+        title = economy_alerts.notify(drop, current_user)
+        flash(title + ' ' + _('(usual %(usual)s, this tank %(now)s %(unit)s)',
+                              usual=drop['usual'], now=drop['current'], unit=drop['unit']), 'error')
+
+
+def _save_receipt(file, log):
+    if not file or not file.filename or not allowed_file(file.filename):
+        return
+    filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
+    file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
+    db.session.add(Attachment(
+        filename=filename,
+        original_filename=file.filename,
+        file_type=file.filename.rsplit('.', 1)[1].lower(),
+        fuel_log_id=log.id,
+        description=_('Receipt'),
+    ))
+    db.session.commit()
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf'}
 
@@ -212,6 +255,7 @@ def new():
                 db.session.commit()
 
         flash(_('Fuel log added successfully'), 'success')
+        _after_fill_up(log)
 
         # Redirect back to vehicle page if we came from there (#283)
         if request.form.get('return_to') == 'vehicle':
@@ -577,7 +621,9 @@ def quick():
             station.increment_usage()
             db.session.commit()
 
+        _save_receipt(request.files.get('receipt'), log)
         flash(_('Fuel log added!'), 'success')
+        _after_fill_up(log)
 
         # Return to quick entry or vehicle page based on preference
         if request.form.get('add_another'):
@@ -598,6 +644,16 @@ def quick():
     last_odometer = vehicle.get_last_odometer()
     last_prices = {v.id: get_last_fuel_price(v, current_user.id) for v in vehicles}
     last_price = last_prices[vehicle.id]
+    last_fills = {v.id: _last_fill_summary(v) for v in vehicles}
+
+    from app.services import eia_prices, receipt_ocr
+    averages = {}
+    for v in vehicles:
+        cmp = eia_prices.compare(0.0, current_user.volume_unit, current_user.currency,
+                                 v.get_primary_fuel_type(), allow_fetch=False)
+        if cmp:
+            averages[v.id] = {'average': cmp['average'], 'area': cmp['region_name'],
+                              'period': cmp['period']}
 
     return render_template('fuel/quick.html',
                            vehicles=vehicles,
@@ -605,4 +661,45 @@ def quick():
                            selected_vehicle_id=selected_vehicle_id,
                            last_odometer=last_odometer,
                            last_price=last_price,
-                           last_prices=last_prices)
+                           last_prices=last_prices,
+                           last_fills=last_fills,
+                           averages=averages,
+                           scan_available=receipt_ocr.tesseract_available())
+
+
+def _last_fill_summary(vehicle):
+    """What "Same as last time" copies: station, fuel, grade, full tank."""
+    log = vehicle.fuel_logs.order_by(FuelLog.date.desc(), FuelLog.id.desc()).first()
+    if not log:
+        return None
+    station_id = None
+    if log.station:
+        station = FuelStation.query.filter_by(name=log.station).first()
+        station_id = station.id if station else None
+    return {
+        'station': log.station or '',
+        'station_id': station_id,
+        'fuel_type': log.fuel_type or '',
+        'fuel_grade': log.fuel_grade or '',
+        'is_full_tank': bool(log.is_full_tank),
+        'price_per_unit': log.price_per_unit,
+    }
+
+
+@bp.route('/quick/scan', methods=['POST'])
+@login_required
+def scan_receipt():
+    """OCR a receipt photo and return the figures it found as JSON."""
+    from app.services.receipt_ocr import scan_receipt as run_scan, ReceiptScanError
+    file = request.files.get('receipt')
+    if not file:
+        return jsonify({'error': _('No photo was received.')}), 400
+    try:
+        result = run_scan(file.read())
+    except ReceiptScanError as e:
+        return jsonify({'error': str(e)}), 422
+    found = {k: result[k] for k in ('volume', 'price_per_unit', 'total_cost') if k in result}
+    if not found:
+        return jsonify({'error': _('No fuel figures found. Try a straighter, closer photo.'),
+                        'text': result.get('text', '')}), 422
+    return jsonify({**found, 'confidence': result.get('confidence', 'low')})

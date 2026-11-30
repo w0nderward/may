@@ -10,6 +10,8 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     gir1.2-pango-1.0 \
     gir1.2-gdkpixbuf-2.0 \
     gosu \
+    tesseract-ocr \
+    tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first for better caching

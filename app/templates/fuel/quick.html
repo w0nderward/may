@@ -8,8 +8,26 @@
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Fast fuel logging for mobile') }}</p>
     </div>
 
-    <form method="POST" class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-4">
+    <form method="POST" enctype="multipart/form-data" id="quick-fuel-form" class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-4">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="fuel_type" id="fuel_type" value="">
+        <input type="hidden" name="fuel_grade" id="fuel_grade" value="">
+
+        {% if scan_available %}
+        <!-- Receipt scan: photo is read on the server and attached to the fill-up -->
+        <div>
+            <label for="receipt" data-scan-receipt
+                   class="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-gray-700">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>{{ _('Scan receipt') }}</span>
+            </label>
+            <input type="file" name="receipt" id="receipt" accept="image/*" capture="environment" class="sr-only">
+            <p id="scan-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400" aria-live="polite"></p>
+        </div>
+        {% endif %}
         <!-- Vehicle Selection -->
         <div>
             <label for="vehicle_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Vehicle') }}</label>
@@ -22,12 +40,20 @@
                         data-odometer-unit="{{ vehicle.get_reading_unit() }}"
                         data-reading-label="{{ vehicle.get_reading_label() }}"
                         data-uses-tessie="{{ 'true' if vehicle.uses_tessie_odometer() else 'false' }}"
+                        data-last-fill="{{ last_fills[vehicle.id]|tojson|forceescape if last_fills[vehicle.id] else '' }}"
+                        data-avg="{{ averages[vehicle.id]|tojson|forceescape if vehicle.id in averages else '' }}"
                         data-tessie-odometer="{% if vehicle.tessie_last_odometer %}{% if vehicle.get_effective_odometer_unit() == 'mi' %}{{ (vehicle.tessie_last_odometer * 0.621371)|round|int }}{%else%}{{ vehicle.tessie_last_odometer|round|int }}{%endif%}{% endif %}"
                         {% if selected_vehicle_id and selected_vehicle_id|int == vehicle.id %}selected{% endif %}>
                     {{ vehicle.name }}
                 </option>
                 {% endfor %}
             </select>
+            <button type="button" id="same-as-last" data-same-as-last
+                    class="hidden mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                {{ _('Same as last time') }}
+            </button>
+            <p id="same-as-last-note" class="mt-1 text-xs text-gray-500 dark:text-gray-400"></p>
         </div>
 
         <!-- Odometer -->
@@ -72,6 +98,7 @@
                            value="{{ last_price if last_price is not none else '' }}">
                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{{ current_user.currency }}</span>
                 </div>
+                <p id="area-average" class="mt-1 text-xs text-gray-500 dark:text-gray-400"></p>
             </div>
         </div>
         <div>
@@ -93,13 +120,21 @@
 
         <!-- Station (select for saved stations, fallback to free text) -->
         <div>
-            <label for="station" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Station') }}</label>
+            <div class="flex items-center justify-between">
+                <label for="station" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Station') }}</label>
+                <button type="button" id="nearest-station" data-nearest-station
+                        class="hidden inline-flex items-center gap-1 text-xs font-medium text-primary-600 dark:text-primary-400 hover:underline">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    {{ _('Nearest') }}
+                </button>
+            </div>
+            <p id="nearest-note" class="text-xs text-gray-500 dark:text-gray-400"></p>
             {% if stations %}
             <select name="station_id" id="station_id" onchange="updateQuickStationName(this)"
                     class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                 <option value="">{{ _('Select station or enter manually...') }}</option>
                 {% for station in stations %}
-                <option value="{{ station.id }}" data-name="{{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}">
+                <option value="{{ station.id }}"{% if station.latitude is not none and station.longitude is not none %} data-lat="{{ station.latitude }}" data-lon="{{ station.longitude }}"{% endif %} data-name="{{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}">
                     {{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}
                     {% if station.is_favorite %}*{% endif %}
                 </option>
@@ -241,5 +276,146 @@ document.addEventListener('DOMContentLoaded', function() {
     const first = odo.readOnly ? document.getElementById('volume') : odo;
     if (first) first.focus({preventScroll: true});
 });
+</script>
+
+<script>
+// Scan receipt, "Same as last time", nearest station and area average.
+(function () {
+    const T = {
+        reading: {{ _('Reading receipt…')|tojson }},
+        filled: {{ _('Filled in from the receipt. Check the numbers before saving.')|tojson }},
+        filledLow: {{ _('Some figures were guessed. Please check them.')|tojson }},
+        failed: {{ _('Could not read that receipt.')|tojson }},
+        attached: {{ _('The photo will be attached to this fill-up.')|tojson }},
+        copied: {{ _('Copied from your last fill-up')|tojson }},
+        fullTank: {{ _('full tank')|tojson }},
+        partial: {{ _('partial')|tojson }},
+        avg: {{ _('%(area)s average', area='__AREA__')|tojson }},
+        weekOf: {{ _('week of')|tojson }},
+        locating: {{ _('Finding the nearest saved station…')|tojson }},
+        noneNear: {{ _('No saved station within 3 km / 2 mi.')|tojson }},
+        noLocation: {{ _('Location is not available.')|tojson }},
+        away: {{ _('away')|tojson }},
+    };
+    const unit = {{ current_user.volume_unit|tojson }};
+    const miles = {{ (current_user.distance_unit == 'mi')|tojson }};
+    const vehicleSelect = document.getElementById('vehicle_id');
+    const csrf = document.querySelector('input[name=csrf_token]').value;
+
+    function selectedOption() { return vehicleSelect.options[vehicleSelect.selectedIndex]; }
+    function dataJSON(el, key) {
+        try { return el && el.dataset[key] ? JSON.parse(el.dataset[key]) : null; } catch (e) { return null; }
+    }
+
+    // --- Same as last time -------------------------------------------------
+    const sameBtn = document.getElementById('same-as-last');
+    const sameNote = document.getElementById('same-as-last-note');
+    function refreshSameAsLast() {
+        const last = dataJSON(selectedOption(), 'lastFill');
+        sameBtn.classList.toggle('hidden', !last);
+        sameNote.textContent = '';
+    }
+    function setStation(id, name) {
+        const sel = document.getElementById('station_id');
+        if (sel) {
+            sel.value = '';
+            if (id && sel.querySelector('option[value="' + id + '"]')) sel.value = String(id);
+        }
+        document.getElementById('station').value = name || '';
+    }
+    sameBtn.addEventListener('click', function () {
+        const last = dataJSON(selectedOption(), 'lastFill');
+        if (!last) return;
+        setStation(last.station_id, last.station);
+        document.getElementById('is_full_tank').checked = !!last.is_full_tank;
+        document.getElementById('fuel_type').value = last.fuel_type || '';
+        document.getElementById('fuel_grade').value = last.fuel_grade || '';
+        const price = document.getElementById('price_per_unit');
+        if (last.price_per_unit != null && !price.value) { price.value = last.price_per_unit; calcQuickFuel('price', true); }
+        const bits = [last.station, last.fuel_grade, last.is_full_tank ? T.fullTank : T.partial].filter(Boolean);
+        sameNote.textContent = T.copied + ': ' + bits.join(' · ');
+        document.getElementById('odometer').focus();
+    });
+
+    // --- Area average ------------------------------------------------------
+    const avgEl = document.getElementById('area-average');
+    function refreshAverage() {
+        const avg = dataJSON(selectedOption(), 'avg');
+        avgEl.textContent = avg
+            ? T.avg.replace('__AREA__', avg.area) + ': ' + Number(avg.average).toFixed(3) + '/' + unit + ' (' + T.weekOf + ' ' + avg.period + ')'
+            : '';
+    }
+
+    vehicleSelect.addEventListener('change', function () { refreshSameAsLast(); refreshAverage(); });
+    refreshSameAsLast();
+    refreshAverage();
+
+    // --- Nearest saved station -------------------------------------------
+    const nearBtn = document.getElementById('nearest-station');
+    const nearNote = document.getElementById('nearest-note');
+    const stationSel = document.getElementById('station_id');
+    const located = stationSel ? Array.from(stationSel.options).filter(o => o.dataset.lat && o.dataset.lon) : [];
+    function distanceKm(lat1, lon1, lat2, lon2) {
+        const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
+            Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+        return 12742 * Math.asin(Math.sqrt(a));
+    }
+    function pickNearest(silent) {
+        if (!navigator.geolocation) { if (!silent) nearNote.textContent = T.noLocation; return; }
+        if (!silent) nearNote.textContent = T.locating;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+            let best = null, bestKm = Infinity;
+            located.forEach(function (o) {
+                const km = distanceKm(pos.coords.latitude, pos.coords.longitude, +o.dataset.lat, +o.dataset.lon);
+                if (km < bestKm) { best = o; bestKm = km; }
+            });
+            if (!best || bestKm > 3) { if (!silent) nearNote.textContent = T.noneNear; else nearNote.textContent = ''; return; }
+            stationSel.value = best.value;
+            updateQuickStationName(stationSel);
+            const d = miles ? (bestKm * 0.621371).toFixed(1) + ' mi' : bestKm.toFixed(1) + ' km';
+            nearNote.textContent = best.dataset.name + ' · ' + d + ' ' + T.away;
+        }, function () { if (!silent) nearNote.textContent = T.noLocation; },
+        {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
+    }
+    if (located.length && window.isSecureContext) {
+        nearBtn.classList.remove('hidden');
+        nearBtn.addEventListener('click', function () { pickNearest(false); });
+        // Already allowed? Then do it straight away, without asking.
+        if (navigator.permissions) {
+            navigator.permissions.query({name: 'geolocation'}).then(function (p) {
+                if (p.state === 'granted' && !document.getElementById('station').value) pickNearest(true);
+            }).catch(function () {});
+        }
+    }
+
+    // --- Receipt scan ------------------------------------------------------
+    const receipt = document.getElementById('receipt');
+    const scanStatus = document.getElementById('scan-status');
+    if (receipt) {
+        receipt.addEventListener('change', function () {
+            if (!receipt.files.length) return;
+            const body = new FormData();
+            body.append('receipt', receipt.files[0]);
+            scanStatus.textContent = T.reading;
+            fetch({{ url_for('fuel.scan_receipt')|tojson }}, {
+                method: 'POST', body: body, headers: {'X-CSRFToken': csrf}, credentials: 'same-origin',
+            }).then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+              .then(function ([ok, data]) {
+                if (!ok) { scanStatus.textContent = (data.error || T.failed) + ' ' + T.attached; return; }
+                const vol = document.getElementById('volume');
+                const price = document.getElementById('price_per_unit');
+                const total = document.getElementById('total_cost');
+                if (data.volume != null) { vol.value = data.volume; quickTyped.volume = true; }
+                if (data.price_per_unit != null) { price.value = data.price_per_unit; quickTyped.price = true; }
+                if (data.total_cost != null) { total.value = Number(data.total_cost).toFixed(2); }
+                if (data.total_cost == null) calcQuickFuel('volume');
+                scanStatus.textContent = (data.confidence === 'high' ? T.filled : T.filledLow) + ' ' + T.attached;
+                const odo = document.getElementById('odometer');
+                if (!odo.readOnly && !odo.value) odo.focus();
+              })
+              .catch(function () { scanStatus.textContent = T.failed + ' ' + T.attached; });
+        });
+    }
+})();
 </script>
 {% endblock %}

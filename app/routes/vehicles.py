@@ -4,7 +4,7 @@ import uuid
 from base64 import b64encode
 from io import BytesIO
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, Response
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, Response, jsonify
 from flask_login import login_required, current_user
 from flask_babel import gettext as _
 from sqlalchemy import func
@@ -893,3 +893,71 @@ def delete_part(vehicle_id, part_id):
 
     flash(_('Part deleted successfully'), 'success')
     return redirect(url_for('vehicles.parts', vehicle_id=vehicle.id))
+
+
+# ---------------------------------------------------------------------------
+# US: VIN decoding and NHTSA safety recalls
+# ---------------------------------------------------------------------------
+
+@bp.route('/vin-lookup')
+@login_required
+def vin_lookup():
+    """Decode a VIN with NHTSA vPIC; used by the vehicle form."""
+    from app.services.nhtsa import decode_vin, NHTSAError
+    try:
+        return jsonify(decode_vin(request.args.get('vin', '')))
+    except NHTSAError as e:
+        return jsonify({'error': str(e)}), 422
+
+
+def _accessible_vehicle_or_none(vehicle_id):
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if vehicle not in current_user.get_all_vehicles():
+        flash(_('Access denied'), 'error')
+        return None
+    return vehicle
+
+
+@bp.route('/<int:vehicle_id>/recalls/check', methods=['POST'])
+@login_required
+def check_recalls(vehicle_id):
+    from app.services import recalls
+    from app.services.nhtsa import NHTSAError
+    vehicle = _accessible_vehicle_or_none(vehicle_id)
+    if vehicle is None:
+        return redirect(url_for('vehicles.index'))
+    if not recalls.can_check(vehicle):
+        flash(_('Add the make, model and year to check for recalls.'), 'info')
+        return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#recalls')
+    try:
+        new = recalls.check_vehicle(vehicle, notify=False)
+    except NHTSAError as e:
+        db.session.rollback()
+        flash(str(e), 'error')
+        return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#recalls')
+    open_count = len(vehicle.open_recalls())
+    if new:
+        flash(_('%(n)s new recall(s) found.', n=len(new)), 'error')
+    elif open_count:
+        flash(_('No new recalls. %(n)s still open.', n=open_count), 'info')
+    else:
+        flash(_('No open recalls for this vehicle.'), 'success')
+    return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#recalls')
+
+
+@bp.route('/<int:vehicle_id>/recalls/<int:recall_id>/dismiss', methods=['POST'])
+@login_required
+def dismiss_recall(vehicle_id, recall_id):
+    from app.models import VehicleRecall
+    vehicle = _accessible_vehicle_or_none(vehicle_id)
+    if vehicle is None:
+        return redirect(url_for('vehicles.index'))
+    recall = db.get_or_404(VehicleRecall, recall_id)
+    if recall.vehicle_id != vehicle.id:
+        abort_target = url_for('vehicles.view', vehicle_id=vehicle.id)
+        flash(_('Access denied'), 'error')
+        return redirect(abort_target)
+    recall.dismissed = request.form.get('undo') != '1'
+    recall.dismissed_at = utcnow() if recall.dismissed else None
+    db.session.commit()
+    return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#recalls')

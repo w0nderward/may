@@ -528,7 +528,8 @@ def create_app(config_class=Config):
         # Referrer policy
         response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
         # Permissions policy (formerly feature policy)
-        response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
+        # Geolocation is allowed for May's own pages only (nearest-station pick).
+        response.headers['Permissions-Policy'] = 'geolocation=(self), microphone=(), camera=()'
         return response
 
     with app.app_context():
@@ -692,6 +693,25 @@ def _start_reminder_scheduler(app):
                         )
             except Exception as e:
                 logger.error(f"Error in UK fuel price scheduler: {e}")
+
+            try:
+                with app.app_context():
+                    from app.services.recalls import check_all_if_due
+                    recall_stats = check_all_if_due()
+                    if recall_stats:
+                        logger.info(
+                            f"NHTSA recall check: {recall_stats['vehicles']} vehicles, "
+                            f"{recall_stats['new']} new recalls, {recall_stats['errors']} errors"
+                        )
+            except Exception as e:
+                logger.error(f"Error in recall scheduler: {e}")
+
+            try:
+                with app.app_context():
+                    from app.services.eia_prices import refresh_all
+                    refresh_all()
+            except Exception as e:
+                logger.error(f"Error refreshing EIA prices: {e}")
 
             # Check every hour
             time.sleep(3600)

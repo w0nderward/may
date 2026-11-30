@@ -83,9 +83,33 @@
                 <label for="is_favorite" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ _('Mark as favorite') }}</label>
             </div>
 
-            <!-- Hidden coordinates fields (could be populated via geolocation) -->
+            <!-- Coordinates, used to pick the nearest station on Quick Fuel Entry -->
             <input type="hidden" name="latitude" id="latitude" value="{{ station.latitude if station and station.latitude else '' }}">
             <input type="hidden" name="longitude" id="longitude" value="{{ station.longitude if station and station.longitude else '' }}">
+            <div>
+                <button type="button" id="use-location" data-station-location
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    {{ _("I'm at this station: use my location") }}
+                </button>
+                <p id="location-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    {% if station and station.latitude %}{{ _('Location saved') }} ({{ '%.4f'|format(station.latitude) }}, {{ '%.4f'|format(station.longitude) }}){% else %}{{ _('Saving a location lets Quick Fuel Entry pick this station for you.') }}{% endif %}
+                </p>
+            </div>
+            <script>
+            document.getElementById('use-location').addEventListener('click', function () {
+                const status = document.getElementById('location-status');
+                if (!navigator.geolocation) { status.textContent = {{ _('Location is not available.')|tojson }}; return; }
+                status.textContent = {{ _('Getting your location…')|tojson }};
+                navigator.geolocation.getCurrentPosition(function (pos) {
+                    document.getElementById('latitude').value = pos.coords.latitude.toFixed(6);
+                    document.getElementById('longitude').value = pos.coords.longitude.toFixed(6);
+                    status.textContent = {{ _('Location captured. Save to keep it.')|tojson }} + ' (' +
+                        pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')';
+                }, function () { status.textContent = {{ _('Location is not available.')|tojson }}; },
+                {enableHighAccuracy: true, timeout: 15000});
+            });
+            </script>
 
             <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                 {% if station %}
