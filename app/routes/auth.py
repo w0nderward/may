@@ -424,6 +424,7 @@ def settings():
             'region': AppSettings.get(eia_prices.SETTING_REGION) or 'NUS',
             'regions': eia_prices.REGIONS,
             'sample': eia_prices.get_average('petrol', allow_fetch=False),
+            'google_key_saved': bool(AppSettings.get('google_places_api_key')),
         }
 
     # Get registration setting
@@ -439,6 +440,7 @@ def settings():
                            tessie_settings=tessie_settings,
                            uk_fuel_settings=uk_fuel_settings,
                            us_settings=us_settings,
+                           push_device_count=current_user.push_subscriptions.count(),
                            app_version=DISPLAY_VERSION,
                            release_channel=RELEASE_CHANNEL,
                            github_repo=GITHUB_REPO,
@@ -638,6 +640,12 @@ def us_services_settings():
             flash(_('EIA key not saved: %(error)s', error=str(e)), 'error')
             return redirect(url_for('auth.settings') + '#services-us-services')
         AppSettings.set(eia_prices.SETTING_KEY, new_key)
+    google_key = (request.form.get('google_places_api_key') or '').strip()
+    if request.form.get('clear_google_key'):
+        AppSettings.set('google_places_api_key', '')
+    elif google_key:
+        AppSettings.set('google_places_api_key', google_key)
+
     if new_key or old_region != region or request.form.get('clear_eia_key'):
         AppSettings.set(eia_prices.SETTING_CACHE, '{}')
         eia_prices.get_average('petrol', allow_fetch=True)
@@ -872,3 +880,85 @@ def check_updates():
             return jsonify({'success': False, 'error': 'Could not fetch release info'})
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})
+
+
+# ---------------------------------------------------------------------------
+# Push notifications and the in-app inbox
+# ---------------------------------------------------------------------------
+
+@bp.route('/push/key')
+@login_required
+def push_key():
+    from app.services import push
+    return jsonify({'publicKey': push.public_key()})
+
+
+@bp.route('/push/subscribe', methods=['POST'])
+@login_required
+def push_subscribe():
+    from app.models import PushSubscription
+    data = request.get_json(silent=True) or {}
+    endpoint = (data.get('endpoint') or '').strip()
+    keys = data.get('keys') or {}
+    if not endpoint.startswith('https://') or not keys.get('p256dh') or not keys.get('auth'):
+        return jsonify({'error': _('That push subscription is incomplete.')}), 400
+    if len(endpoint) > 1000:
+        return jsonify({'error': _('That push subscription is too long.')}), 400
+    sub = PushSubscription.query.filter_by(endpoint=endpoint).first()
+    if sub is None:
+        sub = PushSubscription(endpoint=endpoint)
+        db.session.add(sub)
+    sub.user_id = current_user.id
+    sub.p256dh = keys['p256dh'][:255]
+    sub.auth = keys['auth'][:255]
+    sub.device = (request.headers.get('User-Agent') or '')[:255]
+    db.session.commit()
+    return jsonify({'ok': True})
+
+
+@bp.route('/push/unsubscribe', methods=['POST'])
+@login_required
+def push_unsubscribe():
+    from app.models import PushSubscription
+    endpoint = (request.get_json(silent=True) or {}).get('endpoint')
+    PushSubscription.query.filter_by(user_id=current_user.id, endpoint=endpoint).delete()
+    db.session.commit()
+    return jsonify({'ok': True})
+
+
+@bp.route('/push/test', methods=['POST'])
+@login_required
+def push_test():
+    from app.services import push
+    from app.models import InAppNotification
+    sent = push.send_to_user(current_user, _('May test notification'),
+                             _('Push notifications are working on this device.'),
+                             url=url_for('auth.inbox'),
+                             badge=InAppNotification.unread_count(current_user.id))
+    if not sent:
+        return jsonify({'error': _('No device accepted the push. Try turning push off and on again.')}), 502
+    return jsonify({'ok': True, 'sent': sent})
+
+
+@bp.route('/notifications/inbox')
+@login_required
+def inbox():
+    from app.models import InAppNotification
+    from app.utils import utcnow
+    items = current_user.in_app_notifications.order_by(
+        InAppNotification.created_at.desc()).limit(100).all()
+    unread_ids = {n.id for n in items if n.read_at is None}
+    if unread_ids:
+        InAppNotification.query.filter(InAppNotification.id.in_(unread_ids)).update(
+            {'read_at': utcnow()}, synchronize_session=False)
+        db.session.commit()
+    return render_template('auth/inbox.html', items=items, unread_ids=unread_ids)
+
+
+@bp.route('/notifications/clear', methods=['POST'])
+@login_required
+def inbox_clear():
+    from app.models import InAppNotification
+    InAppNotification.query.filter_by(user_id=current_user.id).delete()
+    db.session.commit()
+    return redirect(url_for('auth.inbox'))

@@ -40,6 +40,7 @@
                         data-odometer-unit="{{ vehicle.get_reading_unit() }}"
                         data-reading-label="{{ vehicle.get_reading_label() }}"
                         data-uses-tessie="{{ 'true' if vehicle.uses_tessie_odometer() else 'false' }}"
+                        data-fuel-type="{{ vehicle.get_primary_fuel_type() }}"
                         data-last-fill="{{ last_fills[vehicle.id]|tojson|forceescape if last_fills[vehicle.id] else '' }}"
                         data-avg="{{ averages[vehicle.id]|tojson|forceescape if vehicle.id in averages else '' }}"
                         data-tessie-odometer="{% if vehicle.tessie_last_odometer %}{% if vehicle.get_effective_odometer_unit() == 'mi' %}{{ (vehicle.tessie_last_odometer * 0.621371)|round|int }}{%else%}{{ vehicle.tessie_last_odometer|round|int }}{%endif%}{% endif %}"
@@ -123,12 +124,14 @@
             <div class="flex items-center justify-between">
                 <label for="station" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Station') }}</label>
                 <button type="button" id="nearest-station" data-nearest-station
-                        class="hidden inline-flex items-center gap-1 text-xs font-medium text-primary-600 dark:text-primary-400 hover:underline">
+                        class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-50 dark:bg-gray-700 text-primary-700 dark:text-primary-300 hover:bg-primary-100">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    {{ _('Nearest') }}
+                    {{ _('Find my station') }}
                 </button>
             </div>
-            <p id="nearest-note" class="text-xs text-gray-500 dark:text-gray-400"></p>
+            <p id="nearest-note" class="text-xs text-gray-500 dark:text-gray-400" aria-live="polite"></p>
+            <div id="station-choices" class="hidden mt-2 space-y-2" data-station-choices role="list"></div>
+            <input type="hidden" name="new_station" id="new_station" value="">
             {% if stations %}
             <select name="station_id" id="station_id" onchange="updateQuickStationName(this)"
                     class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
@@ -350,40 +353,111 @@ document.addEventListener('DOMContentLoaded', function() {
     refreshSameAsLast();
     refreshAverage();
 
-    // --- Nearest saved station -------------------------------------------
+    // --- Find my station ----------------------------------------------
     const nearBtn = document.getElementById('nearest-station');
     const nearNote = document.getElementById('nearest-note');
+    const choices = document.getElementById('station-choices');
     const stationSel = document.getElementById('station_id');
-    const located = stationSel ? Array.from(stationSel.options).filter(o => o.dataset.lat && o.dataset.lon) : [];
-    function distanceKm(lat1, lon1, lat2, lon2) {
-        const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
-            Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
-        return 12742 * Math.asin(Math.sqrt(a));
+    const newStation = document.getElementById('new_station');
+    const N = {
+        locating: {{ _('Finding the station you are at…')|tojson }},
+        noneNear: {{ _('No fuel station found within 500 m / a third of a mile.')|tojson }},
+        noLocation: {{ _('Location is not available. Allow location for May in Settings.')|tojson }},
+        pick: {{ _('Which station are you at?')|tojson }},
+        youAreAt: {{ _('You are at')|tojson }},
+        willSave: {{ _('new, will be saved')|tojson }},
+        live: {{ _('live price')|tojson }},
+        lastPaid: {{ _('last price you paid')|tojson }},
+        failed: {{ _('Could not look up stations right now.')|tojson }},
+    };
+    function fmtDistance(m) {
+        return miles ? (m < 160 ? Math.round(m * 3.28084) + ' ft' : (m / 1609.34).toFixed(1) + ' mi')
+                     : (m < 1000 ? m + ' m' : (m / 1000).toFixed(1) + ' km');
     }
-    function pickNearest(silent) {
-        if (!navigator.geolocation) { if (!silent) nearNote.textContent = T.noLocation; return; }
-        if (!silent) nearNote.textContent = T.locating;
+    function priceFor(c) {
+        const p = c.prices || {};
+        const fuel = (selectedOption().dataset.fuelType || '').toLowerCase();
+        if (fuel === 'diesel') return p.diesel;
+        if (fuel === 'e85') return p.e85;
+        const grade = (document.getElementById('fuel_grade').value || '').toLowerCase();
+        if (grade.indexOf('premium') >= 0) return p.premium;
+        if (grade.indexOf('mid') >= 0) return p.midgrade;
+        return p.regular;
+    }
+    function describe(c) {
+        const bits = [fmtDistance(c.distance_m)];
+        if (c.address) bits.push(c.address);
+        const price = priceFor(c);
+        if (price != null) bits.push(Number(price).toFixed(3) + ' (' + (c.price_origin === 'live' ? N.live : N.lastPaid) + ')');
+        if (!c.saved_station_id) bits.push(N.willSave);
+        return bits.join(' · ');
+    }
+    function choose(c) {
+        choices.classList.add('hidden');
+        choices.innerHTML = '';
+        newStation.value = '';
+        if (c.saved_station_id && stationSel && stationSel.querySelector('option[value="' + c.saved_station_id + '"]')) {
+            stationSel.value = String(c.saved_station_id);
+        } else {
+            if (stationSel) stationSel.value = '';
+            newStation.value = JSON.stringify({name: c.name, brand: c.brand, address: c.address, city: c.city,
+                postcode: c.postcode, lat: c.lat, lon: c.lon, source: c.source, external_id: c.external_id});
+        }
+        document.getElementById('station').value = c.name;
+        const price = priceFor(c);
+        const priceEl = document.getElementById('price_per_unit');
+        if (price != null && !quickTyped.price) {
+            priceEl.value = Number(price).toFixed(3);
+            calcQuickFuel('price', true);
+        }
+        nearNote.textContent = N.youAreAt + ' ' + c.name + ' · ' + describe(c);
+    }
+    function showChoices(list) {
+        choices.innerHTML = '';
+        const head = document.createElement('p');
+        head.className = 'text-sm font-medium text-gray-700 dark:text-gray-300';
+        head.textContent = N.pick;
+        choices.appendChild(head);
+        list.forEach(function (c) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('role', 'listitem');
+            b.className = 'w-full text-left px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-gray-700';
+            const title = document.createElement('span');
+            title.className = 'block text-sm font-medium text-gray-900 dark:text-white';
+            title.textContent = c.name;
+            const sub = document.createElement('span');
+            sub.className = 'block text-xs text-gray-500 dark:text-gray-400';
+            sub.textContent = describe(c);
+            b.appendChild(title); b.appendChild(sub);
+            b.addEventListener('click', function () { choose(c); });
+            choices.appendChild(b);
+        });
+        choices.classList.remove('hidden');
+        nearNote.textContent = '';
+    }
+    function findStation(silent) {
+        if (!navigator.geolocation) { if (!silent) nearNote.textContent = N.noLocation; return; }
+        if (!silent) nearNote.textContent = N.locating;
         navigator.geolocation.getCurrentPosition(function (pos) {
-            let best = null, bestKm = Infinity;
-            located.forEach(function (o) {
-                const km = distanceKm(pos.coords.latitude, pos.coords.longitude, +o.dataset.lat, +o.dataset.lon);
-                if (km < bestKm) { best = o; bestKm = km; }
-            });
-            if (!best || bestKm > 3) { if (!silent) nearNote.textContent = T.noneNear; else nearNote.textContent = ''; return; }
-            stationSel.value = best.value;
-            updateQuickStationName(stationSel);
-            const d = miles ? (bestKm * 0.621371).toFixed(1) + ' mi' : bestKm.toFixed(1) + ' km';
-            nearNote.textContent = best.dataset.name + ' · ' + d + ' ' + T.away;
-        }, function () { if (!silent) nearNote.textContent = T.noLocation; },
-        {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
+            const url = {{ url_for('stations.nearby')|tojson }} + '?lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude;
+            fetch(url, {credentials: 'same-origin'}).then(r => r.json()).then(function (data) {
+                const list = (data && data.candidates) || [];
+                if (!list.length) { nearNote.textContent = silent ? '' : N.noneNear; return; }
+                if (data.auto !== null && data.auto !== undefined) choose(list[data.auto]);
+                else showChoices(list);
+            }).catch(function () { if (!silent) nearNote.textContent = N.failed; });
+        }, function () { if (!silent) nearNote.textContent = N.noLocation; },
+        {enableHighAccuracy: true, timeout: 12000, maximumAge: 30000});
     }
-    if (located.length && window.isSecureContext) {
+    if (window.isSecureContext && navigator.geolocation) {
         nearBtn.classList.remove('hidden');
-        nearBtn.addEventListener('click', function () { pickNearest(false); });
-        // Already allowed? Then do it straight away, without asking.
+        nearBtn.addEventListener('click', function () { findStation(false); });
+        if (stationSel) stationSel.addEventListener('change', function () { newStation.value = ''; });
+        // Location already allowed? Then look straight away.
         if (navigator.permissions) {
             navigator.permissions.query({name: 'geolocation'}).then(function (p) {
-                if (p.state === 'granted' && !document.getElementById('station').value) pickNearest(true);
+                if (p.state === 'granted' && !document.getElementById('station').value) findStation(true);
             }).catch(function () {});
         }
     }

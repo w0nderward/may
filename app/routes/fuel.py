@@ -54,6 +54,39 @@ def _after_fill_up(log):
                               usual=drop['usual'], now=drop['current'], unit=drop['unit']), 'error')
 
 
+def _station_from_lookup(raw):
+    """Create (or reuse) a saved station from a "Find my station" result."""
+    import json
+    from app.services.station_lookup import distance_m
+    try:
+        data = json.loads(raw)
+        lat, lon = float(data['lat']), float(data['lon'])
+        name = (data.get('name') or '').strip()[:100]
+    except (ValueError, TypeError, KeyError):
+        return None
+    if not name or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return None
+    source, external_id = data.get('source'), (data.get('external_id') or '')[:64] or None
+    for existing in FuelStation.query.filter(FuelStation.latitude.isnot(None)).all():
+        if ((external_id and existing.external_id == external_id)
+                or distance_m(lat, lon, existing.latitude, existing.longitude) <= 60):
+            return existing
+    station = FuelStation(
+        user_id=current_user.id, name=name,
+        brand=(data.get('brand') or None) and str(data['brand'])[:50],
+        address=(data.get('address') or None) and str(data['address'])[:255],
+        city=(data.get('city') or None) and str(data['city'])[:100],
+        postcode=(data.get('postcode') or None) and str(data['postcode'])[:20],
+        latitude=lat, longitude=lon,
+    )
+    db.session.add(station)
+    db.session.flush()
+    if source == 'google_places' and external_id:
+        station.link_price_source('google_places', external_id)
+    db.session.commit()
+    return station
+
+
 def _save_receipt(file, log):
     if not file or not file.filename or not allowed_file(file.filename):
         return
@@ -602,6 +635,12 @@ def quick():
         station = None
         if station_id:
             station = db.session.get(FuelStation, station_id)
+        elif request.form.get('new_station'):
+            # Picked with "Find my station" but not saved yet: save it now.
+            station = _station_from_lookup(request.form.get('new_station'))
+            if station and not log.station:
+                log.station = station.name
+                db.session.commit()
         else:
             station_name = request.form.get('station')
             if station_name:

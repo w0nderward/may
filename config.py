@@ -29,6 +29,10 @@ if RELEASE_CHANNEL == 'dev' and GIT_SHA:
     DISPLAY_VERSION = f"{APP_VERSION}-dev+{GIT_SHA}"
 elif RELEASE_CHANNEL == 'dev':
     DISPLAY_VERSION = f"{APP_VERSION}-dev"
+elif GIT_SHA:
+    # Builds of this fork share upstream's version number, so show the commit
+    # too: Settings then tells you exactly which build is running.
+    DISPLAY_VERSION = f"{APP_VERSION}+{GIT_SHA}"
 else:
     DISPLAY_VERSION = APP_VERSION
 

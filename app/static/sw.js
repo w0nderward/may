@@ -1,5 +1,5 @@
 // May - Service Worker
-const CACHE_NAME = 'may-v3';
+const CACHE_NAME = 'may-v4';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install
@@ -96,31 +96,34 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Handle push notifications (for future use)
+// Push notifications. iOS revokes permission if a push arrives and no
+// notification is shown, so always show one, even for an empty payload.
 self.addEventListener('push', (event) => {
-  if (event.data) {
-    const data = event.data.json();
-    const options = {
-      body: data.body || 'You have a new notification',
-      icon: '/static/icons/icon-192x192.png',
-      badge: '/static/icons/icon-72x72.png',
-      vibrate: [100, 50, 100],
-      data: {
-        url: data.url || '/'
-      }
-    };
-
-    event.waitUntil(
-      self.registration.showNotification(data.title || 'May', options)
-    );
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : '' };
   }
+  const options = {
+    body: data.body || 'You have a new notification',
+    icon: '/static/icons/icon-192x192.png',
+    badge: '/static/icons/icon-72x72.png',
+    tag: data.tag || undefined,
+    data: { url: data.url || '/' }
+  };
+  const jobs = [self.registration.showNotification(data.title || 'May', options)];
+  if (typeof data.badge === 'number' && self.navigator && 'setAppBadge' in self.navigator) {
+    jobs.push(self.navigator.setAppBadge(data.badge).catch(() => {}));
+  }
+  event.waitUntil(Promise.all(jobs));
 });
 
 // Handle notification clicks
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
-  const url = event.notification.data.url || '/';
+  const url = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin).href;
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then((windowClients) => {

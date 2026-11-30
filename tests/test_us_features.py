@@ -154,7 +154,7 @@ def test_new_recalls_notify_only_after_first_check(app, sample_vehicle, test_use
     from app.services.notifications import NotificationService
     sent = []
     monkeypatch.setattr(NotificationService, 'send_notification',
-                        staticmethod(lambda user, title, message, reminder=None: sent.append(title)))
+                        staticmethod(lambda user, title, message, reminder=None, url=None: sent.append(title)))
     rows = [dict(RECALL)]
     monkeypatch.setattr(nhtsa, 'fetch_recalls', lambda make, model, year: [dict(r) for r in rows])
 
@@ -249,7 +249,7 @@ def test_economy_drop_alerts(auth_client, sample_vehicle, test_user, monkeypatch
     from app.services.notifications import NotificationService
     sent = []
     monkeypatch.setattr(NotificationService, 'send_notification',
-                        staticmethod(lambda user, title, message, reminder=None: sent.append(title)))
+                        staticmethod(lambda user, title, message, reminder=None, url=None: sent.append(title)))
     _steady_history(sample_vehicle, test_user)
     resp = auth_client.post('/fuel/quick', data={
         'vehicle_id': sample_vehicle.id, 'odometer': '3500', 'volume': '50',   # 10 L/100km, 25% worse

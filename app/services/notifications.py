@@ -253,7 +253,35 @@ class NotificationService:
             return False, str(e)
 
     @staticmethod
-    def send_notification(user, title, message, reminder=None):
+    def send_notification(user, title, message, reminder=None, url=None):
+        """Notify a user: their chosen channel, plus the in-app inbox and push
+        to every device where they enabled it. Returns the chosen channel's
+        (ok, message) result, as before."""
+        if url is None and reminder is not None:
+            url = '/reminders/'
+        unread = None
+        try:
+            from app import db
+            from app.models import InAppNotification
+            db.session.add(InAppNotification(user_id=user.id, title=title[:255],
+                                             message=message, url=url))
+            db.session.commit()
+            unread = InAppNotification.unread_count(user.id)
+        except Exception as e:  # pragma: no cover - never block the real send
+            import logging
+            logging.getLogger(__name__).warning(f'In-app notification not stored: {e}')
+        try:
+            from app.services import push
+            push.send_to_user(user, title, message, url=url, badge=unread)
+        except Exception as e:  # pragma: no cover
+            import logging
+            logging.getLogger(__name__).warning(f'Push notification failed: {e}')
+        if (user.notification_method or 'email') in ('none', 'push'):
+            return True, 'Sent to the app'
+        return NotificationService._send_via_method(user, title, message, reminder)
+
+    @staticmethod
+    def _send_via_method(user, title, message, reminder=None):
         """
         Send a notification to a user using their preferred method.
 

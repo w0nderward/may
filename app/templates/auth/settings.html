@@ -1267,6 +1267,16 @@
                                         {% endfor %}
                                     </select>
                                 </div>
+                                <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                                    <label for="google_places_api_key" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ _('Google Places API key (optional)') }}</label>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">{{ _('Adds live station prices to "Find my station". Without it, station details come from OpenStreetMap (free) and prices from your own history. Google bills this lookup at its Nearby Search Enterprise + Atmosphere rate, after any free monthly allowance.') }}</p>
+                                    <input type="password" name="google_places_api_key" id="google_places_api_key" autocomplete="off"
+                                           placeholder="{{ _('Saved, leave blank to keep') if us_settings.google_key_saved else _('Paste your Google Maps Platform key') }}"
+                                           class="w-full rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm">
+                                    {% if us_settings.google_key_saved %}
+                                    <label class="mt-1 inline-flex items-center gap-2 text-xs text-gray-500"><input type="checkbox" name="clear_google_key"> {{ _('Remove saved key') }}</label>
+                                    {% endif %}
+                                </div>
                                 {% if us_settings.sample %}
                                 <p class="text-sm text-green-700 dark:text-green-400">{{ _('Latest regular gasoline average') }}: ${{ '%.3f'|format(us_settings.sample.price) }}/gal ({{ us_settings.sample.region_name }}, {{ us_settings.sample.period }})</p>
                                 {% endif %}
@@ -1503,7 +1513,9 @@
                                             {{ _('Pushover') }}{% if not pushover_configured %} ({{ _('not configured') }}){% endif %}
                                         </option>
                                         <option value="webhook" {% if current_user.notification_method == 'webhook' %}selected{% endif %}>{{ _('Webhook (HTTP POST)') }}</option>
+                                        <option value="push" {% if current_user.notification_method == 'push' %}selected{% endif %}>{{ _('App only (push to my devices + bell)') }}</option>
                                     </select>
+                                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Every notification also appears under the bell in May, and as a push alert on devices where you enabled it below.') }}</p>
                                 </div>
 
                                 <!-- Email-specific info -->
@@ -1607,6 +1619,86 @@
                             </div>
                         </div>
                     </form>
+
+                    <!-- Push notifications on this device -->
+                    <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-3" id="push-device" data-push-card>
+                        <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Push Notifications on This Device') }}</h2>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('Reminders, recalls and fuel economy alerts arrive like a normal app notification.') }}</p>
+                        <div id="push-ios-help" class="hidden p-3 rounded-md bg-amber-50 dark:bg-amber-900/30 text-sm text-amber-800 dark:text-amber-200">
+                            {{ _('On iPhone and iPad, push only works from the Home Screen app: tap Share, then Add to Home Screen, open May from the new icon, and come back here.') }}
+                        </div>
+                        <p id="push-status" class="text-sm font-medium text-gray-700 dark:text-gray-300"></p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="push-enable" class="hidden px-4 py-2 rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">{{ _('Enable push on this device') }}</button>
+                            <button type="button" id="push-test" class="hidden px-4 py-2 rounded-md text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200">{{ _('Send a test') }}</button>
+                            <button type="button" id="push-disable" class="hidden px-4 py-2 rounded-md text-sm font-medium text-red-600 dark:text-red-400 hover:underline">{{ _('Turn off on this device') }}</button>
+                        </div>
+                        <p class="text-xs text-gray-400">{{ _('Devices with push on') }}: {{ push_device_count }}</p>
+                    </div>
+                    <script>
+                    (function () {
+                        const T = {
+                            on: {{ _('Push is on for this device.')|tojson }},
+                            off: {{ _('Push is off for this device.')|tojson }},
+                            blocked: {{ _("Notifications are blocked for May in this device's settings.")|tojson }},
+                            unsupported: {{ _('This browser cannot receive push notifications.')|tojson }},
+                            working: {{ _('Working…')|tojson }},
+                            sent: {{ _('Test sent. It should arrive in a few seconds.')|tojson }},
+                            failed: {{ _('Something went wrong:')|tojson }},
+                        };
+                        const csrf = {{ csrf_token()|tojson }};
+                        const status = document.getElementById('push-status');
+                        const btnOn = document.getElementById('push-enable');
+                        const btnTest = document.getElementById('push-test');
+                        const btnOff = document.getElementById('push-disable');
+                        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                        const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+                        function post(url, body) {
+                            return fetch(url, {method: 'POST', credentials: 'same-origin',
+                                headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+                                body: JSON.stringify(body || {})}).then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || r.status); return j; }));
+                        }
+                        function b64ToBytes(b64) {
+                            const pad = '='.repeat((4 - b64.length % 4) % 4);
+                            const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+                            return Uint8Array.from(raw, c => c.charCodeAt(0));
+                        }
+                        function show(sub) {
+                            btnOn.classList.toggle('hidden', !!sub);
+                            btnTest.classList.toggle('hidden', !sub);
+                            btnOff.classList.toggle('hidden', !sub);
+                            status.textContent = sub ? T.on : (Notification.permission === 'denied' ? T.blocked : T.off);
+                        }
+                        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+                            if (isIOS && !standalone) document.getElementById('push-ios-help').classList.remove('hidden');
+                            status.textContent = isIOS && !standalone ? '' : T.unsupported;
+                            return;
+                        }
+                        navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(show);
+                        btnOn.addEventListener('click', function () {
+                            status.textContent = T.working;
+                            Notification.requestPermission().then(function (perm) {
+                                if (perm !== 'granted') { show(null); return; }
+                                return Promise.all([navigator.serviceWorker.ready,
+                                                    fetch({{ url_for('auth.push_key')|tojson }}, {credentials: 'same-origin'}).then(r => r.json())])
+                                    .then(([reg, key]) => reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToBytes(key.publicKey)}))
+                                    .then(sub => post({{ url_for('auth.push_subscribe')|tojson }}, sub.toJSON()).then(() => show(sub)));
+                            }).catch(e => { status.textContent = T.failed + ' ' + e.message; });
+                        });
+                        btnTest.addEventListener('click', function () {
+                            status.textContent = T.working;
+                            post({{ url_for('auth.push_test')|tojson }}).then(() => { status.textContent = T.sent; })
+                                .catch(e => { status.textContent = T.failed + ' ' + e.message; });
+                        });
+                        btnOff.addEventListener('click', function () {
+                            navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(function (sub) {
+                                if (!sub) return show(null);
+                                return post({{ url_for('auth.push_unsubscribe')|tojson }}, {endpoint: sub.endpoint})
+                                    .then(() => sub.unsubscribe()).then(() => show(null));
+                            }).catch(e => { status.textContent = T.failed + ' ' + e.message; });
+                        });
+                    })();
+                    </script>
 
                     {% if current_user.is_admin %}
                     <!-- Admin Notification Configuration -->

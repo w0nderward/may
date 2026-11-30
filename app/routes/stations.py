@@ -268,3 +268,47 @@ def cheapest():
         prices_by_type[fuel_type].append(price)
 
     return render_template('stations/cheapest.html', prices_by_type=prices_by_type)
+
+
+# ---------------------------------------------------------------------------
+# "Find my station": which station is the user standing at?
+# ---------------------------------------------------------------------------
+
+_HISTORY_FUEL_KEYS = {'petrol': 'regular', 'gasoline': 'regular', 'regular': 'regular',
+                      'premium': 'premium', 'super': 'premium', 'midgrade': 'midgrade',
+                      'diesel': 'diesel', 'e85': 'e85', 'lpg': 'lpg'}
+
+
+def last_paid_prices(stations):
+    """{station_id: {'regular': 3.09, ...}} from the newest price recorded per fuel."""
+    ids = [s.id for s in stations]
+    if not ids:
+        return {}
+    rows = FuelPriceHistory.query.filter(FuelPriceHistory.station_id.in_(ids)).order_by(
+        FuelPriceHistory.date.desc(), FuelPriceHistory.id.desc()).limit(500).all()
+    out = {}
+    for row in rows:
+        key = _HISTORY_FUEL_KEYS.get((row.fuel_type or '').lower())
+        if key and key not in out.setdefault(row.station_id, {}):
+            out[row.station_id][key] = round(row.price_per_unit, 3)
+    return out
+
+
+@bp.route('/nearby')
+@login_required
+def nearby():
+    """Stations around ?lat=&lon=, closest first; 'auto' names the one to pick
+    without asking. Used by Quick Fuel Entry and the station form."""
+    from app.models import AppSettings
+    from app.services import station_lookup
+    lat = request.args.get('lat', type=float)
+    lon = request.args.get('lon', type=float)
+    if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return jsonify({'error': _('Your location was not received.')}), 400
+    saved = FuelStation.query.filter(FuelStation.latitude.isnot(None),
+                                     FuelStation.longitude.isnot(None)).all()
+    result = station_lookup.find_nearby(
+        lat, lon, saved_stations=saved,
+        google_key=AppSettings.get(station_lookup.SETTING_GOOGLE_KEY) or None,
+        last_prices=last_paid_prices(saved))
+    return jsonify(result)

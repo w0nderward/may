@@ -90,25 +90,84 @@
                 <button type="button" id="use-location" data-station-location
                         class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    {{ _("I'm at this station: use my location") }}
+                    {{ _("I'm at this station: fill in its details") }}
                 </button>
                 <p id="location-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                     {% if station and station.latitude %}{{ _('Location saved') }} ({{ '%.4f'|format(station.latitude) }}, {{ '%.4f'|format(station.longitude) }}){% else %}{{ _('Saving a location lets Quick Fuel Entry pick this station for you.') }}{% endif %}
                 </p>
             </div>
+            <div id="place-choices" class="hidden space-y-2" role="list"></div>
             <script>
-            document.getElementById('use-location').addEventListener('click', function () {
+            (function () {
                 const status = document.getElementById('location-status');
-                if (!navigator.geolocation) { status.textContent = {{ _('Location is not available.')|tojson }}; return; }
-                status.textContent = {{ _('Getting your location…')|tojson }};
-                navigator.geolocation.getCurrentPosition(function (pos) {
-                    document.getElementById('latitude').value = pos.coords.latitude.toFixed(6);
-                    document.getElementById('longitude').value = pos.coords.longitude.toFixed(6);
-                    status.textContent = {{ _('Location captured. Save to keep it.')|tojson }} + ' (' +
-                        pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4) + ')';
-                }, function () { status.textContent = {{ _('Location is not available.')|tojson }}; },
-                {enableHighAccuracy: true, timeout: 15000});
-            });
+                const choices = document.getElementById('place-choices');
+                const L = {
+                    unavailable: {{ _('Location is not available.')|tojson }},
+                    looking: {{ _('Looking up the station you are at…')|tojson }},
+                    pick: {{ _('Which station is this?')|tojson }},
+                    none: {{ _('No station found nearby. Your location was saved anyway.')|tojson }},
+                    filled: {{ _('Filled in from')|tojson }},
+                    save: {{ _('Check the details and save.')|tojson }},
+                    price: {{ _('Price')|tojson }},
+                };
+                const SOURCES = {openstreetmap: 'OpenStreetMap', google_places: 'Google Maps', saved: {{ _('your saved stations')|tojson }}};
+                function setField(id, value) {
+                    const el = document.getElementById(id);
+                    if (el && value) el.value = value;
+                }
+                function fill(c) {
+                    choices.classList.add('hidden');
+                    choices.innerHTML = '';
+                    setField('name', c.name); setField('brand', c.brand); setField('address', c.address);
+                    setField('city', c.city); setField('postcode', c.postcode);
+                    document.getElementById('latitude').value = Number(c.lat).toFixed(6);
+                    document.getElementById('longitude').value = Number(c.lon).toFixed(6);
+                    const prices = Object.entries(c.prices || {}).map(([k, v]) => k + ' ' + Number(v).toFixed(3));
+                    status.textContent = L.filled + ' ' + (SOURCES[c.source] || c.source) + '. ' +
+                        (prices.length ? L.price + ': ' + prices.join(', ') + '. ' : '') + L.save;
+                }
+                function list(cands) {
+                    choices.innerHTML = '';
+                    const head = document.createElement('p');
+                    head.className = 'text-sm font-medium text-gray-700 dark:text-gray-300';
+                    head.textContent = L.pick;
+                    choices.appendChild(head);
+                    cands.forEach(function (c) {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'w-full text-left px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-primary-400';
+                        const t = document.createElement('span');
+                        t.className = 'block text-sm font-medium text-gray-900 dark:text-white';
+                        t.textContent = c.name;
+                        const d = document.createElement('span');
+                        d.className = 'block text-xs text-gray-500';
+                        d.textContent = [c.distance_m + ' m', c.address, c.city].filter(Boolean).join(' · ');
+                        b.appendChild(t); b.appendChild(d);
+                        b.addEventListener('click', function () { fill(c); });
+                        choices.appendChild(b);
+                    });
+                    choices.classList.remove('hidden');
+                }
+                document.getElementById('use-location').addEventListener('click', function () {
+                    if (!navigator.geolocation) { status.textContent = L.unavailable; return; }
+                    status.textContent = L.looking;
+                    navigator.geolocation.getCurrentPosition(function (pos) {
+                        document.getElementById('latitude').value = pos.coords.latitude.toFixed(6);
+                        document.getElementById('longitude').value = pos.coords.longitude.toFixed(6);
+                        fetch({{ url_for('stations.nearby')|tojson }} + '?lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude,
+                              {credentials: 'same-origin'})
+                            .then(r => r.json())
+                            .then(function (data) {
+                                const cands = (data && data.candidates) || [];
+                                if (!cands.length) { status.textContent = L.none; return; }
+                                if (data.auto !== null && data.auto !== undefined) fill(cands[data.auto]);
+                                else list(cands);
+                            })
+                            .catch(function () { status.textContent = L.none; });
+                    }, function () { status.textContent = L.unavailable; },
+                    {enableHighAccuracy: true, timeout: 15000});
+                });
+            })();
             </script>
 
             <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">

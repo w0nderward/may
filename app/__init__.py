@@ -408,6 +408,17 @@ def create_app(config_class=Config):
             'FLATPICKR_CSS_CDN_URL': app.config.get('FLATPICKR_CSS_CDN_URL', 'https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css'),
         }
 
+    @app.context_processor
+    def inject_unread_notifications():
+        count = 0
+        try:
+            if current_user and current_user.is_authenticated:
+                from app.models import InAppNotification
+                count = InAppNotification.unread_count(current_user.id)
+        except Exception:
+            count = 0
+        return {'UNREAD_NOTIFICATIONS': count}
+
     # Map stored slugs (e.g. 'maintenance', 'petrol') to their translated
     # display labels. Templates previously rendered the raw slug with CSS
     # capitalisation, which bypassed translation entirely (#266).

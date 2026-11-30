@@ -40,6 +40,8 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
 - **🇺🇸 US Services**: VIN lookup and safety recall alerts from NHTSA, and weekly average fuel prices from the EIA
 - **📸 Receipt Scanning**: Photograph a pump receipt and May fills in the fill-up, with OCR running on your own server
+- **📍 Find My Station**: Work out which station you're at from your location, with details and (optionally) live prices
+- **🔔 Push Notifications**: Alerts on your phone, including the iPhone Home Screen app, plus an in-app inbox
 - **📉 Fuel Economy Alerts**: Get notified when a tank is noticeably worse than usual
 - **🔑 Single Sign-On**: Sign in with Authentik or any OpenID Connect provider, with group-based admin and roles ([setup guide](docs/oidc-authentik.md))
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts

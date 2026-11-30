@@ -60,10 +60,11 @@ def _notify(vehicle, recalls):
     message = '\n'.join(lines)
     people = {vehicle.owner, *vehicle.shared_users}
     for user in people:
-        if user is None or (user.notification_method or 'email') == 'none':
+        if user is None:
             continue
         try:
-            NotificationService.send_notification(user, title, message)
+            NotificationService.send_notification(user, title, message,
+                                                  url=f'/vehicles/{vehicle.id}#recalls')
         except Exception as e:
             logger.warning('Recall notification to %s failed: %s', user.username, e)
 

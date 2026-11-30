@@ -44,6 +44,20 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   below it you paid. Set up under Settings → Integrations → US Services.
 - **Fuel economy alerts**: a notification when a full tank is noticeably worse
   than the vehicle's usual (15% by default; Settings → Notifications).
+- **Find my station** on Quick Fuel Entry: uses your location to work out
+  which station you are at. When it is clear it picks it; otherwise it lists
+  the closest stations to choose from. Stations not saved yet are saved
+  with the fill-up, with their name, brand and address. The price is filled
+  in from Google Maps when an admin adds a Google Places key, otherwise from
+  the last price you paid there.
+- The station form's **"I'm at this station"** now fills in the station's
+  name, brand, address, city and ZIP from OpenStreetMap (or Google Maps).
+- **Push notifications**, including to the iPhone Home Screen app (iOS 16.4+):
+  enable per device under Settings → Notifications. Reminders, recalls and
+  fuel economy alerts are pushed, and the app icon shows an unread badge.
+- **Notification bell** with an in-app inbox of everything May has sent you,
+  and an "App only" notification method that needs no email or ntfy.
+- The version in Settings now includes the build's commit, e.g. 0.47.2+abc1234.
 
 ## [0.47.2] - 2026-11-29
 

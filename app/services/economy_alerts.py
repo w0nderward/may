@@ -58,6 +58,7 @@ def check(log, user):
         shown_now = log.get_consumption(unit, volume_unit)
         shown_usual = median(p.get_consumption(unit, volume_unit) for p, _ in history)
         return {
+            'url': f'/vehicles/{log.vehicle_id}',
             'vehicle': log.vehicle.name,
             'worse_pct': round(worse_pct),
             'current': round(shown_now, 1) if shown_now else None,
@@ -77,10 +78,9 @@ def notify(drop, user):
         'Your last full tank worked out at %(now)s %(unit)s against a usual %(usual)s %(unit)s. '
         'Worth checking tyre pressures, brakes and for warning lights.',
         now=drop['current'], usual=drop['usual'], unit=drop['unit'])
-    if (user.notification_method or 'email') == 'none':
-        return title
     try:
-        NotificationService.send_notification(user, title, message)
+        NotificationService.send_notification(user, title, message,
+                                              url=drop.get('url'))
     except Exception as e:
         logger.warning('Economy alert notification failed: %s', e)
     return title

@@ -1461,6 +1461,43 @@ class Reminder(db.Model):
         }
 
 
+class PushSubscription(db.Model):
+    """A browser or Home Screen web app that accepted push notifications."""
+    __tablename__ = 'push_subscriptions'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    endpoint = db.Column(db.String(1000), nullable=False, unique=True)
+    p256dh = db.Column(db.String(255), nullable=False)
+    auth = db.Column(db.String(255), nullable=False)
+    device = db.Column(db.String(255))
+    created_at = db.Column(db.DateTime, default=utcnow)
+    last_used_at = db.Column(db.DateTime)
+
+    user = db.relationship('User', backref=db.backref('push_subscriptions', lazy='dynamic',
+                                                      cascade='all, delete-orphan'))
+
+
+class InAppNotification(db.Model):
+    """Every notification May sends a user, shown under the bell in the app."""
+    __tablename__ = 'in_app_notifications'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    title = db.Column(db.String(255), nullable=False)
+    message = db.Column(db.Text)
+    url = db.Column(db.String(500))
+    created_at = db.Column(db.DateTime, default=utcnow, index=True)
+    read_at = db.Column(db.DateTime)
+
+    user = db.relationship('User', backref=db.backref('in_app_notifications', lazy='dynamic',
+                                                      cascade='all, delete-orphan'))
+
+    @staticmethod
+    def unread_count(user_id):
+        return InAppNotification.query.filter_by(user_id=user_id, read_at=None).count()
+
+
 class VehicleRecall(db.Model):
     """A US safety recall (NHTSA) that applies to a vehicle's make/model/year."""
     __tablename__ = 'vehicle_recalls'
@@ -2128,6 +2165,7 @@ class RecurringExpense(db.Model):
 PRICE_SOURCES = {
     'uk_fuel_prices': 'UK Fuel Price Scheme',
     'tankerkoenig': 'Tankerkönig',
+    'google_places': 'Google Maps',
 }
 
 
