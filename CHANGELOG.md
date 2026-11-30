@@ -58,6 +58,21 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - **Notification bell** with an in-app inbox of everything May has sent you,
   and an "App only" notification method that needs no email or ntfy.
 - The version in Settings now includes the build's commit, e.g. 0.47.2+abc1234.
+- **"Did you just fill up?" nudge** with Home Assistant: when your phone stops
+  at a saved station, May pushes "At Casey's? Tap to log your fill-up", which
+  opens Quick Fuel Entry with the station picked. New API endpoint
+  `POST /api/v1/nudge/fill-up`; setup in `docs/home-assistant-fillup-nudge.md`.
+  Quick Fuel Entry also accepts `?station_id=`.
+- **Monthly summary** push on the 1st: fill-ups, fuel and other spending,
+  and each vehicle's economy against the month before.
+- **Service forecast**: mileage-based maintenance shows an estimated date
+  from your recent driving ("≈ around Dec 14"), and you get a push about two
+  weeks before.
+- **Gas price alerts** (US): a push when your area's weekly average moves by
+  10¢ or more.
+- Each of these can be switched off under Settings → Notifications. Digests
+  wait until 8 a.m. server time; set `TZ` (e.g. `America/Chicago`) on the
+  container so that is your 8 a.m. `tzdata` is now in the image.
 
 ## [0.47.2] - 2026-11-29
 

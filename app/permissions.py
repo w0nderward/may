@@ -42,6 +42,7 @@ BLUEPRINT_SCOPES = {
 
 # Endpoints whose scope cannot be inferred from their blueprint.
 ENDPOINT_SCOPES = {
+    'api.fillup_nudge': 'fuel',
     'api.api_create_vehicle': 'vehicles',
     'api.api_update_vehicle': 'vehicles',
     'api.api_delete_vehicle': 'vehicles',

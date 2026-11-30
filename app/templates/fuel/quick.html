@@ -137,14 +137,16 @@
                     class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                 <option value="">{{ _('Select station or enter manually...') }}</option>
                 {% for station in stations %}
-                <option value="{{ station.id }}"{% if station.latitude is not none and station.longitude is not none %} data-lat="{{ station.latitude }}" data-lon="{{ station.longitude }}"{% endif %} data-name="{{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}">
+                <option value="{{ station.id }}"{% if station.latitude is not none and station.longitude is not none %} data-lat="{{ station.latitude }}" data-lon="{{ station.longitude }}"{% endif %} data-name="{{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}"{% if station.id == preselected_station_id %} selected{% endif %}>
                     {{ station.name }}{% if station.brand %} ({{ station.brand }}){% endif %}
                     {% if station.is_favorite %}*{% endif %}
                 </option>
                 {% endfor %}
             </select>
             {% endif %}
+            {% set pre = stations|selectattr('id', 'equalto', preselected_station_id)|first if preselected_station_id and stations else none %}
             <input type="text" name="station" id="station"
+                   value="{% if pre %}{{ pre.name }}{% if pre.brand %} ({{ pre.brand }}){% endif %}{% endif %}"
                    placeholder="{{ _('Optional') }}"
                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
         </div>

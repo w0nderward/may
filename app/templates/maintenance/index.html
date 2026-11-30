@@ -65,6 +65,12 @@
                     <p class="text-xs text-gray-500 dark:text-gray-400">
                         @ {{ "{:,.0f}".format(schedule.next_due_odometer) }} {{ schedule.vehicle.get_reading_unit() }}
                     </p>
+                    {% set est = forecasts.get(schedule.id) if forecasts else none %}
+                    {% if est and est.by == 'distance' and est.remaining > 0 %}
+                    <p class="text-xs text-primary-600 dark:text-primary-400" data-service-forecast title="{{ _('Estimated from your recent driving') }}">
+                        {{ _('≈ around %(date)s', date=est.date|format_date) }}
+                    </p>
+                    {% endif %}
                     {% endif %}
                     {% if schedule.estimated_cost %}
                     <p class="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">

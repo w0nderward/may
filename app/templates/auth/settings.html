@@ -1498,6 +1498,23 @@
                                     </select>
                                 </div>
 
+                                <!-- Digests and nudges -->
+                                <fieldset class="space-y-2" data-digest-prefs>
+                                    <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ _('Also notify me about') }}</legend>
+                                    <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                        <input type="checkbox" name="monthly_summary" class="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary-600" {% if current_user.monthly_summary is not false %}checked{% endif %}>
+                                        <span>{{ _('Monthly summary on the 1st: fill-ups, spending and economy') }}</span>
+                                    </label>
+                                    <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                        <input type="checkbox" name="service_forecast_alerts" class="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary-600" {% if current_user.service_forecast_alerts is not false %}checked{% endif %}>
+                                        <span>{{ _('Mileage-based services about two weeks before they are due, estimated from my driving') }}</span>
+                                    </label>
+                                    <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                        <input type="checkbox" name="price_alerts" class="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary-600" {% if current_user.price_alerts is not false %}checked{% endif %}>
+                                        <span>{{ _('Big weekly gas price moves in my area (US, needs the EIA key under US Services)') }}</span>
+                                    </label>
+                                </fieldset>
+
                                 <!-- Notification Method -->
                                 <div>
                                     <label for="notification_method" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Notification Method') }}</label>

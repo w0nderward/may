@@ -719,10 +719,30 @@ def _start_reminder_scheduler(app):
 
             try:
                 with app.app_context():
-                    from app.services.eia_prices import refresh_all
+                    from app.services.eia_prices import refresh_all, check_price_move
                     refresh_all()
+                    moved = check_price_move()
+                    if moved:
+                        logger.info(f"Gas price alert sent to {moved} users")
             except Exception as e:
                 logger.error(f"Error refreshing EIA prices: {e}")
+
+            # Daily-ish digests: they keep their own "already sent" markers,
+            # so running every hour is safe. Wait until 8 a.m. server time so
+            # nobody is woken by a summary.
+            try:
+                from datetime import datetime as _dt
+                if _dt.now().hour >= 8:
+                    with app.app_context():
+                        from app.services import monthly_summary, service_forecast
+                        summaries = monthly_summary.send_if_due()
+                        if summaries:
+                            logger.info(f"Monthly summary sent to {summaries} users")
+                        forecasts = service_forecast.notify_upcoming()
+                        if forecasts:
+                            logger.info(f"Service forecast alerts sent: {forecasts}")
+            except Exception as e:
+                logger.error(f"Error sending digests: {e}")
 
             # Check every hour
             time.sleep(3600)

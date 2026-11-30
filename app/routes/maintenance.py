@@ -77,7 +77,11 @@ def index():
     for v in vehicles:
         vehicle_odometers[v.id] = v.get_last_odometer()
 
+    from app.services.service_forecast import forecast
+    forecasts = {s.id: forecast(s) for s in schedules if s.next_due_odometer}
+
     return render_template('maintenance/index.html',
+                           forecasts=forecasts,
                            schedules=schedules,
                            vehicles=vehicles,
                            vehicle_odometers=vehicle_odometers,

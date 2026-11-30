@@ -3936,3 +3936,33 @@ def backup_restore_execute():
         _cleanup_temp_file(tmp_path)
 
     return redirect(url_for('auth.settings') + '#integrations')
+
+
+# =============================================================================
+# Home Assistant: "Did you just fill up?" nudge
+# =============================================================================
+
+@bp.route('/v1/nudge/fill-up', methods=['POST'])
+@api_auth_required
+def fillup_nudge():
+    """Push "At <station>? Log your fill-up" when the posted location is at one
+    of the user's saved stations. Meant for a Home Assistant automation; see
+    docs/home-assistant-fillup-nudge.md. Rate-limited, so it is safe to call
+    on every location update."""
+    from app.services.fillup_nudge import nudge, MATCH_RADIUS_M
+    data = request.get_json(silent=True) or {}
+    try:
+        lat = float(data.get('latitude'))
+        lon = float(data.get('longitude'))
+    except (TypeError, ValueError):
+        return jsonify({'error': 'latitude and longitude are required', 'code': 'bad_location'}), 400
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return jsonify({'error': 'location out of range', 'code': 'bad_location'}), 400
+    radius = data.get('radius', MATCH_RADIUS_M)
+    try:
+        radius = max(25, min(float(radius), 500))
+    except (TypeError, ValueError):
+        radius = MATCH_RADIUS_M
+    sent, reason, station = nudge(get_api_user(), lat, lon, radius)
+    return jsonify({'sent': sent, 'reason': reason,
+                    'station': {'id': station.id, 'name': station.name} if station else None})

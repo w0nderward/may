@@ -477,6 +477,9 @@ def notifications():
     elif request.form.get('ntfy_token', '').strip():
         current_user.ntfy_token = request.form.get('ntfy_token').strip()
     current_user.pushover_user_key = request.form.get('pushover_user_key') or None
+    current_user.monthly_summary = request.form.get('monthly_summary') == 'on'
+    current_user.service_forecast_alerts = request.form.get('service_forecast_alerts') == 'on'
+    current_user.price_alerts = request.form.get('price_alerts') == 'on'
     threshold = request.form.get('economy_alert_threshold', type=int)
     if threshold is not None and 0 <= threshold <= 100:
         current_user.economy_alert_threshold = threshold

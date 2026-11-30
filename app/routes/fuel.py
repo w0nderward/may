@@ -703,6 +703,7 @@ def quick():
                            last_prices=last_prices,
                            last_fills=last_fills,
                            averages=averages,
+                           preselected_station_id=request.args.get('station_id', type=int),
                            scan_available=receipt_ocr.tesseract_available())
 
 

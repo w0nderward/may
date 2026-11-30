@@ -165,6 +165,11 @@ class User(UserMixin, db.Model):
     show_quick_fab = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
     # Alert when a full tank's economy is this % worse than usual; 0 = off
     economy_alert_threshold = db.Column(db.Integer, default=15, nullable=False, server_default='15')
+    # Push-style digests and nudges (all on unless switched off)
+    monthly_summary = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
+    price_alerts = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
+    service_forecast_alerts = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
+    fillup_nudge_at = db.Column(db.DateTime)  # last Home Assistant fill-up nudge
 
     # Relationships
     owned_vehicles = db.relationship('Vehicle', backref='owner', lazy='dynamic',
@@ -1900,6 +1905,8 @@ class MaintenanceSchedule(db.Model):
     auto_remind = db.Column(db.Boolean, default=True)
     remind_days_before = db.Column(db.Integer, default=14)
     remind_miles_before = db.Column(db.Integer, default=500)
+    # Which service cycle (due_key) the "due in about N days" push was sent for
+    forecast_notified_key = db.Column(db.String(64))
 
     is_active = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=utcnow)

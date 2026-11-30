@@ -172,3 +172,78 @@ def refresh_all():
         if get_average(fuel_type, grade, allow_fetch=True):
             count += 1
     return count
+
+
+# -- weekly price-move alerts ------------------------------------------------
+
+SETTING_ALERT_PERIOD = 'eia_alert_last_period'
+ALERT_MOVE = 0.10        # $/gal week-on-week before it is worth a push
+
+
+def fetch_weeks(api_key, region, product, weeks=2, http=requests):
+    """The latest ``weeks`` weekly prices, newest first."""
+    params = {
+        'api_key': api_key, 'frequency': 'weekly', 'data[0]': 'value',
+        'facets[duoarea][]': region, 'facets[product][]': product,
+        'sort[0][column]': 'period', 'sort[0][direction]': 'desc',
+        'offset': 0, 'length': weeks,
+    }
+    try:
+        resp = http.get(API_URL, params=params, timeout=TIMEOUT)
+    except requests.RequestException as e:
+        raise EIAError(f'EIA could not be reached: {e}') from e
+    if resp.status_code != 200:
+        raise EIAError(f'EIA answered HTTP {resp.status_code}.')
+    try:
+        rows = resp.json()['response']['data']
+        return [{'period': r['period'], 'price': float(r['value'])} for r in rows]
+    except (ValueError, KeyError, TypeError) as e:
+        raise EIAError('EIA sent an unexpected answer.') from e
+
+
+def price_move_message(region_name, latest, previous):
+    """(title, message) for a big weekly move, or None for a small one."""
+    diff = latest['price'] - previous['price']
+    if abs(diff) < ALERT_MOVE:
+        return None
+    cents = round(abs(diff) * 100)
+    if diff < 0:
+        title = f'Gas is down {cents}¢ in {region_name}'
+        message = (f'Regular averaged ${latest["price"]:.2f}/gal for the week of {latest["period"]}, '
+                   f'down from ${previous["price"]:.2f}. A good week to fill up.')
+    else:
+        title = f'Gas is up {cents}¢ in {region_name}'
+        message = (f'Regular averaged ${latest["price"]:.2f}/gal for the week of {latest["period"]}, '
+                   f'up from ${previous["price"]:.2f}. If you are low, filling up soon may beat further rises.')
+    return title, message
+
+
+def check_price_move():
+    """Scheduler entry point: once per new EIA week, push big moves to USD users."""
+    from app.models import AppSettings, User
+    from app.services.notifications import NotificationService
+    api_key = AppSettings.get(SETTING_KEY)
+    if not api_key:
+        return None
+    region = AppSettings.get(SETTING_REGION) or 'NUS'
+    try:
+        weeks = fetch_weeks(api_key, region, 'EPMR', 2)
+    except EIAError as e:
+        logger.warning('EIA price-move check failed: %s', e)
+        return None
+    if len(weeks) < 2 or AppSettings.get(SETTING_ALERT_PERIOD) == weeks[0]['period']:
+        return None
+    AppSettings.set(SETTING_ALERT_PERIOD, weeks[0]['period'])
+    text = price_move_message(REGION_NAMES.get(region, region), weeks[0], weeks[1])
+    if not text:
+        return 0
+    sent = 0
+    for user in User.query.all():
+        if (user.currency or '').upper() != 'USD' or getattr(user, 'price_alerts', True) is False:
+            continue
+        try:
+            NotificationService.send_notification(user, text[0], text[1], url='/fuel/quick')
+            sent += 1
+        except Exception as e:
+            logger.warning('Price alert to %s failed: %s', user.username, e)
+    return sent
