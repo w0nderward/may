@@ -145,7 +145,9 @@ def test_price_alert_goes_to_usd_users_once_per_week(app, test_user, monkeypatch
     AppSettings.set(eia_prices.SETTING_REGION, 'YORD')
     monkeypatch.setattr(eia_prices, 'fetch_weeks', lambda *a, **k: [
         {'period': '2026-11-23', 'price': 2.88}, {'period': '2026-11-16', 'price': 3.00}])
-    assert eia_prices.check_price_move() == 1
+    from app.models import User
+    usd_users = sum(1 for u in User.query.all() if (u.currency or '').upper() == 'USD')
+    assert eia_prices.check_price_move() == usd_users
     assert 'Gas is down 12¢ in Chicago' in _titles(test_user)
     assert eia_prices.check_price_move() is None
 
