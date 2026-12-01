@@ -19,6 +19,15 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Tesseract model for seven-segment digits (pump displays, many dashboards).
+# tessdata_ssd by Shree Devi Kumar, Apache-2.0: github.com/Shreeshrii/tessdata_ssd
+# Pinned to a commit and checked against its SHA-256.
+RUN mkdir -p /opt/tessdata-ssd && python -c "import hashlib, urllib.request; \
+url = 'https://raw.githubusercontent.com/Shreeshrii/tessdata_ssd/e493a10a4bf81632506cf24ba99d83854afff9f6/ssd.traineddata'; \
+data = urllib.request.urlopen(url, timeout=120).read(); \
+assert hashlib.sha256(data).hexdigest() == 'f0060f4d2acb107f7c48c418f60887eddb37656fbbc2c21677df06ecbdf44ca5', 'ssd.traineddata checksum mismatch'; \
+open('/opt/tessdata-ssd/ssd.traineddata', 'wb').write(data)"
+
 # Copy application code
 COPY . .
 

@@ -14,17 +14,33 @@
         <input type="hidden" name="fuel_grade" id="fuel_grade" value="">
 
         {% if scan_available %}
-        <!-- Receipt scan: photo is read on the server and attached to the fill-up -->
+        <!-- Photo reading: odometer, pump display, receipt. Each photo is read on
+             the server, fills its fields, and is attached to the fill-up. -->
         <div>
-            <label for="receipt" data-scan-receipt
-                   class="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-gray-700">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-                <span>{{ _('Scan receipt') }}</span>
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ _('Fill in from a photo') }}</p>
+            <div class="grid grid-cols-3 gap-2">
+            <label for="odometer_photo" data-scan-odometer data-photo-kind="odometer"
+                   class="flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 text-sm font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-gray-700 text-center">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>{{ _('Odometer') }}</span>
+                <span class="photo-done hidden text-xs text-green-600 dark:text-green-400">✓</span>
             </label>
-            <input type="file" name="receipt" id="receipt" accept="image/*" capture="environment" class="sr-only">
+            <input type="file" name="odometer_photo" id="odometer_photo" accept="image/*" capture="environment" class="sr-only" data-photo-input="odometer">
+            <label for="pump_photo" data-scan-pump data-photo-kind="pump"
+                   class="flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 text-sm font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-gray-700 text-center">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>{{ _('Pump') }}</span>
+                <span class="photo-done hidden text-xs text-green-600 dark:text-green-400">✓</span>
+            </label>
+            <input type="file" name="pump_photo" id="pump_photo" accept="image/*" capture="environment" class="sr-only" data-photo-input="pump">
+            <label for="receipt" data-scan-receipt data-photo-kind="receipt"
+                   class="flex flex-col items-center justify-center gap-1 px-2 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 text-sm font-medium cursor-pointer hover:bg-primary-50 dark:hover:bg-gray-700 text-center">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>{{ _('Receipt') }}</span>
+                <span class="photo-done hidden text-xs text-green-600 dark:text-green-400">✓</span>
+            </label>
+            <input type="file" name="receipt" id="receipt" accept="image/*" capture="environment" class="sr-only" data-photo-input="receipt">
+            </div>
             <p id="scan-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400" aria-live="polite"></p>
         </div>
         {% endif %}
@@ -290,7 +306,7 @@ document.addEventListener('DOMContentLoaded', function() {
         reading: {{ _('Reading receipt…')|tojson }},
         filled: {{ _('Filled in from the receipt. Check the numbers before saving.')|tojson }},
         filledLow: {{ _('Some figures were guessed. Please check them.')|tojson }},
-        failed: {{ _('Could not read that receipt.')|tojson }},
+        failed: {{ _('Could not read that photo.')|tojson }},
         attached: {{ _('The photo will be attached to this fill-up.')|tojson }},
         copied: {{ _('Copied from your last fill-up')|tojson }},
         fullTank: {{ _('full tank')|tojson }},
@@ -464,34 +480,61 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- Receipt scan ------------------------------------------------------
-    const receipt = document.getElementById('receipt');
+    // --- Photo reading: odometer, pump, receipt -------------------------
     const scanStatus = document.getElementById('scan-status');
-    if (receipt) {
-        receipt.addEventListener('change', function () {
-            if (!receipt.files.length) return;
+    const P = {
+        reading: {{ _('Reading the photo… (a few seconds)')|tojson }},
+        odoFilled: {{ _('Odometer filled in from the photo.')|tojson }},
+        fuelFilled: {{ _('Filled in from the photo. Check the numbers before saving.')|tojson }},
+        guessed: {{ _('Some figures were guessed. Please check them.')|tojson }},
+        converted: {{ _('Converted from')|tojson }},
+    };
+    function setFromPhoto(kind, data) {
+        const odo = document.getElementById('odometer');
+        if (kind === 'odometer') {
+            if (data.odometer != null && !odo.readOnly) {
+                odo.value = Math.round(data.odometer);
+                odo.dispatchEvent(new Event('input'));
+            }
+            return P.odoFilled;
+        }
+        const vol = document.getElementById('volume');
+        const price = document.getElementById('price_per_unit');
+        const total = document.getElementById('total_cost');
+        if (data.volume != null) { vol.value = data.volume; quickTyped.volume = true; }
+        if (data.price_per_unit != null) { price.value = data.price_per_unit; quickTyped.price = true; }
+        if (data.total_cost != null) { total.value = Number(data.total_cost).toFixed(2); }
+        else calcQuickFuel('volume');
+        if (data.station) {
+            const st = document.getElementById('station');
+            if (st && !st.value) st.value = data.station;
+        }
+        if (!odo.readOnly && !odo.value) odo.focus();
+        return data.confidence === 'high' ? P.fuelFilled : P.guessed;
+    }
+    document.querySelectorAll('[data-photo-input]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            if (!input.files.length) return;
+            const kind = input.dataset.photoInput;
+            const label = document.querySelector('label[for="' + input.id + '"]');
             const body = new FormData();
-            body.append('receipt', receipt.files[0]);
-            scanStatus.textContent = T.reading;
+            body.append('photo', input.files[0]);
+            body.append('kind', kind);
+            body.append('vehicle_id', vehicleSelect.value);
+            scanStatus.textContent = P.reading;
             fetch({{ url_for('fuel.scan_receipt')|tojson }}, {
                 method: 'POST', body: body, headers: {'X-CSRFToken': csrf}, credentials: 'same-origin',
             }).then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
               .then(function ([ok, data]) {
+                if (label) label.querySelector('.photo-done').classList.remove('hidden');
                 if (!ok) { scanStatus.textContent = (data.error || T.failed) + ' ' + T.attached; return; }
-                const vol = document.getElementById('volume');
-                const price = document.getElementById('price_per_unit');
-                const total = document.getElementById('total_cost');
-                if (data.volume != null) { vol.value = data.volume; quickTyped.volume = true; }
-                if (data.price_per_unit != null) { price.value = data.price_per_unit; quickTyped.price = true; }
-                if (data.total_cost != null) { total.value = Number(data.total_cost).toFixed(2); }
-                if (data.total_cost == null) calcQuickFuel('volume');
-                scanStatus.textContent = (data.confidence === 'high' ? T.filled : T.filledLow) + ' ' + T.attached;
-                const odo = document.getElementById('odometer');
-                if (!odo.readOnly && !odo.value) odo.focus();
+                let msg = setFromPhoto(kind, data);
+                if (data.converted_from) msg += ' ' + P.converted + ' ' + data.converted_from + '.';
+                scanStatus.textContent = msg + ' ' + T.attached;
               })
               .catch(function () { scanStatus.textContent = T.failed + ' ' + T.attached; });
         });
-    }
+    });
 })();
 </script>
 {% endblock %}

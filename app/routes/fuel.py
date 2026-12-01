@@ -87,7 +87,7 @@ def _station_from_lookup(raw):
     return station
 
 
-def _save_receipt(file, log):
+def _save_receipt(file, log, description=None):
     if not file or not file.filename or not allowed_file(file.filename):
         return
     filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
@@ -97,7 +97,7 @@ def _save_receipt(file, log):
         original_filename=file.filename,
         file_type=file.filename.rsplit('.', 1)[1].lower(),
         fuel_log_id=log.id,
-        description=_('Receipt'),
+        description=description or _('Receipt'),
     ))
     db.session.commit()
 
@@ -661,6 +661,8 @@ def quick():
             db.session.commit()
 
         _save_receipt(request.files.get('receipt'), log)
+        _save_receipt(request.files.get('pump_photo'), log, _('Pump display'))
+        _save_receipt(request.files.get('odometer_photo'), log, _('Odometer'))
         flash(_('Fuel log added!'), 'success')
         _after_fill_up(log)
 
@@ -726,20 +728,65 @@ def _last_fill_summary(vehicle):
     }
 
 
+def _convert_odometer(found, vehicle):
+    """A dashboard showing km for a vehicle kept in miles (or the other way)."""
+    unit = found.pop('unit', None)
+    if not vehicle or not unit or 'odometer' not in found:
+        return found
+    target = vehicle.get_effective_odometer_unit()
+    if target in ('km', 'mi') and unit != target:
+        found['odometer'] = round(found['odometer'] * (1.609344 if unit == 'mi' else 1 / 1.609344))
+        found['converted_from'] = unit
+    return found
+
+
 @bp.route('/quick/scan', methods=['POST'])
 @login_required
 def scan_receipt():
-    """OCR a receipt photo and return the figures it found as JSON."""
+    """Read figures from a photo, on this server only: kind=receipt (default),
+    pump (the pump display) or odometer (the dashboard)."""
+    from app.services import photo_reading
     from app.services.receipt_ocr import scan_receipt as run_scan, ReceiptScanError
-    file = request.files.get('receipt')
+    kind = request.form.get('kind', 'receipt')
+    if kind not in ('receipt', 'pump', 'odometer'):
+        return jsonify({'error': _('Unknown kind of photo.')}), 400
+    file = request.files.get('photo') or request.files.get('receipt')
     if not file:
         return jsonify({'error': _('No photo was received.')}), 400
+    data = file.read()
+
+    if kind == 'receipt':
+        try:
+            result = run_scan(data)
+        except ReceiptScanError as e:
+            return jsonify({'error': str(e)}), 422
+        found = {k: result[k] for k in ('volume', 'price_per_unit', 'total_cost') if k in result}
+        if not found:
+            return jsonify({'error': _('No fuel figures found. Try a straighter, closer photo.'),
+                            'text': result.get('text', '')}), 422
+        return jsonify({**found, 'confidence': result.get('confidence', 'low')})
+
+    vehicle = None
+    vehicle_id = request.form.get('vehicle_id', type=int)
+    if vehicle_id:
+        vehicle = db.session.get(Vehicle, vehicle_id)
+        if vehicle and vehicle not in current_user.get_all_vehicles():
+            vehicle = None
     try:
-        result = run_scan(file.read())
+        if kind == 'odometer':
+            last = vehicle.get_last_odometer() if vehicle else None
+            found = photo_reading.read_odometer(data, last_odometer=last)
+            found = _convert_odometer(found, vehicle)
+            confidence = 'high' if last else 'low'
+        else:
+            expected = get_last_fuel_price(vehicle, current_user.id) if vehicle else None
+            found = photo_reading.read_pump(data, expected_price=expected)
+            confidence = 'high' if found.pop('consistent', False) else 'low'
     except ReceiptScanError as e:
         return jsonify({'error': str(e)}), 422
-    found = {k: result[k] for k in ('volume', 'price_per_unit', 'total_cost') if k in result}
     if not found:
-        return jsonify({'error': _('No fuel figures found. Try a straighter, closer photo.'),
-                        'text': result.get('text', '')}), 422
-    return jsonify({**found, 'confidence': result.get('confidence', 'low')})
+        msg = (_('Could not read the odometer. Get closer, fill the frame with it and avoid glare.')
+               if kind == 'odometer' else
+               _('Could not read the pump display. Get closer, fill the frame with it and avoid glare.'))
+        return jsonify({'error': msg}), 422
+    return jsonify({**found, 'confidence': confidence})

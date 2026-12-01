@@ -70,6 +70,14 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   weeks before.
 - **Gas price alerts** (US): a push when your area's weekly average moves by
   10¢ or more.
+- **Odometer and pump photos** on Quick Fuel Entry, next to the receipt: snap
+  the dashboard or the pump display and May fills in the odometer, or the
+  gallons, price and total. Read entirely on your server with Tesseract and a
+  seven-segment digit model (tessdata_ssd, Apache-2.0, downloaded at build
+  time and checked against its SHA-256). Nothing is sent to any outside
+  service. May checks gallons x price against the total (restoring missed
+  decimal points) and uses your last odometer to pick the right number off
+  the dashboard. Every photo is attached to the fill-up.
 - Each of these can be switched off under Settings → Notifications. Digests
   wait until 8 a.m. server time; set `TZ` (e.g. `America/Chicago`) on the
   container so that is your 8 a.m. `tzdata` is now in the image.
