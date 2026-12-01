@@ -42,8 +42,9 @@ def merge(source, target):
             setattr(target, field, getattr(source, field))
     if (target.latitude is None or target.longitude is None) and source.latitude is not None:
         target.latitude, target.longitude = source.latitude, source.longitude
-    if not target.external_id and source.external_id:
-        target.price_source, target.external_id = source.price_source, source.external_id
+    # The price-source link is unique per user, so it can only move once the
+    # source station is gone.
+    link = (source.price_source, source.external_id) if source.external_id else None
     if source.notes:
         target.notes = f'{target.notes}\n{source.notes}' if target.notes else source.notes
     target.times_used = (target.times_used or 0) + (source.times_used or 0)
@@ -52,5 +53,11 @@ def merge(source, target):
     target.is_favorite = bool(target.is_favorite or source.is_favorite)
 
     db.session.delete(source)
+    db.session.flush()
+    if link and not target.external_id:
+        taken = FuelStation.query.filter_by(user_id=target.user_id, price_source=link[0],
+                                            external_id=link[1]).first()
+        if taken is None:
+            target.price_source, target.external_id = link
     db.session.commit()
     return {'prices': prices, 'fill_ups': renamed}

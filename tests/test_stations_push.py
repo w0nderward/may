@@ -256,3 +256,28 @@ def test_edit_page_offers_merge(auth_client, test_user):
     db.session.commit()
     html = auth_client.get(f'/stations/{a.id}/edit').get_data(as_text=True)
     assert 'data-station-merge' in html and 'looks like a match' in html
+
+
+def test_merge_moves_the_map_link(auth_client, test_user):
+    """The price-source link is unique per user: it must move, not clash (500 on merge)."""
+    keep = FuelStation(user_id=test_user.id, name="Casey's", times_used=5)
+    drop = FuelStation(user_id=test_user.id, name="Casey's", latitude=41.88, longitude=-87.63,
+                       price_source='google_places', external_id='ChIJabc')
+    db.session.add_all([keep, drop])
+    db.session.commit()
+    keep_id, drop_id = keep.id, drop.id
+    resp = auth_client.post(f'/stations/{drop_id}/merge', data={'into_id': keep_id})
+    assert resp.status_code == 302
+    kept = db.session.get(FuelStation, keep_id)
+    assert db.session.get(FuelStation, drop_id) is None
+    assert (kept.price_source, kept.external_id) == ('google_places', 'ChIJabc')
+
+
+def test_merge_keeps_targets_own_map_link(auth_client, test_user):
+    keep = FuelStation(user_id=test_user.id, name='Shell', price_source='google_places', external_id='A')
+    drop = FuelStation(user_id=test_user.id, name='Shell', price_source='google_places', external_id='B')
+    db.session.add_all([keep, drop])
+    db.session.commit()
+    keep_id = keep.id
+    assert auth_client.post(f'/stations/{drop.id}/merge', data={'into_id': keep_id}).status_code == 302
+    assert db.session.get(FuelStation, keep_id).external_id == 'A'
