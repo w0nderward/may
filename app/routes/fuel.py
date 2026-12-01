@@ -54,34 +54,43 @@ def _after_fill_up(log):
                               usual=drop['usual'], now=drop['current'], unit=drop['unit']), 'error')
 
 
-def _station_from_lookup(raw):
-    """Create (or reuse) a saved station from a "Find my station" result."""
+def _fill_blanks(station, data, lat, lon):
+    """Add what a lookup knows to a saved station without overwriting anything."""
+    if station.latitude is None or station.longitude is None:
+        station.latitude, station.longitude = lat, lon
+    for field, size in (('brand', 50), ('address', 255), ('city', 100), ('postcode', 20)):
+        if not getattr(station, field) and data.get(field):
+            setattr(station, field, str(data[field])[:size])
+
+
+def _station_from_lookup(raw, preferred=None):
+    """The saved station for a "Find my station" pick: the one it was matched
+    to, an existing one at the same place, or a new one."""
     import json
-    from app.services.station_lookup import distance_m
+    from app.services.station_lookup import match_saved
     try:
         data = json.loads(raw)
         lat, lon = float(data['lat']), float(data['lon'])
         name = (data.get('name') or '').strip()[:100]
     except (ValueError, TypeError, KeyError):
-        return None
+        return preferred
     if not name or not (-90 <= lat <= 90 and -180 <= lon <= 180):
-        return None
+        return preferred
     source, external_id = data.get('source'), (data.get('external_id') or '')[:64] or None
-    for existing in FuelStation.query.filter(FuelStation.latitude.isnot(None)).all():
-        if ((external_id and existing.external_id == external_id)
-                or distance_m(lat, lon, existing.latitude, existing.longitude) <= 60):
-            return existing
-    station = FuelStation(
-        user_id=current_user.id, name=name,
-        brand=(data.get('brand') or None) and str(data['brand'])[:50],
-        address=(data.get('address') or None) and str(data['address'])[:255],
-        city=(data.get('city') or None) and str(data['city'])[:100],
-        postcode=(data.get('postcode') or None) and str(data['postcode'])[:20],
-        latitude=lat, longitude=lon,
-    )
-    db.session.add(station)
+
+    station = preferred
+    if station is None and data.get('saved_station_id'):
+        station = db.session.get(FuelStation, int(data['saved_station_id']))
+    if station is None:
+        place = {'name': name, 'brand': data.get('brand'), 'address': data.get('address'),
+                 'lat': lat, 'lon': lon, 'external_id': external_id}
+        station = match_saved(place, FuelStation.query.all())
+    if station is None:
+        station = FuelStation(user_id=current_user.id, name=name)
+        db.session.add(station)
+    _fill_blanks(station, data, lat, lon)
     db.session.flush()
-    if source == 'google_places' and external_id:
+    if source == 'google_places' and external_id and not station.external_id:
         station.link_price_source('google_places', external_id)
     db.session.commit()
     return station
@@ -635,13 +644,14 @@ def quick():
         station = None
         if station_id:
             station = db.session.get(FuelStation, station_id)
-        elif request.form.get('new_station'):
-            # Picked with "Find my station" but not saved yet: save it now.
-            station = _station_from_lookup(request.form.get('new_station'))
+        if request.form.get('new_station'):
+            # Picked with "Find my station": add its location to the saved
+            # station, reuse one at the same place, or save it now.
+            station = _station_from_lookup(request.form.get('new_station'), preferred=station)
             if station and not log.station:
                 log.station = station.name
                 db.session.commit()
-        else:
+        if station is None:
             station_name = request.form.get('station')
             if station_name:
                 station = FuelStation.query.filter_by(

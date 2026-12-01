@@ -175,6 +175,114 @@ def google_nearby(lat, lon, api_key, radius=SEARCH_RADIUS_M, http=requests):
     return out
 
 
+# -- recognising a station you already saved ------------------------------------
+
+_GENERIC = {'gas', 'station', 'fuel', 'fuels', 'inc', 'llc', 'co', 'the', 'store', 'stores',
+            'mart', 'food', 'foods', 'petrol', 'service', 'center', 'centre', 'and'}
+_ADDRESS_WORDS = {
+    'street': 'st', 'avenue': 'ave', 'av': 'ave', 'road': 'rd', 'drive': 'dr', 'boulevard': 'blvd',
+    'highway': 'hwy', 'lane': 'ln', 'court': 'ct', 'place': 'pl', 'parkway': 'pkwy', 'route': 'rte',
+    'north': 'n', 'south': 's', 'east': 'e', 'west': 'w', 'suite': '', 'ste': '',
+}
+
+
+def normalize_name(name):
+    """"Casey's General Store #2154" -> "caseys general"."""
+    import re
+    words = re.sub(r"[#№]\s*\d+|[^a-z0-9 ]", ' ', (name or '').lower().replace("'", '')).split()
+    return ' '.join(w for w in words if w not in _GENERIC and not w.isdigit())
+
+
+def normalize_address(address):
+    """"1200 North State Street" -> "1200 n state st"."""
+    import re
+    words = re.sub(r'[^a-z0-9 ]', ' ', (address or '').lower()).split()
+    words = [_ADDRESS_WORDS.get(w, w) for w in words]
+    return ' '.join(w for w in words if w)
+
+
+def names_match(a, b):
+    a, b = normalize_name(a), normalize_name(b)
+    return bool(a and b) and (a == b or a in b or b in a)
+
+
+def addresses_match(a, b):
+    a, b = normalize_address(a), normalize_address(b)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    # Same house number and the same first street word: "1200 n state st" vs "1200 state"
+    pa, pb = a.split(), b.split()
+    if pa[0].isdigit() and pa[0] == pb[0]:
+        sa = [w for w in pa[1:] if len(w) > 2]
+        sb = [w for w in pb[1:] if len(w) > 2]
+        return bool(sa and sb and sa[0] == sb[0])
+    return False
+
+
+def same_place(saved, place):
+    """Is ``place`` (a lookup result) the saved station? Uses, in order: the
+    provider's id, the location, the street address, and, for a saved station
+    with no location, the name."""
+    ext = getattr(saved, 'external_id', None)
+    if ext and ext == place.get('external_id'):
+        return True
+    if saved.latitude is not None and saved.longitude is not None:
+        return distance_m(saved.latitude, saved.longitude, place['lat'], place['lon']) <= SAVED_MATCH_M
+    if getattr(saved, 'address', None) and place.get('address'):
+        return addresses_match(saved.address, place['address'])
+    return names_match(saved.name, place.get('name')) or (
+        bool(place.get('brand')) and names_match(saved.name, place['brand']))
+
+
+def match_saved(place, saved_stations, used=()):
+    """The saved station this place is, or None. A name-only match must be
+    the only saved station of that name without a location, so one "Casey's"
+    is not confused with another across town."""
+    exact = [s for s in saved_stations if s.id not in used and same_place(s, place)]
+    located = [s for s in exact if s.latitude is not None or
+               (getattr(s, 'external_id', None) and s.external_id == place.get('external_id'))]
+    if located:
+        return located[0]
+    by_address = [s for s in exact if getattr(s, 'address', None) and place.get('address')]
+    if by_address:
+        return by_address[0]
+    return exact[0] if len(exact) == 1 else None
+
+
+DUPLICATE_NEAR_M = 120
+
+
+def is_duplicate(a, b):
+    if a.external_id and a.external_id == b.external_id:
+        return True
+    if (None not in (a.latitude, a.longitude, b.latitude, b.longitude)
+            and distance_m(a.latitude, a.longitude, b.latitude, b.longitude) <= DUPLICATE_NEAR_M):
+        return True
+    if a.address and b.address and addresses_match(a.address, b.address):
+        return True
+    # Same name where at least one has no location to tell them apart
+    if names_match(a.name, b.name) and (a.latitude is None or b.latitude is None):
+        if a.city and b.city and a.city.strip().lower() != b.city.strip().lower():
+            return False
+        return True
+    return False
+
+
+def likely_duplicates(stations):
+    """[(keep, drop), ...]: keep the more-used (then older) station of each pair."""
+    pairs, seen = [], set()
+    for i, a in enumerate(stations):
+        for b in stations[i + 1:]:
+            if a.id in seen or b.id in seen or not is_duplicate(a, b):
+                continue
+            keep, drop = sorted((a, b), key=lambda s: (-(s.times_used or 0), s.id))
+            pairs.append((keep, drop))
+            seen.add(drop.id)
+    return pairs
+
+
 # -- putting it together -----------------------------------------------------
 
 def _cached(key, fn):
@@ -224,17 +332,9 @@ def find_nearby(lat, lon, saved_stations=(), google_key=None, last_prices=None, 
     for place in places:
         place = dict(place)
         place['distance_m'] = round(distance_m(lat, lon, place['lat'], place['lon']))
-        match = None
-        for s in saved_stations:
-            if s.id in used_saved:
-                continue
-            same_id = (getattr(s, 'external_id', None) and s.external_id == place.get('external_id'))
-            close = (s.latitude is not None and s.longitude is not None
-                     and distance_m(s.latitude, s.longitude, place['lat'], place['lon']) <= SAVED_MATCH_M)
-            if same_id or close:
-                match = s
-                break
+        match = match_saved(place, saved_stations, used_saved)
         place['saved_station_id'] = match.id if match else None
+        place['adds_location'] = bool(match and match.latitude is None)
         if match:
             used_saved.add(match.id)
             place['name'] = match.name

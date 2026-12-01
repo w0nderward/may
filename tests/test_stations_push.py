@@ -1,5 +1,6 @@
 """Find my station, saving a looked-up station, push subscriptions and the inbox."""
 import json
+from datetime import date
 import sys
 import types
 
@@ -165,3 +166,93 @@ def test_bell_shows_unread_and_inbox_marks_read(auth_client, test_user):
 def test_settings_page_has_push_card(auth_client):
     html = auth_client.get('/auth/settings').get_data(as_text=True)
     assert 'data-push-card' in html and 'value="push"' in html
+
+
+# -- recognising saved stations and merging duplicates ---------------------------------
+
+def test_find_my_station_adds_location_to_saved_station(auth_client, sample_vehicle, test_user):
+    saved = FuelStation(user_id=test_user.id, name="Casey's General Store")   # no location
+    db.session.add(saved)
+    db.session.commit()
+    payload = {'saved_station_id': saved.id, 'name': "Casey's", 'address': '12 Main St',
+               'city': 'Chicago', 'lat': 41.8802, 'lon': -87.63, 'source': 'openstreetmap',
+               'external_id': 'node/1'}
+    auth_client.post('/fuel/quick', data={
+        'vehicle_id': sample_vehicle.id, 'odometer': '1500', 'volume': '10', 'price_per_unit': '2.9',
+        'is_full_tank': 'on', 'station_id': saved.id, 'station': saved.name,
+        'new_station': json.dumps(payload)})
+    assert FuelStation.query.count() == 1
+    db.session.refresh(saved)
+    assert saved.latitude == pytest.approx(41.8802) and saved.address == '12 Main St'
+    assert saved.name == "Casey's General Store"                               # name kept
+
+
+def test_new_pick_reuses_saved_station_with_same_address(auth_client, sample_vehicle, test_user):
+    saved = FuelStation(user_id=test_user.id, name='My usual', address='500 West Madison Street')
+    db.session.add(saved)
+    db.session.commit()
+    payload = {'name': 'Mobil', 'address': '500 W Madison St', 'lat': 41.88, 'lon': -87.64,
+               'source': 'openstreetmap', 'external_id': 'node/9'}
+    auth_client.post('/fuel/quick', data={
+        'vehicle_id': sample_vehicle.id, 'odometer': '1500', 'volume': '10', 'price_per_unit': '2.9',
+        'is_full_tank': 'on', 'new_station': json.dumps(payload)})
+    assert FuelStation.query.count() == 1
+    assert FuelPriceHistory.query.filter_by(station_id=saved.id).count() == 1
+
+
+def test_nearby_matches_saved_station_without_location(auth_client, test_user, monkeypatch):
+    from app.services import station_lookup as sl
+    sl._cache.clear()
+    db.session.add(FuelStation(user_id=test_user.id, name="Casey's"))
+    db.session.commit()
+    monkeypatch.setattr(sl, 'osm_nearby', lambda lat, lon, http=None: [{
+        'source': 'openstreetmap', 'external_id': 'node/1', 'name': "Casey's General Store",
+        'brand': "Casey's", 'address': None, 'city': None, 'postcode': None,
+        'lat': lat + 0.0002, 'lon': lon, 'prices': {}}])
+    c = auth_client.get('/stations/nearby?lat=41.88&lon=-87.63').get_json()['candidates'][0]
+    assert c['saved_station_id'] is not None and c['adds_location'] is True and c['name'] == "Casey's"
+
+
+def test_merge_moves_prices_and_fill_ups(auth_client, sample_vehicle, test_user):
+    keep = FuelStation(user_id=test_user.id, name="Casey's", times_used=3)
+    drop = FuelStation(user_id=test_user.id, name="Casey's #2154", address='12 Main St',
+                       latitude=41.88, longitude=-87.63, times_used=1, is_favorite=True)
+    db.session.add_all([keep, drop])
+    db.session.commit()
+    log = FuelLog(vehicle_id=sample_vehicle.id, user_id=test_user.id, date=date.today(), odometer=1000,
+                  volume=10, price_per_unit=2.9, total_cost=29, station="Casey's #2154")
+    db.session.add(log)
+    db.session.commit()
+    db.session.add(FuelPriceHistory(station_id=drop.id, user_id=test_user.id, date=date.today(),
+                                    fuel_type='petrol', price_per_unit=2.9, fuel_log_id=log.id))
+    db.session.commit()
+    keep_id, drop_id = keep.id, drop.id
+
+    page = auth_client.get('/stations/').get_data(as_text=True)
+    assert 'data-station-duplicates' in page
+
+    auth_client.post(f'/stations/{drop_id}/merge', data={'into_id': keep_id})
+    assert db.session.get(FuelStation, drop_id) is None
+    kept = db.session.get(FuelStation, keep_id)
+    assert kept.address == '12 Main St' and kept.latitude == pytest.approx(41.88)
+    assert kept.times_used == 4 and kept.is_favorite is True
+    assert FuelPriceHistory.query.filter_by(station_id=keep_id).count() == 1
+    db.session.refresh(log)
+    assert log.station == "Casey's"
+
+
+def test_merge_into_itself_is_refused(auth_client, test_user):
+    s = FuelStation(user_id=test_user.id, name='Solo')
+    db.session.add(s)
+    db.session.commit()
+    auth_client.post(f'/stations/{s.id}/merge', data={'into_id': s.id})
+    assert db.session.get(FuelStation, s.id) is not None
+
+
+def test_edit_page_offers_merge(auth_client, test_user):
+    a = FuelStation(user_id=test_user.id, name='Shell')
+    b = FuelStation(user_id=test_user.id, name='Shell Main St')
+    db.session.add_all([a, b])
+    db.session.commit()
+    html = auth_client.get(f'/stations/{a.id}/edit').get_data(as_text=True)
+    assert 'data-station-merge' in html and 'looks like a match' in html

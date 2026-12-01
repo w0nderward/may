@@ -145,3 +145,59 @@ def test_vapid_keys_round_trip():
     scalar = int.from_bytes(base64.urlsafe_b64decode(private + '=' * (-len(private) % 4)), 'big')
     key = serialization.load_pem_private_key(pem.encode(), None)
     assert scalar == key.private_numbers().private_value
+
+
+# -- recognising stations you already saved --------------------------------------
+
+def _saved(id, name, lat=None, lon=None, address=None, external_id=None, brand=None, city=None, times_used=0):
+    return SimpleNamespace(id=id, name=name, latitude=lat, longitude=lon, address=address,
+                           external_id=external_id, brand=brand, city=city, postcode=None,
+                           times_used=times_used)
+
+
+def test_normalizers():
+    assert sl.normalize_name("Casey's General Store #2154") == 'caseys general'
+    assert sl.normalize_address('1200 North State Street') == '1200 n state st'
+    assert sl.addresses_match('1200 N. State St.', '1200 North State Street')
+    assert sl.addresses_match('1200 State St', '1200 N State Street Suite 4')
+    assert not sl.addresses_match('1200 State St', '1300 State St')
+
+
+def test_saved_station_without_location_matches_by_name():
+    place = {'name': "Casey's", 'brand': "Casey's", 'address': None, 'lat': 41.88, 'lon': -87.63}
+    match = sl.match_saved(place, [_saved(3, "Casey's General Store")])
+    assert match.id == 3
+
+
+def test_name_match_needs_to_be_unambiguous():
+    place = {'name': 'Shell', 'address': None, 'lat': 41.88, 'lon': -87.63}
+    assert sl.match_saved(place, [_saved(1, 'Shell'), _saved(2, 'Shell')]) is None
+
+
+def test_address_beats_name():
+    place = {'name': 'Mobil', 'address': '500 W Madison St', 'lat': 41.88, 'lon': -87.63}
+    match = sl.match_saved(place, [_saved(1, 'Mobil', address='900 Lake St'),
+                                   _saved(2, 'My usual', address='500 West Madison Street')])
+    assert match.id == 2
+
+
+def test_located_station_far_away_is_not_matched_by_name():
+    place = {'name': 'Shell', 'address': None, 'lat': 41.88, 'lon': -87.63}
+    assert sl.match_saved(place, [_saved(1, 'Shell', lat=42.5, lon=-88.0)]) is None
+
+
+def test_find_nearby_flags_adding_a_location():
+    http = _osm([_el(1, 41.88020, -87.6300, name="Casey's", brand="Casey's")])
+    result = sl.find_nearby(*HOME, saved_stations=[_saved(7, "Casey's")], http=http)
+    c = result['candidates'][0]
+    assert c['saved_station_id'] == 7 and c['adds_location'] is True and c['name'] == "Casey's"
+
+
+def test_likely_duplicates():
+    likely_duplicates = sl.likely_duplicates
+    a = _saved(1, "Casey's", lat=41.8800, lon=-87.6300, times_used=1)
+    b = _saved(2, "Casey's General Store", times_used=9)               # no location
+    c = _saved(3, 'Shell', lat=41.90, lon=-87.60)
+    d = _saved(4, 'Shell', lat=41.70, lon=-87.70)                       # different Shell
+    pairs = likely_duplicates([a, b, c, d])
+    assert [(k.id, x.id) for k, x in pairs] == [(2, 1)]                 # keep the more-used one

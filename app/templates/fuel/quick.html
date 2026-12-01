@@ -416,6 +416,12 @@ document.addEventListener('DOMContentLoaded', function() {
         newStation.value = '';
         if (c.saved_station_id && stationSel && stationSel.querySelector('option[value="' + c.saved_station_id + '"]')) {
             stationSel.value = String(c.saved_station_id);
+            if (c.adds_location) {
+                // A saved station with no location yet: add this one to it.
+                newStation.value = JSON.stringify({saved_station_id: c.saved_station_id, name: c.name, brand: c.brand,
+                    address: c.address, city: c.city, postcode: c.postcode, lat: c.lat, lon: c.lon,
+                    source: c.source, external_id: c.external_id});
+            }
         } else {
             if (stationSel) stationSel.value = '';
             newStation.value = JSON.stringify({name: c.name, brand: c.brand, address: c.address, city: c.city,

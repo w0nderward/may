@@ -78,6 +78,15 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   service. May checks gallons x price against the total (restoring missed
   decimal points) and uses your last odometer to pick the right number off
   the dashboard. Every photo is attached to the fill-up.
+- **No more duplicate stations from "Find my station"**: a looked-up station
+  is matched to your saved ones by location, by street address, and (for a
+  saved station with no location yet) by name. When it matches, the saved
+  station gains the location and any missing address details instead of a
+  new one being created.
+- **Merge stations**: the Stations page lists pairs that look like the same
+  station with a one-tap Merge, and each station's edit page can merge it
+  into any other. Price history moves across, fill-ups are renamed, and
+  missing details are copied over.
 - Each of these can be switched off under Settings → Notifications. Digests
   wait until 8 a.m. server time; set `TZ` (e.g. `America/Chicago`) on the
   container so that is your 8 a.m. `tzdata` is now in the image.

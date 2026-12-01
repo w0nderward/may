@@ -39,6 +39,34 @@
     </div>
 </div>
 
+{% if duplicates and can_write('stations') %}
+<!-- Likely duplicate stations -->
+<div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 p-4" data-station-duplicates>
+    <h2 class="text-sm font-medium text-amber-900 dark:text-amber-200">{{ _('These look like the same station') }}</h2>
+    <p class="text-xs text-amber-800 dark:text-amber-300 mb-3">{{ _('Merging keeps the first one, moves the price history and fill-ups across, and fills in any details it is missing.') }}</p>
+    <ul class="space-y-2">
+        {% for keep, drop in duplicates %}
+        <li class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span class="text-gray-800 dark:text-gray-200">
+                <strong>{{ keep.name }}</strong>{% if keep.address %} · {{ keep.address }}{% endif %}
+                <span class="text-gray-500">{{ _('and') }}</span>
+                <strong>{{ drop.name }}</strong>{% if drop.address %} · {{ drop.address }}{% endif %}
+            </span>
+            <span class="flex items-center gap-3">
+                <a href="{{ url_for('stations.edit', station_id=drop.id) }}" class="text-xs text-gray-600 dark:text-gray-300 underline">{{ _('Review') }}</a>
+                <form method="POST" action="{{ url_for('stations.merge', station_id=drop.id) }}"
+                      onsubmit="return confirm({{ _('Merge these two stations? This cannot be undone.')|tojson|forceescape }});">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="into_id" value="{{ keep.id }}">
+                    <button type="submit" class="px-3 py-1 rounded-md text-xs font-medium text-white bg-amber-600 hover:bg-amber-700">{{ _('Merge') }}</button>
+                </form>
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
 {% if stations %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
     <ul class="divide-y divide-gray-200 dark:divide-gray-700">

@@ -19,10 +19,12 @@ def index():
         FuelStation.is_favorite.desc(),
         FuelStation.times_used.desc()
     ).all()
+    from app.services.station_merge import likely_duplicates
 
     return render_template(
         'stations/index.html',
         stations=stations,
+        duplicates=likely_duplicates(stations),
         uk_fuel_enabled=UKFuelPriceService.is_enabled(),
     )
 
@@ -86,7 +88,12 @@ def edit(station_id):
         flash(_('Station updated'), 'success')
         return redirect(url_for('stations.index'))
 
-    return render_template('stations/form.html', station=station)
+    from app.services.station_merge import is_duplicate
+    others = FuelStation.query.filter(FuelStation.id != station.id).order_by(FuelStation.name).all()
+    # Likely duplicates first in the merge list
+    others.sort(key=lambda s: (not is_duplicate(station, s), s.name.lower()))
+    return render_template('stations/form.html', station=station, merge_targets=others,
+                           likely_ids={s.id for s in others if is_duplicate(station, s)})
 
 
 @bp.route('/<int:station_id>/favorite', methods=['POST'])
@@ -305,10 +312,26 @@ def nearby():
     lon = request.args.get('lon', type=float)
     if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
         return jsonify({'error': _('Your location was not received.')}), 400
-    saved = FuelStation.query.filter(FuelStation.latitude.isnot(None),
-                                     FuelStation.longitude.isnot(None)).all()
+    saved = FuelStation.query.all()
     result = station_lookup.find_nearby(
         lat, lon, saved_stations=saved,
         google_key=AppSettings.get(station_lookup.SETTING_GOOGLE_KEY) or None,
         last_prices=last_paid_prices(saved))
     return jsonify(result)
+
+
+@bp.route('/<int:station_id>/merge', methods=['POST'])
+@login_required
+def merge(station_id):
+    """Merge this station into another (form field ``into_id``) and delete it."""
+    from app.services.station_merge import merge as do_merge
+    source = db.get_or_404(FuelStation, station_id)
+    target = db.session.get(FuelStation, request.form.get('into_id', type=int) or 0)
+    if target is None or target.id == source.id:
+        flash(_('Choose a different station to merge into.'), 'error')
+        return redirect(url_for('stations.edit', station_id=source.id))
+    name = source.name
+    result = do_merge(source, target)
+    flash(_('Merged "%(old)s" into "%(new)s" (%(prices)s prices and %(fills)s fill-ups moved).',
+            old=name, new=target.name, prices=result['prices'], fills=result['fill_ups']), 'success')
+    return redirect(url_for('stations.index'))

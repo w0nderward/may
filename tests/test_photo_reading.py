@@ -104,7 +104,8 @@ def _draw_pump(values):
     return out.getvalue()
 
 
-@pytest.mark.skipif(shutil.which('tesseract') is None, reason='Tesseract is not installed')
+@pytest.mark.skipif(shutil.which('tesseract') is None or not pr.ssd_available(),
+                    reason='Tesseract or the seven-segment model is not installed')
 def test_reads_a_drawn_pump_display():
     found = pr.read_pump(_draw_pump(['33.29', '11.482', '2.899']))
     assert (found.get('volume'), found.get('price_per_unit'), found.get('total_cost')) == (11.482, 2.899, 33.29)

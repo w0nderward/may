@@ -109,7 +109,11 @@
                     filled: {{ _('Filled in from')|tojson }},
                     save: {{ _('Check the details and save.')|tojson }},
                     price: {{ _('Price')|tojson }},
+                    already: {{ _('You already have this station saved as')|tojson }},
+                    openIt: {{ _('Open it instead')|tojson }},
                 };
+                const editingId = {{ (station.id if station else none)|tojson }};
+                const editUrl = {{ url_for('stations.edit', station_id=0)|tojson }};
                 const SOURCES = {openstreetmap: 'OpenStreetMap', google_places: 'Google Maps', saved: {{ _('your saved stations')|tojson }}};
                 function setField(id, value) {
                     const el = document.getElementById(id);
@@ -125,6 +129,14 @@
                     const prices = Object.entries(c.prices || {}).map(([k, v]) => k + ' ' + Number(v).toFixed(3));
                     status.textContent = L.filled + ' ' + (SOURCES[c.source] || c.source) + '. ' +
                         (prices.length ? L.price + ': ' + prices.join(', ') + '. ' : '') + L.save;
+                    if (c.saved_station_id && c.saved_station_id !== editingId) {
+                        status.textContent = L.already + ' "' + c.name + '". ';
+                        const a = document.createElement('a');
+                        a.href = editUrl.replace('/0/', '/' + c.saved_station_id + '/');
+                        a.className = 'text-primary-600 underline';
+                        a.textContent = L.openIt;
+                        status.appendChild(a);
+                    }
                 }
                 function list(cands) {
                     choices.innerHTML = '';
@@ -190,6 +202,25 @@
                 </div>
             </div>
         </form>
+
+        {% if station and merge_targets and can_write('stations') %}
+        <!-- Merge this station into another -->
+        <form method="POST" action="{{ url_for('stations.merge', station_id=station.id) }}" data-station-merge
+              class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-3"
+              onsubmit="return confirm({{ _('Merge this station into the one you picked? This cannot be undone.')|tojson|forceescape }});">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h2 class="text-base font-medium text-gray-900 dark:text-white">{{ _('Duplicate of another station?') }}</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ _("Merge this station into the one you keep. Its price history and fill-ups move across, any details the other one is missing are copied over, and this one is deleted.") }}</p>
+            <div class="flex flex-wrap gap-2">
+                <select name="into_id" class="flex-1 min-w-0 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm">
+                    {% for other in merge_targets %}
+                    <option value="{{ other.id }}">{{ other.name }}{% if other.address %} · {{ other.address }}{% endif %}{% if other.id in likely_ids %} ({{ _('looks like a match') }}){% endif %}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="px-4 py-2 rounded-md text-sm font-medium text-white bg-amber-600 hover:bg-amber-700">{{ _('Merge into it') }}</button>
+            </div>
+        </form>
+        {% endif %}
 
         {% if station %}
         <form id="delete-form" method="POST" action="{{ url_for('stations.delete', station_id=station.id) }}" class="hidden">
