@@ -5,6 +5,7 @@ from flask_babel import gettext as _
 from app import db, DATE_FORMATS
 from app.models import Reminder, Vehicle, REMINDER_TYPES, RECURRENCE_OPTIONS
 from app.utils import utcnow
+from app.security import get_safe_redirect_url
 
 bp = Blueprint('reminders', __name__, url_prefix='/reminders')
 
@@ -225,7 +226,7 @@ def complete(reminder_id):
     if return_to == 'vehicle':
         return redirect(url_for('vehicles.view', vehicle_id=reminder.vehicle_id))
 
-    return redirect(url_for('reminders.index'))
+    return redirect(get_safe_redirect_url(request.form.get('next'), 'reminders.index'))
 
 
 @bp.route('/<int:reminder_id>/uncomplete', methods=['POST'])
