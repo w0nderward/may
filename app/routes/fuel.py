@@ -334,6 +334,20 @@ def edit(log_id):
         return redirect(url_for('fuel.index'))
 
     if request.method == 'POST':
+        # Check every number against its limit before anything is changed. A
+        # blank is fine (it clears the field); too large or not a number is not.
+        for field, label, maximum in (
+            ('volume', 'Volume', 10000),
+            ('price_per_unit', 'Price per unit', MAX_PRICE_PER_UNIT),
+            ('discount_per_unit', 'Discount per unit', MAX_PRICE_PER_UNIT),
+            ('total_cost', 'Total cost', MAX_TOTAL_COST),
+            ('sales_tax', 'Sales tax', MAX_TOTAL_COST),
+        ):
+            _, err = validate_positive_number(request.form.get(field), label, max_value=maximum)
+            if err:
+                flash(err, 'error')
+                return redirect(url_for('fuel.edit', log_id=log.id))
+
         # Validate a derived price before mutating the log or its station history.
         derived_price = None
         # An explicit blank still means clear the price (and its history).
