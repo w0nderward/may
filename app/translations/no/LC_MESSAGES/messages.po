@@ -6020,3 +6020,21 @@ msgstr "Ingen dokumenter for dette kjøretøyet ennå."
 
 msgid "No reminders match these filters."
 msgstr "Ingen påminnelser samsvarer med disse filtrene."
+
+msgid "Delete this part?"
+msgstr "Slette denne delen?"
+
+msgid "Delete this trip?"
+msgstr "Slette denne turen?"
+
+msgid "Every %(interval)s"
+msgstr "Hver %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Hver %(num)d. måned"
+
+msgid "Every month"
+msgstr "Hver måned"
+
+msgid "No trips match these filters."
+msgstr "Ingen turer samsvarer med disse filtrene."

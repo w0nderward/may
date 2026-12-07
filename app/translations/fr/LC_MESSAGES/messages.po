@@ -6073,3 +6073,21 @@ msgstr "Aucun document pour ce véhicule pour l’instant."
 
 msgid "No reminders match these filters."
 msgstr "Aucun rappel ne correspond à ces filtres."
+
+msgid "Delete this part?"
+msgstr "Supprimer cette pièce ?"
+
+msgid "Delete this trip?"
+msgstr "Supprimer ce trajet ?"
+
+msgid "Every %(interval)s"
+msgstr "Tous les %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Tous les %(num)d mois"
+
+msgid "Every month"
+msgstr "Tous les mois"
+
+msgid "No trips match these filters."
+msgstr "Aucun trajet ne correspond à ces filtres."

@@ -6027,3 +6027,21 @@ msgstr "Pro toto vozidlo zatím nejsou žádné dokumenty."
 
 msgid "No reminders match these filters."
 msgstr "Těmto filtrům neodpovídají žádné připomínky."
+
+msgid "Delete this part?"
+msgstr "Smazat tento díl?"
+
+msgid "Delete this trip?"
+msgstr "Smazat tuto jízdu?"
+
+msgid "Every %(interval)s"
+msgstr "Každých %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Každých %(num)d měs."
+
+msgid "Every month"
+msgstr "Každý měsíc"
+
+msgid "No trips match these filters."
+msgstr "Těmto filtrům neodpovídají žádné jízdy."

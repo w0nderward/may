@@ -6034,3 +6034,21 @@ msgstr "Inga dokument för det här fordonet ännu."
 
 msgid "No reminders match these filters."
 msgstr "Inga påminnelser matchar de här filtren."
+
+msgid "Delete this part?"
+msgstr "Ta bort den här delen?"
+
+msgid "Delete this trip?"
+msgstr "Ta bort den här resan?"
+
+msgid "Every %(interval)s"
+msgstr "Var %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Var %(num)d:e månad"
+
+msgid "Every month"
+msgstr "Varje månad"
+
+msgid "No trips match these filters."
+msgstr "Inga resor matchar de här filtren."

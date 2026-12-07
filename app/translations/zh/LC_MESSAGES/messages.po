@@ -5850,3 +5850,21 @@ msgstr "该车辆暂无文档。"
 
 msgid "No reminders match these filters."
 msgstr "没有符合筛选条件的提醒。"
+
+msgid "Delete this part?"
+msgstr "删除此部件？"
+
+msgid "Delete this trip?"
+msgstr "删除此行程？"
+
+msgid "Every %(interval)s"
+msgstr "每 %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "每 %(num)d 个月"
+
+msgid "Every month"
+msgstr "每月"
+
+msgid "No trips match these filters."
+msgstr "没有符合筛选条件的行程。"

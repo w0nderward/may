@@ -5954,3 +5954,21 @@ msgstr "لا توجد مستندات لهذه المركبة بعد."
 
 msgid "No reminders match these filters."
 msgstr "لا توجد تذكيرات تطابق هذه المرشحات."
+
+msgid "Delete this part?"
+msgstr "حذف هذا الجزء؟"
+
+msgid "Delete this trip?"
+msgstr "حذف هذه الرحلة؟"
+
+msgid "Every %(interval)s"
+msgstr "كل %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "كل %(num)d أشهر"
+
+msgid "Every month"
+msgstr "كل شهر"
+
+msgid "No trips match these filters."
+msgstr "لا توجد رحلات تطابق هذه المرشحات."

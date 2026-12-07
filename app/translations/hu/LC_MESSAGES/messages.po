@@ -6059,3 +6059,21 @@ msgstr "Ehhez a járműhöz még nincs dokumentum."
 
 msgid "No reminders match these filters."
 msgstr "Egy emlékeztető sem felel meg ezeknek a szűrőknek."
+
+msgid "Delete this part?"
+msgstr "Biztos, hogy törlöd ezt az alkatrészt?"
+
+msgid "Delete this trip?"
+msgstr "Biztos, hogy törlöd ezt az utat?"
+
+msgid "Every %(interval)s"
+msgstr "%(interval)s-ként"
+
+msgid "Every %(num)d months"
+msgstr "%(num)d havonta"
+
+msgid "Every month"
+msgstr "Havonta"
+
+msgid "No trips match these filters."
+msgstr "Egy út sem felel meg ezeknek a szűrőknek."

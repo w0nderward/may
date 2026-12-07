@@ -6061,3 +6061,21 @@ msgstr "Nog geen documenten voor dit voertuig."
 
 msgid "No reminders match these filters."
 msgstr "Geen herinneringen voldoen aan deze filters."
+
+msgid "Delete this part?"
+msgstr "Dit onderdeel verwijderen?"
+
+msgid "Delete this trip?"
+msgstr "Deze rit verwijderen?"
+
+msgid "Every %(interval)s"
+msgstr "Elke %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Elke %(num)d maanden"
+
+msgid "Every month"
+msgstr "Elke maand"
+
+msgid "No trips match these filters."
+msgstr "Geen ritten voldoen aan deze filters."

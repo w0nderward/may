@@ -5861,3 +5861,21 @@ msgstr "この車両の書類はまだありません。"
 
 msgid "No reminders match these filters."
 msgstr "この条件に一致するリマインダーはありません。"
+
+msgid "Delete this part?"
+msgstr "この部品を削除しますか？"
+
+msgid "Delete this trip?"
+msgstr "このトリップを削除しますか？"
+
+msgid "Every %(interval)s"
+msgstr "%(interval)sごと"
+
+msgid "Every %(num)d months"
+msgstr "%(num)dか月ごと"
+
+msgid "Every month"
+msgstr "毎月"
+
+msgid "No trips match these filters."
+msgstr "この条件に一致するトリップはありません。"

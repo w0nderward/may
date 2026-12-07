@@ -5868,3 +5868,21 @@ msgstr "이 차량의 문서가 아직 없습니다."
 
 msgid "No reminders match these filters."
 msgstr "이 필터와 일치하는 알림이 없습니다."
+
+msgid "Delete this part?"
+msgstr "이 부품을 삭제하시겠습니까?"
+
+msgid "Delete this trip?"
+msgstr "이 운행을 삭제하시겠습니까?"
+
+msgid "Every %(interval)s"
+msgstr "%(interval)s마다"
+
+msgid "Every %(num)d months"
+msgstr "%(num)d개월마다"
+
+msgid "Every month"
+msgstr "매월"
+
+msgid "No trips match these filters."
+msgstr "이 필터와 일치하는 운행이 없습니다."

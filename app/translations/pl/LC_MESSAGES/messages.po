@@ -6034,3 +6034,21 @@ msgstr "Brak dokumentów dla tego pojazdu."
 
 msgid "No reminders match these filters."
 msgstr "Żadne przypomnienie nie pasuje do tych filtrów."
+
+msgid "Delete this part?"
+msgstr "Usunąć tę część?"
+
+msgid "Delete this trip?"
+msgstr "Usunąć tę podróż?"
+
+msgid "Every %(interval)s"
+msgstr "Co %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Co %(num)d mies."
+
+msgid "Every month"
+msgstr "Co miesiąc"
+
+msgid "No trips match these filters."
+msgstr "Żadna podróż nie pasuje do tych filtrów."

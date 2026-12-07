@@ -6034,3 +6034,21 @@ msgstr "Ingen dokumenter for dette køretøj endnu."
 
 msgid "No reminders match these filters."
 msgstr "Ingen påmindelser matcher disse filtre."
+
+msgid "Delete this part?"
+msgstr "Slet denne del?"
+
+msgid "Delete this trip?"
+msgstr "Slet denne tur?"
+
+msgid "Every %(interval)s"
+msgstr "Hver %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Hver %(num)d. måned"
+
+msgid "Every month"
+msgstr "Hver måned"
+
+msgid "No trips match these filters."
+msgstr "Ingen ture matcher disse filtre."

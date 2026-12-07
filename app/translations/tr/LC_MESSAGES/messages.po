@@ -6040,3 +6040,21 @@ msgstr "Bu araç için henüz belge yok."
 
 msgid "No reminders match these filters."
 msgstr "Bu filtrelerle eşleşen hatırlatıcı yok."
+
+msgid "Delete this part?"
+msgstr "Bu parça silinsin mi?"
+
+msgid "Delete this trip?"
+msgstr "Bu yolculuk silinsin mi?"
+
+msgid "Every %(interval)s"
+msgstr "Her %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Her %(num)d ayda bir"
+
+msgid "Every month"
+msgstr "Her ay"
+
+msgid "No trips match these filters."
+msgstr "Bu filtrelerle eşleşen yolculuk yok."

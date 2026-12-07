@@ -6024,3 +6024,21 @@ msgstr "Tälle ajoneuvolle ei ole vielä asiakirjoja."
 
 msgid "No reminders match these filters."
 msgstr "Mikään muistutus ei vastaa näitä suodattimia."
+
+msgid "Delete this part?"
+msgstr "Poistetaanko tämä osa?"
+
+msgid "Delete this trip?"
+msgstr "Poistetaanko tämä matka?"
+
+msgid "Every %(interval)s"
+msgstr "%(interval)s välein"
+
+msgid "Every %(num)d months"
+msgstr "%(num)d kuukauden välein"
+
+msgid "Every month"
+msgstr "Kuukausittain"
+
+msgid "No trips match these filters."
+msgstr "Mikään matka ei vastaa näitä suodattimia."

@@ -5881,3 +5881,27 @@ msgstr ""
 #: app/templates
 msgid "No reminders match these filters."
 msgstr ""
+
+#: app/templates
+msgid "Delete this part?"
+msgstr ""
+
+#: app/templates
+msgid "Delete this trip?"
+msgstr ""
+
+#: app/templates
+msgid "Every %(interval)s"
+msgstr ""
+
+#: app/templates
+msgid "Every %(num)d months"
+msgstr ""
+
+#: app/templates
+msgid "Every month"
+msgstr ""
+
+#: app/templates
+msgid "No trips match these filters."
+msgstr ""

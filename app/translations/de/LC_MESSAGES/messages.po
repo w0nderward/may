@@ -6100,3 +6100,21 @@ msgstr "Für dieses Fahrzeug gibt es noch keine Dokumente."
 
 msgid "No reminders match these filters."
 msgstr "Keine Erinnerungen entsprechen diesen Filtern."
+
+msgid "Delete this part?"
+msgstr "Dieses Teil löschen?"
+
+msgid "Delete this trip?"
+msgstr "Diese Fahrt löschen?"
+
+msgid "Every %(interval)s"
+msgstr "Alle %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Alle %(num)d Monate"
+
+msgid "Every month"
+msgstr "Jeden Monat"
+
+msgid "No trips match these filters."
+msgstr "Keine Fahrten entsprechen diesen Filtern."

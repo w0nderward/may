@@ -6042,3 +6042,21 @@ msgstr "Для этого автомобиля пока нет документ�
 
 msgid "No reminders match these filters."
 msgstr "Нет напоминаний, подходящих под эти фильтры."
+
+msgid "Delete this part?"
+msgstr "Удалить эту деталь?"
+
+msgid "Delete this trip?"
+msgstr "Удалить эту поездку?"
+
+msgid "Every %(interval)s"
+msgstr "Каждые %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Каждые %(num)d мес."
+
+msgid "Every month"
+msgstr "Каждый месяц"
+
+msgid "No trips match these filters."
+msgstr "Нет поездок, подходящих под эти фильтры."

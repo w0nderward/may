@@ -6069,3 +6069,21 @@ msgstr "Ancora nessun documento per questo veicolo."
 
 msgid "No reminders match these filters."
 msgstr "Nessun promemoria corrisponde a questi filtri."
+
+msgid "Delete this part?"
+msgstr "Eliminare questo ricambio?"
+
+msgid "Delete this trip?"
+msgstr "Eliminare questo viaggio?"
+
+msgid "Every %(interval)s"
+msgstr "Ogni %(interval)s"
+
+msgid "Every %(num)d months"
+msgstr "Ogni %(num)d mesi"
+
+msgid "Every month"
+msgstr "Ogni mese"
+
+msgid "No trips match these filters."
+msgstr "Nessun viaggio corrisponde a questi filtri."
