@@ -244,7 +244,7 @@ def uncomplete(reminder_id):
     db.session.commit()
 
     flash(_('Reminder marked as not completed'), 'success')
-    return redirect(url_for('reminders.index'))
+    return redirect(get_safe_redirect_url(request.form.get('next'), 'reminders.index'))
 
 
 @bp.route('/<int:reminder_id>/delete', methods=['POST'])
