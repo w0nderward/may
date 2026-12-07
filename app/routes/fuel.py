@@ -343,7 +343,7 @@ def edit(log_id):
             ('total_cost', 'Total cost', MAX_TOTAL_COST),
             ('sales_tax', 'Sales tax', MAX_TOTAL_COST),
         ):
-            _, err = validate_positive_number(request.form.get(field), label, max_value=maximum)
+            _value, err = validate_positive_number(request.form.get(field), label, max_value=maximum)
             if err:
                 flash(err, 'error')
                 return redirect(url_for('fuel.edit', log_id=log.id))

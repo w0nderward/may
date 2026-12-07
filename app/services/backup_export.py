@@ -336,7 +336,7 @@ def build_full_backup(user, upload_folder, dest):
             })
 
     # Build manifest and create ZIP
-        manifest = {
+    manifest = {
         'version': APP_VERSION,
         'created_at': utcnow().isoformat(),
         'username': user.username,

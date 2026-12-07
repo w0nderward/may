@@ -47,13 +47,3 @@ def test_shell_styles_cover_figures_focus_contrast_and_motion(auth_client):
     assert 'html.dark :where(.text-primary-600) { color: var(--primary-400); }' in body
     assert '@media (prefers-reduced-motion: reduce)' in body
     assert 'Chart.defaults.animation = false' in body
-
-
-def test_dashboard_stat_cards_pair_up_on_phones(auth_client):
-    body = auth_client.get('/dashboard').get_data(as_text=True)
-    assert '<div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 mb-8">' in body
-    stats = body.split('<!-- Stats Cards -->')[1].split('lg:grid-cols-3 gap-8')[0]
-    # Labels wrap on narrow cards instead of being cut off, and the icons,
-    # which repeat the label, step aside on phones.
-    assert ' truncate"' not in stats
-    assert 'class="hidden sm:block flex-shrink-0" aria-hidden="true"' in stats

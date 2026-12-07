@@ -49,7 +49,7 @@ from app.models import (
 
 
 # Tailwind classes that let a box scroll sideways rather than overflow the page.
-SCROLLABLE = {'overflow-x-auto', 'overflow-x-scroll', 'overflow-auto', 'overflow-scroll'}
+SCROLLABLE = {'overflow-x-auto', 'overflow-x-scroll', 'overflow-auto', 'overflow-scroll', 'ds-table-wrap'}
 
 # A button-shaped link or button: inline-flex with horizontal padding.
 BUTTON_PADDING = re.compile(r'\bpx-\d')
@@ -376,3 +376,10 @@ def test_quick_fuel_shortcut_is_reachable_on_phones(auth_client, test_user):
     test_user.show_quick_entry = False
     db.session.commit()
     assert 'data-mobile-quick-fuel' not in auth_client.get('/dashboard').text
+
+
+def test_ds_table_wrap_scrolls():
+    """The scanner trusts .ds-table-wrap to scroll; hold the stylesheet to it."""
+    from pathlib import Path
+    css = (Path(__file__).resolve().parent.parent / 'app' / 'static' / 'css' / 'ds.css').read_text(encoding='utf-8')
+    assert '.ds-table-wrap { overflow-x: auto; }' in css

@@ -533,6 +533,8 @@ class Vehicle(db.Model):
                   self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
         points += [(c.date, c.odometer) for c in self.charging_sessions.filter(
             ChargingSession.odometer.isnot(None), ChargingSession.odometer > 0).all()]
+        points += [(e.date, e.odometer) for e in self.expenses.filter(
+            Expense.odometer.isnot(None), Expense.odometer > 0).all()]
         before = [value for day, value in points if day and day < start]
         within = [value for day, value in points if day and start <= day < end]
         if not within:
