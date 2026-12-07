@@ -2408,9 +2408,7 @@ msgid "API Key"
 msgstr ""
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
 msgstr ""
 
 #: app/templates/auth/settings.html:785
@@ -2430,7 +2428,7 @@ msgid "Done"
 msgstr ""
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
+msgid "Connect GloveBox with external services and applications"
 msgstr ""
 
 #: app/templates/auth/settings.html:834
@@ -2722,11 +2720,7 @@ msgid "Save Tessie Settings"
 msgstr ""
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts "
-"by postcode and records the prices, so price history and Cheapest Fuel "
-"stay up to date without manual entry."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
 msgstr ""
 
 #: app/templates/auth/settings.html:1301
@@ -3060,7 +3054,7 @@ msgid "Application Branding"
 msgstr ""
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
+msgid "Customize how GloveBox appears to all users"
 msgstr ""
 
 #: app/templates/auth/settings.html:1767
