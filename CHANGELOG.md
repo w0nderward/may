@@ -10,6 +10,13 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+### Added
+
+- **Your fill-ups at a station** (from May v0.47.3, #447). Each fuel station's page
+  shows the number of fill-ups, total volume, total spent, average price paid
+  and the dates covered, for all time or a chosen period. Only fill-ups on
+  vehicles you can access count.
+
 ### Changed
 
 - **Automatic releases.** Updating `main` now publishes the next release
