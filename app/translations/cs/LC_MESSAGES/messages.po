@@ -5940,3 +5940,6 @@ msgstr "Záloha uložena"
 
 msgid "Backup deleted"
 msgstr "Záloha smazána"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Nebyl nalezen obchod, datum ani celková částka. Zkuste rovnější a bližší fotku."

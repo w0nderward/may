@@ -5933,3 +5933,6 @@ msgstr "Sikkerhetskopi lagret"
 
 msgid "Backup deleted"
 msgstr "Sikkerhetskopi slettet"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Fant ingen butikk, dato eller sum. Prøv et rettere bilde nærmere."

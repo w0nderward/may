@@ -5937,3 +5937,6 @@ msgstr "Varmuuskopio tallennettu"
 
 msgid "Backup deleted"
 msgstr "Varmuuskopio poistettu"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Kauppaa, päivämäärää tai loppusummaa ei löytynyt. Kokeile suorempaa, lähempää kuvaa."

@@ -5953,3 +5953,6 @@ msgstr "Yedek kaydedildi"
 
 msgid "Backup deleted"
 msgstr "Yedek silindi"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Mağaza, tarih veya toplam bulunamadı. Daha düz ve yakın bir fotoğraf deneyin."

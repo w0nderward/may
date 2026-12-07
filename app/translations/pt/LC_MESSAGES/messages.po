@@ -5964,3 +5964,6 @@ msgstr "Cópia guardada"
 
 msgid "Backup deleted"
 msgstr "Cópia eliminada"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Não foi encontrado estabelecimento, data nem total. Tente uma foto mais reta e próxima."

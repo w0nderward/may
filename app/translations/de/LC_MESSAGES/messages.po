@@ -6013,3 +6013,6 @@ msgstr "Backup gespeichert"
 
 msgid "Backup deleted"
 msgstr "Backup gelöscht"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Kein Geschäft, Datum oder Gesamtbetrag gefunden. Versuchen Sie ein geraderes, näheres Foto."

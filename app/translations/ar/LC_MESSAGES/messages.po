@@ -5867,3 +5867,6 @@ msgstr "تم حفظ النسخة الاحتياطية"
 
 msgid "Backup deleted"
 msgstr "تم حذف النسخة الاحتياطية"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "لم يتم العثور على متجر أو تاريخ أو إجمالي. جرّب صورة أكثر استقامة وقربًا."

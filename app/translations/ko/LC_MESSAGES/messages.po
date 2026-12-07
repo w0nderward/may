@@ -5781,3 +5781,6 @@ msgstr "백업이 저장되었습니다"
 
 msgid "Backup deleted"
 msgstr "백업이 삭제되었습니다"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "상점, 날짜, 합계를 찾지 못했습니다. 더 똑바로 가까이에서 찍어 보세요."

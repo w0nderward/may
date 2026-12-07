@@ -5763,3 +5763,6 @@ msgstr "备份已保存"
 
 msgid "Backup deleted"
 msgstr "备份已删除"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "未找到商店、日期或合计。请拍摄更端正、更近的照片。"

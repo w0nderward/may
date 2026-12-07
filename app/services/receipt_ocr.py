@@ -168,3 +168,97 @@ def scan_receipt(data):
     result = parse_receipt(text)
     result['text'] = text[:2000]
     return result
+
+
+# --- General (non-fuel) receipts: shop, date and total -----------------------
+
+_MONTHS = {m: i for i, m in enumerate(
+    ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], 1)}
+_EXPENSE_TOTAL_RANGE = (0.01, 1_000_000)
+_NOT_A_SHOP = re.compile(
+    r'TOTAL|TAX|CHANGE|CASH|VISA|MASTERCARD|CARD|DEBIT|CREDIT|RECEIPT|INVOICE|THANK|WELCOME|TEL|PHONE|'
+    r'WWW|HTTP|@|ORDER|TABLE|SERVER|DATE|TIME|STORE\s*#|\bNO\b', re.I)
+
+
+def _valid_date(year, month, day, today=None):
+    from datetime import date
+    today = today or date.today()
+    if year < 100:
+        year += 2000
+    try:
+        found = date(year, month, day)
+    except ValueError:
+        return None
+    if found.year < 2000 or found > date.fromordinal(today.toordinal() + 1):
+        return None
+    return found.isoformat()
+
+
+def _find_date(text, today=None):
+    t = text.upper()
+    m = re.search(r'\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b', t)
+    if m:
+        d = _valid_date(int(m.group(1)), int(m.group(2)), int(m.group(3)), today)
+        if d:
+            return d
+    for m in re.finditer(r'\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})\b', t):
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        # Month first (US) unless that is impossible.
+        for month, day in ((a, b), (b, a)) if a <= 12 else ((b, a),):
+            d = _valid_date(y, month, day, today)
+            if d:
+                return d
+    m = re.search(r'\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b', t)
+    if m:
+        return _valid_date(int(m.group(3)), _MONTHS[m.group(1)], int(m.group(2)), today)
+    m = re.search(r'\b(\d{1,2})\s+(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?,?\s+(\d{4})\b', t)
+    if m:
+        return _valid_date(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)), today)
+    return None
+
+
+def _find_total(text):
+    totals = []
+    for raw in _clean(text or '').splitlines():
+        line = raw.strip()
+        if 'SUBTOTAL' in line or 'SUB TOTAL' in line or 'TAX' in line:
+            continue
+        if re.search(r'\b(?:TOTAL|AMOUNT\s*DUE|BALANCE\s*DUE|GRAND\s*TOTAL|AMT|SALE)\b', line):
+            for m in re.finditer(r'(?<![\d.,])\d{1,6}[.,]\d{2}(?!\d)', line):
+                value = _num(m.group(0))
+                if value is not None and _within(value, _EXPENSE_TOTAL_RANGE):
+                    totals.append(value)
+    return max(totals) if totals else None
+
+
+def _find_vendor(text):
+    for raw in (text or '').splitlines()[:8]:
+        line = re.sub(r'#\s*\d+', ' ', raw)
+        line = re.sub(r'\s+', ' ', re.sub(r'[^\w &\'.,-]', ' ', line)).strip()
+        letters = sum(c.isalpha() for c in line)
+        if letters >= 3 and letters >= len(line) * 0.6 and not _NOT_A_SHOP.search(line):
+            return line[:60]
+    return None
+
+
+def parse_expense_receipt(text, today=None):
+    """{'vendor', 'date' (ISO), 'cost'} for whatever can be read; keys only when found."""
+    found = {}
+    vendor = _find_vendor(text)
+    if vendor:
+        found['vendor'] = vendor
+    day = _find_date(text or '', today)
+    if day:
+        found['date'] = day
+    total = _find_total(text)
+    if total is not None:
+        found['cost'] = total
+    found['confidence'] = 'high' if len(found) == 3 else 'low'
+    return found
+
+
+def scan_expense_receipt(data):
+    text = ocr_image(data)
+    result = parse_expense_receipt(text)
+    result['text'] = text[:2000]
+    return result

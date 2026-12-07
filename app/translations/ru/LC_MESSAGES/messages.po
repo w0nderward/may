@@ -5955,3 +5955,6 @@ msgstr "Резервная копия сохранена"
 
 msgid "Backup deleted"
 msgstr "Резервная копия удалена"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Магазин, дата и итог не найдены. Попробуйте сделать более ровный снимок крупнее."

@@ -5974,3 +5974,6 @@ msgstr "Back-up opgeslagen"
 
 msgid "Backup deleted"
 msgstr "Back-up verwijderd"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Geen winkel, datum of totaal gevonden. Probeer een rechtere, dichtere foto."

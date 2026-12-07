@@ -40,6 +40,18 @@
                     </select>
                 </div>
 
+                {% if scan_available and not expense %}
+                <div class="sm:col-span-2">
+                    <label for="expense_receipt_photo"
+                           class="flex items-center justify-center gap-2 px-3 py-3 rounded-lg border-2 border-dashed border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 cursor-pointer text-sm font-medium">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.66-.9l.82-1.2A2 2 0 0110.07 4h3.86a2 2 0 011.66.9l.82 1.2a2 2 0 001.66.9H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3" stroke-width="2"/></svg>
+                        {{ _('Fill in from a photo') }} &middot; {{ _('Receipt') }}
+                    </label>
+                    <input type="file" id="expense_receipt_photo" accept="image/*" capture="environment" class="sr-only">
+                    <p id="expense-scan-status" class="mt-1 text-xs text-gray-500 dark:text-gray-400" aria-live="polite"></p>
+                </div>
+                {% endif %}
+
                 <div>
                     <label for="date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Date') }} *</label>
                     <input type="text" name="date" id="date" required data-datepicker data-default-today
@@ -155,6 +167,37 @@
 {% endblock %}
 
 {% block extra_scripts %}
+<script>
+    (function() {
+        const input = document.getElementById('expense_receipt_photo');
+        if (!input) return;
+        const status = document.getElementById('expense-scan-status');
+        const guessed = {{ _('Some figures were guessed. Please check them.')|tojson }};
+        function setValue(id, value) {
+            const el = document.getElementById(id);
+            if (!el || el.value) return;  // never overwrite what was typed
+            if (el._flatpickr) { el._flatpickr.setDate(value, true); } else { el.value = value; }
+            el.dispatchEvent(new Event('input', {bubbles: true}));
+        }
+        input.addEventListener('change', async function() {
+            if (!input.files[0]) return;
+            status.textContent = '…';
+            const body = new FormData();
+            body.append('photo', input.files[0]);
+            const token = document.querySelector('input[name="csrf_token"]');
+            if (token) body.append('csrf_token', token.value);
+            try {
+                const resp = await fetch({{ url_for('expenses.scan_receipt')|tojson }}, {method: 'POST', body: body});
+                const data = await resp.json();
+                if (!resp.ok) { status.textContent = data.error || ''; return; }
+                if (data.cost !== undefined) setValue('cost', String(data.cost));
+                if (data.date) setValue('date', data.date);
+                if (data.vendor) setValue('vendor', data.vendor);
+                status.textContent = data.confidence === 'high' ? '✓' : guessed;
+            } catch (e) { status.textContent = ''; }
+        });
+    })();
+</script>
 <script>
     (function() {
         const vehicleSelect = document.getElementById('vehicle_id');

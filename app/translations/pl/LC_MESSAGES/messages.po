@@ -5947,3 +5947,6 @@ msgstr "Kopia zapasowa zapisana"
 
 msgid "Backup deleted"
 msgstr "Kopia zapasowa usunięta"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Nie znaleziono sklepu, daty ani sumy. Proszę spróbować zrobić prostsze i bliższe zdjęcie."

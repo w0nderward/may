@@ -5765,3 +5765,7 @@ msgstr ""
 #: app/templates/auth/settings.html
 msgid "Backup deleted"
 msgstr ""
+
+#: app/routes/expenses.py
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr ""

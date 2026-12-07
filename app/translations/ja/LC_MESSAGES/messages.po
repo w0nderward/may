@@ -5774,3 +5774,6 @@ msgstr "バックアップを保存しました"
 
 msgid "Backup deleted"
 msgstr "バックアップを削除しました"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "店名、日付、合計が見つかりませんでした。もっと正面から近づいて撮影してください。"

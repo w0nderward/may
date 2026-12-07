@@ -5986,3 +5986,6 @@ msgstr "Sauvegarde enregistrée"
 
 msgid "Backup deleted"
 msgstr "Sauvegarde supprimée"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Aucun commerce, date ou total trouvé. Essayez une photo plus droite et plus proche."

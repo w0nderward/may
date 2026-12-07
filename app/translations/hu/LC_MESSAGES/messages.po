@@ -5972,3 +5972,6 @@ msgstr "Biztonsági másolat elmentve"
 
 msgid "Backup deleted"
 msgstr "Biztonsági másolat törölve"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Nem található üzlet, dátum vagy végösszeg. Próbáljon meg egyenesebb, közelebbi fényképet."

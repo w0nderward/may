@@ -30,6 +30,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - **Installed iPhone app.** The page no longer sits under the status bar or notch.
 - **Fuel edit limits.** The edit form now enforces the same number limits as add.
 
+- **Receipt photo for any expense.** On the new-expense form, "Fill in from a photo"
+  reads the shop, date and total from a receipt with the same local OCR as fuel
+  receipts (nothing leaves the server). It only fills empty fields.
+
 ### Changed
 
 - **Automatic releases.** Updating `main` now publishes the next release

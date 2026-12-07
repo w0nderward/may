@@ -1,7 +1,7 @@
 import os
 import uuid
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from flask_babel import gettext as _
@@ -231,6 +231,7 @@ def new():
         selected_vehicle_id = reminder.vehicle_id
 
     return render_template('expenses/form.html',
+                           scan_available=_scan_available(),
                            expense=None,
                            vehicles=vehicles,
                            categories=EXPENSE_CATEGORIES,
@@ -264,6 +265,7 @@ def edit(expense_id):
         except (ValueError, TypeError):
             flash(_('Invalid data submitted. Please check the date and cost fields.'), 'error')
             return render_template('expenses/form.html',
+                           scan_available=_scan_available(),
                                    expense=expense,
                                    vehicles=vehicles,
                                    categories=EXPENSE_CATEGORIES,
@@ -283,6 +285,7 @@ def edit(expense_id):
         return redirect(url_for('expenses.index'))
 
     return render_template('expenses/form.html',
+                           scan_available=_scan_available(),
                            expense=expense,
                            vehicles=vehicles,
                            categories=EXPENSE_CATEGORIES,
@@ -342,3 +345,27 @@ def delete_attachment(expense_id, attachment_id):
     db.session.commit()
     flash(_('Attachment deleted'), 'success')
     return redirect(url_for('expenses.edit', expense_id=expense_id))
+
+
+def _scan_available():
+    from app.services import receipt_ocr
+    return receipt_ocr.tesseract_available()
+
+
+@bp.route('/scan', methods=['POST'])
+@login_required
+def scan_receipt():
+    """Read shop, date and total from a receipt photo, on this server only."""
+    from app.services.receipt_ocr import scan_expense_receipt, ReceiptScanError
+    file = request.files.get('photo')
+    if not file:
+        return jsonify({'error': _('No photo was received.')}), 400
+    try:
+        result = scan_expense_receipt(file.read())
+    except ReceiptScanError as e:
+        return jsonify({'error': str(e)}), 422
+    found = {k: result[k] for k in ('vendor', 'date', 'cost') if k in result}
+    if not found:
+        return jsonify({'error': _('No shop, date or total found. Try a straighter, closer photo.'),
+                        'text': result.get('text', '')}), 422
+    return jsonify({**found, 'confidence': result.get('confidence', 'low')})

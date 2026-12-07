@@ -5947,3 +5947,6 @@ msgstr "Säkerhetskopia sparad"
 
 msgid "Backup deleted"
 msgstr "Säkerhetskopia borttagen"
+
+msgid "No shop, date or total found. Try a straighter, closer photo."
+msgstr "Ingen butik, datum eller summa hittades. Försök med ett rakare foto närmare."
