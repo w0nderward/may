@@ -58,7 +58,7 @@ def test_every_navigation_icon_is_drawn(auth_client):
     """A page whose icon is missing in the tab bar, sheets or sidebar shows a blank."""
     import re
     html = auth_client.get('/dashboard').text
-    parts = [html.split('class="tabbar')[1].split('</nav>')[0],
+    parts = [html.split('<nav class="tabbar')[1].split('</nav>')[0],
              html.split('id="sheet-more"')[1],
              html.split('data-sidebar')[1].split('</aside>')[0]]
     for part in parts:
