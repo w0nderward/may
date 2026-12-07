@@ -12,6 +12,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ### Changed
 
+- **Automatic releases.** Updating `main` now publishes the next release
+  (`v<APP_VERSION>-w<N>`) with generated notes and builds its image, which is
+  also tagged `:latest`. Add `[skip release]` to a commit message to skip one.
+  See `.github/workflows/release.yml`.
 - **Look and feel.** Inter and JetBrains Mono are bundled, so no font loads from a
   third party (both SIL OFL, licences in `app/static/fonts`). Cards become flat
   with a hairline border, and charts get softer grids, gradient fills, rounder
