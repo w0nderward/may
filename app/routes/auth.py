@@ -13,7 +13,7 @@ from app.security import (
     validate_webhook_url, admin_required
 )
 from app.services.notifications import EMAIL_PROVIDERS, NotificationService
-from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO
+from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO, GIT_SHA
 
 bp = Blueprint('auth', __name__, url_prefix='/auth')
 
@@ -841,33 +841,54 @@ def create_user():
                            role_descriptions=USER_ROLE_DESCRIPTIONS)
 
 
+def _release_is_newer(tag_name, headers):
+    """Whether the release tagged ``tag_name`` is not the build that is running.
+
+    Releases of this fork are numbered ``<version>-w<N>`` and every build shares
+    the same ``APP_VERSION``, so the version number alone cannot say whether a
+    newer release exists. Compare commits instead: the release's commit against
+    the commit this image was built from. Builds without a known commit, and
+    ``dev`` channel builds (which run ahead of releases), fall back to the
+    version number.
+    """
+    def parse_version(v):
+        try:
+            return tuple(int(x) for x in v.split('-')[0].split('.'))
+        except (ValueError, AttributeError):
+            return (0, 0, 0)
+
+    if GIT_SHA and RELEASE_CHANNEL != 'dev':
+        try:
+            r = requests.get(f'https://api.github.com/repos/{GITHUB_REPO}/commits/{tag_name}',
+                             timeout=10, headers=headers)
+            if r.status_code == 200:
+                release_sha = (r.json().get('sha') or '')[:7]
+                if release_sha:
+                    return release_sha != GIT_SHA
+        except requests.RequestException:
+            pass
+    return parse_version(tag_name.lstrip('v')) > parse_version(APP_VERSION)
+
+
 @bp.route('/check-updates')
 @login_required
 def check_updates():
     """Check GitHub for newer releases"""
     try:
+        headers = {
+            'Accept': 'application/vnd.github.v3+json',
+            'User-Agent': f'GloveBox/{APP_VERSION}'
+        }
         response = requests.get(
             f'https://api.github.com/repos/{GITHUB_REPO}/releases/latest',
             timeout=10,
-            headers={
-                'Accept': 'application/vnd.github.v3+json',
-                'User-Agent': f'May/{APP_VERSION}'
-            }
+            headers=headers
         )
         if response.status_code == 200:
             data = response.json()
-            latest_version = data.get('tag_name', '').lstrip('v')
-
-            # Compare versions properly (semver-style)
-            def parse_version(v):
-                try:
-                    return tuple(int(x) for x in v.split('.'))
-                except (ValueError, AttributeError):
-                    return (0, 0, 0)
-
-            current_tuple = parse_version(APP_VERSION)
-            latest_tuple = parse_version(latest_version)
-            update_available = latest_tuple > current_tuple
+            tag_name = data.get('tag_name', '')
+            latest_version = tag_name.lstrip('v')
+            update_available = bool(tag_name) and _release_is_newer(tag_name, headers)
 
             return jsonify({
                 'success': True,
