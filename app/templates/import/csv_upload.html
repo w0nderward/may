@@ -1,14 +1,14 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('CSV Import') }}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('auth.settings') }}#integrations" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; Back to settings</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">Import from CSV</h1>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Import fuel logs, expenses, trips, or charging sessions from any CSV file.</p>
-    </div>
-
+    {% set ds_back %}Back to settings{% endset %}
+{{ back_link(ds_back, "{{ url_for('auth.settings') }}#integrations") }}
+{% set ds_title %}Import from CSV{% endset %}
+{% set ds_sub %}Import fuel logs, expenses, trips, or charging sessions from any CSV file.{% endset %}
+{{ page_header(ds_title, subtitle=ds_sub) }}
     <form method="POST" action="{{ url_for('api.csv_import_preview') }}" enctype="multipart/form-data" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">

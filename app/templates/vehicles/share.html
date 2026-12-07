@@ -1,14 +1,14 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Share') }} {{ vehicle.name }}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; Back to {{ vehicle.name }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{{ _('Share Vehicle') }}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ _('Allow other users to view and add logs to this vehicle') }}</p>
-    </div>
-
+    {% set ds_back %}Back to {{ vehicle.name }}{% endset %}
+{{ back_link(ds_back, url_for('vehicles.view', vehicle_id=vehicle.id)) }}
+{% set ds_title %}{{ _('Share Vehicle') }}{% endset %}
+{% set ds_sub %}{{ _('Allow other users to view and add logs to this vehicle') }}{% endset %}
+{{ page_header(ds_title, subtitle=ds_sub) }}
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mb-6">
         <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{{ _('Add User') }}</h2>
         <form method="POST" class="flex gap-4">

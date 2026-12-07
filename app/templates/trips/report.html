@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Trip Report') }}{% endblock %}
 
 {% block extra_scripts %}
@@ -7,24 +8,21 @@
 {% endblock %}
 
 {% block content %}
-<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <div>
-        <a href="{{ url_for('trips.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to trips') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{{ _('Trip Report') }} - {{ year }}</h1>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Summary of trips by purpose for tax deductions') }}</p>
-    </div>
-    <div>
+{% set ds_back %}{{ _('Back to trips') }}{% endset %}
+{{ back_link(ds_back, url_for('trips.index')) }}
+{% set ds_title %}{{ _('Trip Report') }} - {{ year }}{% endset %}
+{% set ds_sub %}{{ _('Summary of trips by purpose for tax deductions') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
         <form method="GET" class="flex items-center gap-2">
             <select name="year" onchange="this.form.submit()"
-                    class="rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                    class="ds-btn ds-btn--secondary">
                 {% for y in years %}
                 <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
                 {% endfor %}
             </select>
         </form>
-    </div>
-</div>
-
+    
+{% endcall %}
 <!-- Summary Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-5">
