@@ -27,11 +27,10 @@ def test_dashboard_weighted_net_cost(auth_client, test_user, sample_vehicle, mon
     db.session.commit()
     response = auth_client.get('/dashboard')
     assert response.status_code == 200
-    card = re.search(r'Net cost per km</dt>\s*<dd[^>]*>(.*?)</dd>', response.text, re.S)
-    assert card and card.group(1).strip() == expected + ' GBP'
+    card = re.search(r'Net cost per km</p>.*?ds-stat__value">([^<]+)', response.text, re.S)
+    assert card and card.group(1) == expected
     second.tracking_unit = 'hours'
     db.session.commit()
     response = auth_client.get('/dashboard')
-    assert 'Net cost per (mixed units)' in response.text
-    card = re.search(r'Net cost per \(mixed units\)</dt>\s*<dd[^>]*>(.*?)</dd>', response.text, re.S)
-    assert card and card.group(1).strip() == '-'
+    card = re.search(r'Net cost per mixed units</p>.*?ds-stat__value">([^<]+)', response.text, re.S)
+    assert card and card.group(1) == '—'

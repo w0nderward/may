@@ -5766,3 +5766,69 @@ msgstr "备份已删除"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "未找到商店、日期或合计。请拍摄更端正、更近的照片。"
+
+msgid "%(amount)s by this point last month"
+msgstr "上月同期：%(amount)s"
+
+msgid "%(amount)s by this point last year"
+msgstr "去年同期：%(amount)s"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "每%(unit)s %(cost)s"
+
+msgid "All good"
+msgstr "一切正常"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "全部时间：每%(unit)s %(cost)s"
+
+msgid "Average per month"
+msgstr "月均"
+
+msgid "Driven in %(month)s"
+msgstr "%(month)s行驶里程"
+
+msgid "Driven in %(year)s"
+msgstr "%(year)s年行驶里程"
+
+msgid "Good afternoon, %(name)s"
+msgstr "下午好，%(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "晚上好，%(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "早上好，%(name)s"
+
+msgid "Needs attention"
+msgstr "需要处理"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "未来 %(num)d 天内没有到期事项"
+
+msgid "On track for %(amount)s"
+msgstr "预计 %(amount)s"
+
+msgid "Recent activity"
+msgstr "最近动态"
+
+msgid "Spending by type"
+msgstr "按类型的支出"
+
+msgid "Spent in %(month)s"
+msgstr "%(month)s支出"
+
+msgid "Spent in %(year)s"
+msgstr "%(year)s年支出"
+
+msgid "This month"
+msgstr "本月"
+
+msgid "This year"
+msgstr "今年"
+
+msgid "all time %(all_time)s"
+msgstr "全部时间 %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "月均 %(amount)s"

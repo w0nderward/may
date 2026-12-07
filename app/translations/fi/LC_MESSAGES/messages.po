@@ -5940,3 +5940,69 @@ msgstr "Varmuuskopio poistettu"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Kauppaa, päivämäärää tai loppusummaa ei löytynyt. Kokeile suorempaa, lähempää kuvaa."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s samaan aikaan viime kuussa"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s samaan aikaan viime vuonna"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s / %(unit)s"
+
+msgid "All good"
+msgstr "Kaikki kunnossa"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Koko ajalta: %(cost)s / %(unit)s"
+
+msgid "Average per month"
+msgstr "Keskimäärin kuukaudessa"
+
+msgid "Driven in %(month)s"
+msgstr "Ajettu: %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Ajettu %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Hyvää iltapäivää, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Hyvää iltaa, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Hyvää huomenta, %(name)s"
+
+msgid "Needs attention"
+msgstr "Vaatii huomiota"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Ei mitään erääntyvää seuraavan %(num)d päivän aikana"
+
+msgid "On track for %(amount)s"
+msgstr "Suunta: %(amount)s"
+
+msgid "Recent activity"
+msgstr "Viimeaikainen toiminta"
+
+msgid "Spending by type"
+msgstr "Kulut tyypeittäin"
+
+msgid "Spent in %(month)s"
+msgstr "Kulut: %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Kulut vuonna %(year)s"
+
+msgid "This month"
+msgstr "Tämä kuukausi"
+
+msgid "This year"
+msgstr "Tämä vuosi"
+
+msgid "all time %(all_time)s"
+msgstr "koko ajalta %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "keskim. %(amount)s kuukaudessa"

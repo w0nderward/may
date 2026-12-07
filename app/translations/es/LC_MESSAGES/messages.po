@@ -5987,3 +5987,69 @@ msgstr "Copia eliminada"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "No se encontró comercio, fecha ni total. Pruebe con una foto más recta y cercana."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s a estas alturas del mes pasado"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s a estas alturas del año pasado"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s por %(unit)s"
+
+msgid "All good"
+msgstr "Todo en orden"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Desde el inicio: %(cost)s por %(unit)s"
+
+msgid "Average per month"
+msgstr "Media mensual"
+
+msgid "Driven in %(month)s"
+msgstr "Recorrido en %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Recorrido en %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Buenas tardes, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Buenas noches, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Buenos días, %(name)s"
+
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Nada pendiente en los próximos %(num)d días"
+
+msgid "On track for %(amount)s"
+msgstr "En camino a %(amount)s"
+
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+msgid "Spending by type"
+msgstr "Gasto por tipo"
+
+msgid "Spent in %(month)s"
+msgstr "Gastado en %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Gastado en %(year)s"
+
+msgid "This month"
+msgstr "Este mes"
+
+msgid "This year"
+msgstr "Este año"
+
+msgid "all time %(all_time)s"
+msgstr "desde el inicio %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "media de %(amount)s al mes"

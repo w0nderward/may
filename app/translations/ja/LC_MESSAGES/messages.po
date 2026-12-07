@@ -5777,3 +5777,69 @@ msgstr "バックアップを削除しました"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "店名、日付、合計が見つかりませんでした。もっと正面から近づいて撮影してください。"
+
+msgid "%(amount)s by this point last month"
+msgstr "先月の同時期: %(amount)s"
+
+msgid "%(amount)s by this point last year"
+msgstr "昨年の同時期: %(amount)s"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(unit)sあたり %(cost)s"
+
+msgid "All good"
+msgstr "問題なし"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "全期間: %(unit)sあたり %(cost)s"
+
+msgid "Average per month"
+msgstr "月平均"
+
+msgid "Driven in %(month)s"
+msgstr "%(month)sの走行距離"
+
+msgid "Driven in %(year)s"
+msgstr "%(year)s年の走行距離"
+
+msgid "Good afternoon, %(name)s"
+msgstr "こんにちは、%(name)sさん"
+
+msgid "Good evening, %(name)s"
+msgstr "こんばんは、%(name)sさん"
+
+msgid "Good morning, %(name)s"
+msgstr "おはようございます、%(name)sさん"
+
+msgid "Needs attention"
+msgstr "要対応"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "今後%(num)d日以内の予定はありません"
+
+msgid "On track for %(amount)s"
+msgstr "このペースで %(amount)s"
+
+msgid "Recent activity"
+msgstr "最近のアクティビティ"
+
+msgid "Spending by type"
+msgstr "種類別の支出"
+
+msgid "Spent in %(month)s"
+msgstr "%(month)sの支出"
+
+msgid "Spent in %(year)s"
+msgstr "%(year)s年の支出"
+
+msgid "This month"
+msgstr "今月"
+
+msgid "This year"
+msgstr "今年"
+
+msgid "all time %(all_time)s"
+msgstr "全期間 %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "月平均 %(amount)s"

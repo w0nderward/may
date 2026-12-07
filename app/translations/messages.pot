@@ -5769,3 +5769,91 @@ msgstr ""
 #: app/routes/expenses.py
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr ""
+
+#: app/templates/dashboard.html
+msgid "%(amount)s by this point last month"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "%(amount)s by this point last year"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "%(cost)s per %(unit)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "All good"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "All time: %(cost)s per %(unit)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Average per month"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Driven in %(month)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Driven in %(year)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Good afternoon, %(name)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Good evening, %(name)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Good morning, %(name)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Needs attention"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Nothing due in the next %(num)d days"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "On track for %(amount)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Recent activity"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Spending by type"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Spent in %(month)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "Spent in %(year)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "This month"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "This year"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "all time %(all_time)s"
+msgstr ""
+
+#: app/templates/dashboard.html
+msgid "avg %(amount)s a month"
+msgstr ""

@@ -5943,3 +5943,69 @@ msgstr "Záloha smazána"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Nebyl nalezen obchod, datum ani celková částka. Zkuste rovnější a bližší fotku."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s ke stejnému dni minulý měsíc"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s ke stejnému dni loni"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s za %(unit)s"
+
+msgid "All good"
+msgstr "Vše v pořádku"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Celkem: %(cost)s za %(unit)s"
+
+msgid "Average per month"
+msgstr "Průměr za měsíc"
+
+msgid "Driven in %(month)s"
+msgstr "Ujeto: %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Ujeto v roce %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Dobré odpoledne, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Dobrý večer, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Dobré ráno, %(name)s"
+
+msgid "Needs attention"
+msgstr "Vyžaduje pozornost"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "V příštích %(num)d dnech nic nečeká"
+
+msgid "On track for %(amount)s"
+msgstr "Směřuje k %(amount)s"
+
+msgid "Recent activity"
+msgstr "Nedávná aktivita"
+
+msgid "Spending by type"
+msgstr "Výdaje podle typu"
+
+msgid "Spent in %(month)s"
+msgstr "Výdaje: %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Výdaje v roce %(year)s"
+
+msgid "This month"
+msgstr "Tento měsíc"
+
+msgid "This year"
+msgstr "Tento rok"
+
+msgid "all time %(all_time)s"
+msgstr "celkem %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "průměrně %(amount)s měsíčně"

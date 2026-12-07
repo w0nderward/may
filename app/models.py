@@ -186,6 +186,11 @@ class User(UserMixin, db.Model):
         return check_password_hash(self.password_hash, password)
 
     @property
+    def shown_name(self):
+        """The name to address the person by."""
+        return self.username
+
+    @property
     def effective_role(self):
         """The role in force for this account (#285).
 
@@ -513,6 +518,30 @@ class Vehicle(db.Model):
                 readings += [value for value in (trip.start_odometer, trip.end_odometer)
                              if value is not None and value > 0]
         return sorted(readings)
+
+    def get_distance_between(self, start, end, distance_unit=None):
+        """Distance driven in ``[start, end)``, from fuel-log and charging odometer readings.
+
+        The highest reading before ``start`` is the baseline; without one, the
+        lowest reading inside the window is. The result is the highest reading
+        inside the window minus that baseline, so a period counts up to its
+        last logged reading. 0 when nothing was logged in the window.
+        """
+        start = start.date() if isinstance(start, datetime) else start
+        end = end.date() if isinstance(end, datetime) else end
+        points = [(log.date, log.odometer) for log in
+                  self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
+        points += [(c.date, c.odometer) for c in self.charging_sessions.filter(
+            ChargingSession.odometer.isnot(None), ChargingSession.odometer > 0).all()]
+        before = [value for day, value in points if day and day < start]
+        within = [value for day, value in points if day and start <= day < end]
+        if not within:
+            return 0
+        baseline = max(before) if before else min(within)
+        raw = max(0.0, max(within) - baseline)
+        if distance_unit and not self.tracks_hours():
+            return _distance_in(raw, self.get_effective_odometer_unit(), distance_unit)
+        return raw
 
     def get_total_distance(self, distance_unit=None):
         """Get total distance for the vehicle.

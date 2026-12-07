@@ -5958,3 +5958,69 @@ msgstr "Резервная копия удалена"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Магазин, дата и итог не найдены. Попробуйте сделать более ровный снимок крупнее."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s к этому дню в прошлом месяце"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s к этому дню в прошлом году"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s за %(unit)s"
+
+msgid "All good"
+msgstr "Всё в порядке"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "За всё время: %(cost)s за %(unit)s"
+
+msgid "Average per month"
+msgstr "В среднем за месяц"
+
+msgid "Driven in %(month)s"
+msgstr "Пробег: %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Пробег за %(year)s год"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Добрый день, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Добрый вечер, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Доброе утро, %(name)s"
+
+msgid "Needs attention"
+msgstr "Требует внимания"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "В ближайшие %(num)d дн. ничего не запланировано"
+
+msgid "On track for %(amount)s"
+msgstr "Прогноз: %(amount)s"
+
+msgid "Recent activity"
+msgstr "Недавние действия"
+
+msgid "Spending by type"
+msgstr "Расходы по типам"
+
+msgid "Spent in %(month)s"
+msgstr "Расходы: %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Расходы за %(year)s год"
+
+msgid "This month"
+msgstr "Этот месяц"
+
+msgid "This year"
+msgstr "Этот год"
+
+msgid "all time %(all_time)s"
+msgstr "за всё время %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "в среднем %(amount)s в месяц"

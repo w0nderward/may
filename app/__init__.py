@@ -444,6 +444,14 @@ def create_app(config_class=Config):
                 return label
         return spec.label
 
+    @app.template_filter('dateformat')
+    def dateformat_filter(value, pattern='medium'):
+        """Locale-aware date text from a Babel pattern, e.g. 'EEEE, d MMMM'."""
+        from flask_babel import format_datetime
+        if value is None:
+            return ''
+        return format_datetime(value, pattern)
+
     @app.template_filter('money')
     def money_filter(value):
         """Format a money amount per the user's separator/rounding prefs (#134).

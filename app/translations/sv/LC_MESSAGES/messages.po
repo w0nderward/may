@@ -5950,3 +5950,69 @@ msgstr "Säkerhetskopia borttagen"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Ingen butik, datum eller summa hittades. Försök med ett rakare foto närmare."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s vid samma tid förra månaden"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s vid samma tid förra året"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s per %(unit)s"
+
+msgid "All good"
+msgstr "Allt i ordning"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Totalt: %(cost)s per %(unit)s"
+
+msgid "Average per month"
+msgstr "Genomsnitt per månad"
+
+msgid "Driven in %(month)s"
+msgstr "Kört i %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Kört %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "God eftermiddag, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "God kväll, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "God morgon, %(name)s"
+
+msgid "Needs attention"
+msgstr "Behöver åtgärdas"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Inget förfaller de närmaste %(num)d dagarna"
+
+msgid "On track for %(amount)s"
+msgstr "På väg mot %(amount)s"
+
+msgid "Recent activity"
+msgstr "Senaste aktivitet"
+
+msgid "Spending by type"
+msgstr "Utgifter per typ"
+
+msgid "Spent in %(month)s"
+msgstr "Spenderat i %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Spenderat %(year)s"
+
+msgid "This month"
+msgstr "Den här månaden"
+
+msgid "This year"
+msgstr "I år"
+
+msgid "all time %(all_time)s"
+msgstr "totalt %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "snitt %(amount)s i månaden"

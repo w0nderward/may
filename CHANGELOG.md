@@ -23,6 +23,16 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   stored per account in `data/backups` (or `BACKUP_FOLDER`), and removed with the
   account. Adapted from OdoDash (MIT).
 
+### Changed (look)
+
+- **New dashboard, after OdoDash.** Greeting, a hero figure for what this month
+  (or year) cost against the same point last period, month-by-month bars,
+  spending by type, needs-attention reminders, vehicle list with status,
+  cost per distance, recent activity. Uses a ported design system
+  (`app/static/css/ds.css`, `templates/components/`) that other pages will move
+  onto, one stage at a time. Button depth, table headers and card hover also
+  follow OdoDash.
+
 ### Fixed
 
 - **About page update check.** It now looks at this fork's releases and compares

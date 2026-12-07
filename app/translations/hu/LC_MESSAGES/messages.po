@@ -5938,7 +5938,7 @@ msgid "Back up now"
 msgstr "Mentés most"
 
 msgid "Delete this backup?"
-msgstr "Törli ezt a biztonsági másolatot?"
+msgstr "Törlöd ezt a biztonsági másolatot?"
 
 msgid "No saved backups yet."
 msgstr "Még nincs mentett biztonsági másolat."
@@ -5962,7 +5962,7 @@ msgid "Save schedule"
 msgstr "Ütemezés mentése"
 
 msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
-msgstr "Válassza ki, milyen gyakran készüljön mentés, és tartson meg 1–%(max)d másolatot."
+msgstr "Válaszd ki, milyen gyakran készüljön mentés, és tarts meg 1–%(max)d másolatot."
 
 msgid "Backup schedule saved"
 msgstr "Mentési ütemezés elmentve"
@@ -5974,4 +5974,70 @@ msgid "Backup deleted"
 msgstr "Biztonsági másolat törölve"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
-msgstr "Nem található üzlet, dátum vagy végösszeg. Próbáljon meg egyenesebb, közelebbi fényképet."
+msgstr "Nem található üzlet, dátum vagy végösszeg. Próbálj meg egyenesebb, közelebbi fényképet."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s múlt hónapban ugyaneddig"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s tavaly ugyaneddig"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s / %(unit)s"
+
+msgid "All good"
+msgstr "Minden rendben"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "A kezdetektől: %(cost)s / %(unit)s"
+
+msgid "Average per month"
+msgstr "Havi átlag"
+
+msgid "Driven in %(month)s"
+msgstr "Megtett út: %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Megtett út: %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Szép délutánt, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Jó estét, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Jó reggelt, %(name)s"
+
+msgid "Needs attention"
+msgstr "Figyelmet igényel"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "A következő %(num)d napban nincs teendő"
+
+msgid "On track for %(amount)s"
+msgstr "Várhatóan %(amount)s"
+
+msgid "Recent activity"
+msgstr "Legutóbbi tevékenység"
+
+msgid "Spending by type"
+msgstr "Kiadások típus szerint"
+
+msgid "Spent in %(month)s"
+msgstr "Kiadások: %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Kiadások: %(year)s"
+
+msgid "This month"
+msgstr "Ez a hónap"
+
+msgid "This year"
+msgstr "Ez az év"
+
+msgid "all time %(all_time)s"
+msgstr "a kezdetektől %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "átl. %(amount)s havonta"

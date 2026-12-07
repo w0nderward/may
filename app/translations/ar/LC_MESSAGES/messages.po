@@ -5870,3 +5870,69 @@ msgstr "تم حذف النسخة الاحتياطية"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "لم يتم العثور على متجر أو تاريخ أو إجمالي. جرّب صورة أكثر استقامة وقربًا."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s حتى هذا الوقت من الشهر الماضي"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s حتى هذا الوقت من العام الماضي"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s لكل %(unit)s"
+
+msgid "All good"
+msgstr "كل شيء على ما يرام"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "منذ البداية: %(cost)s لكل %(unit)s"
+
+msgid "Average per month"
+msgstr "المتوسط الشهري"
+
+msgid "Driven in %(month)s"
+msgstr "المسافة المقطوعة في %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "المسافة المقطوعة في %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "مساء الخير، %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "مساء الخير، %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "صباح الخير، %(name)s"
+
+msgid "Needs attention"
+msgstr "يحتاج إلى انتباه"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "لا شيء مستحق خلال الـ %(num)d يوماً القادمة"
+
+msgid "On track for %(amount)s"
+msgstr "في الطريق إلى %(amount)s"
+
+msgid "Recent activity"
+msgstr "النشاط الأخير"
+
+msgid "Spending by type"
+msgstr "الإنفاق حسب النوع"
+
+msgid "Spent in %(month)s"
+msgstr "الإنفاق في %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "الإنفاق في %(year)s"
+
+msgid "This month"
+msgstr "هذا الشهر"
+
+msgid "This year"
+msgstr "هذا العام"
+
+msgid "all time %(all_time)s"
+msgstr "منذ البداية %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "متوسط %(amount)s شهريًا"

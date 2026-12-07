@@ -5977,3 +5977,69 @@ msgstr "Back-up verwijderd"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Geen winkel, datum of totaal gevonden. Probeer een rechtere, dichtere foto."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s tot dit moment vorige maand"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s tot dit moment vorig jaar"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s per %(unit)s"
+
+msgid "All good"
+msgstr "Alles in orde"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Sinds het begin: %(cost)s per %(unit)s"
+
+msgid "Average per month"
+msgstr "Gemiddeld per maand"
+
+msgid "Driven in %(month)s"
+msgstr "Gereden in %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Gereden in %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "Goedemiddag, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "Goedenavond, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Goedemorgen, %(name)s"
+
+msgid "Needs attention"
+msgstr "Vraagt aandacht"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Niets te doen in de komende %(num)d dagen"
+
+msgid "On track for %(amount)s"
+msgstr "Op koers voor %(amount)s"
+
+msgid "Recent activity"
+msgstr "Recente activiteit"
+
+msgid "Spending by type"
+msgstr "Uitgaven per soort"
+
+msgid "Spent in %(month)s"
+msgstr "Uitgegeven in %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Uitgegeven in %(year)s"
+
+msgid "This month"
+msgstr "Deze maand"
+
+msgid "This year"
+msgstr "Dit jaar"
+
+msgid "all time %(all_time)s"
+msgstr "sinds het begin %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "gem. %(amount)s per maand"

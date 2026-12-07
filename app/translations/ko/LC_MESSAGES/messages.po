@@ -5784,3 +5784,69 @@ msgstr "백업이 삭제되었습니다"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "상점, 날짜, 합계를 찾지 못했습니다. 더 똑바로 가까이에서 찍어 보세요."
+
+msgid "%(amount)s by this point last month"
+msgstr "지난달 같은 시점: %(amount)s"
+
+msgid "%(amount)s by this point last year"
+msgstr "작년 같은 시점: %(amount)s"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(unit)s당 %(cost)s"
+
+msgid "All good"
+msgstr "이상 없음"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "전체 기간: %(unit)s당 %(cost)s"
+
+msgid "Average per month"
+msgstr "월 평균"
+
+msgid "Driven in %(month)s"
+msgstr "%(month)s 주행거리"
+
+msgid "Driven in %(year)s"
+msgstr "%(year)s년 주행거리"
+
+msgid "Good afternoon, %(name)s"
+msgstr "안녕하세요, %(name)s님"
+
+msgid "Good evening, %(name)s"
+msgstr "좋은 저녁이에요, %(name)s님"
+
+msgid "Good morning, %(name)s"
+msgstr "좋은 아침이에요, %(name)s님"
+
+msgid "Needs attention"
+msgstr "확인 필요"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "앞으로 %(num)d일 안에 예정된 항목이 없습니다"
+
+msgid "On track for %(amount)s"
+msgstr "예상 %(amount)s"
+
+msgid "Recent activity"
+msgstr "최근 활동"
+
+msgid "Spending by type"
+msgstr "유형별 지출"
+
+msgid "Spent in %(month)s"
+msgstr "%(month)s 지출"
+
+msgid "Spent in %(year)s"
+msgstr "%(year)s년 지출"
+
+msgid "This month"
+msgstr "이번 달"
+
+msgid "This year"
+msgstr "올해"
+
+msgid "all time %(all_time)s"
+msgstr "전체 기간 %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "월평균 %(amount)s"

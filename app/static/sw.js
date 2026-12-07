@@ -1,5 +1,5 @@
 // GloveBox - Service Worker
-const CACHE_NAME = 'glovebox-v5';
+const CACHE_NAME = 'glovebox-v6';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
   '/static/manifest.json',
   '/static/css/forms.css',
   '/static/css/theme.css',
+  '/static/css/ds.css',
   '/static/css/sidebar.css',
   '/static/css/mobile-nav.css',
   '/static/js/mobile-nav.js',

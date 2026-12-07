@@ -5950,3 +5950,69 @@ msgstr "Sikkerhedskopi slettet"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Ingen butik, dato eller total fundet. Prøv et lige, tættere foto."
+
+msgid "%(amount)s by this point last month"
+msgstr "%(amount)s på samme tidspunkt sidste måned"
+
+msgid "%(amount)s by this point last year"
+msgstr "%(amount)s på samme tidspunkt sidste år"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(cost)s pr. %(unit)s"
+
+msgid "All good"
+msgstr "Alt i orden"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "I alt: %(cost)s pr. %(unit)s"
+
+msgid "Average per month"
+msgstr "Gennemsnit pr. måned"
+
+msgid "Driven in %(month)s"
+msgstr "Kørt i %(month)s"
+
+msgid "Driven in %(year)s"
+msgstr "Kørt i %(year)s"
+
+msgid "Good afternoon, %(name)s"
+msgstr "God eftermiddag, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "God aften, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Godmorgen, %(name)s"
+
+msgid "Needs attention"
+msgstr "Kræver opmærksomhed"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Intet forfalder de næste %(num)d dage"
+
+msgid "On track for %(amount)s"
+msgstr "På vej mod %(amount)s"
+
+msgid "Recent activity"
+msgstr "Seneste aktivitet"
+
+msgid "Spending by type"
+msgstr "Udgifter efter type"
+
+msgid "Spent in %(month)s"
+msgstr "Brugt i %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Brugt i %(year)s"
+
+msgid "This month"
+msgstr "Denne måned"
+
+msgid "This year"
+msgstr "I år"
+
+msgid "all time %(all_time)s"
+msgstr "i alt %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "gns. %(amount)s om måneden"

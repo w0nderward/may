@@ -5956,3 +5956,69 @@ msgstr "Yedek silindi"
 
 msgid "No shop, date or total found. Try a straighter, closer photo."
 msgstr "Mağaza, tarih veya toplam bulunamadı. Daha düz ve yakın bir fotoğraf deneyin."
+
+msgid "%(amount)s by this point last month"
+msgstr "Geçen ay bu zamana kadar %(amount)s"
+
+msgid "%(amount)s by this point last year"
+msgstr "Geçen yıl bu zamana kadar %(amount)s"
+
+msgid "%(cost)s per %(unit)s"
+msgstr "%(unit)s başına %(cost)s"
+
+msgid "All good"
+msgstr "Her şey yolunda"
+
+msgid "All time: %(cost)s per %(unit)s"
+msgstr "Tüm zamanlar: %(unit)s başına %(cost)s"
+
+msgid "Average per month"
+msgstr "Aylık ortalama"
+
+msgid "Driven in %(month)s"
+msgstr "%(month)s ayında gidilen"
+
+msgid "Driven in %(year)s"
+msgstr "%(year)s yılında gidilen"
+
+msgid "Good afternoon, %(name)s"
+msgstr "İyi günler, %(name)s"
+
+msgid "Good evening, %(name)s"
+msgstr "İyi akşamlar, %(name)s"
+
+msgid "Good morning, %(name)s"
+msgstr "Günaydın, %(name)s"
+
+msgid "Needs attention"
+msgstr "İlgilenilmesi gerekenler"
+
+msgid "Nothing due in the next %(num)d days"
+msgstr "Önümüzdeki %(num)d gün içinde yapılacak bir şey yok"
+
+msgid "On track for %(amount)s"
+msgstr "Gidişat: %(amount)s"
+
+msgid "Recent activity"
+msgstr "Son etkinlik"
+
+msgid "Spending by type"
+msgstr "Türe göre harcama"
+
+msgid "Spent in %(month)s"
+msgstr "Harcama: %(month)s"
+
+msgid "Spent in %(year)s"
+msgstr "Harcama: %(year)s"
+
+msgid "This month"
+msgstr "Bu ay"
+
+msgid "This year"
+msgstr "Bu yıl"
+
+msgid "all time %(all_time)s"
+msgstr "tüm zamanlar %(all_time)s"
+
+msgid "avg %(amount)s a month"
+msgstr "aylık ort. %(amount)s"
