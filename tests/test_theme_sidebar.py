@@ -42,3 +42,8 @@ def test_sidebar_follows_menu_settings(auth_client, test_user):
 def test_sidebar_marks_the_current_page(auth_client):
     side = auth_client.get('/fuel/').text.split('data-sidebar')[1].split('</aside>')[0]
     assert re.search(r'href="/fuel/" class="side__link is-active" aria-current="page"', side)
+
+
+def test_installed_app_leaves_room_for_the_status_bar(auth_client):
+    assert 'viewport-fit=cover' in auth_client.get('/dashboard').text
+    assert 'env(safe-area-inset-top' in auth_client.get('/static/css/theme.css').text

@@ -1,5 +1,5 @@
 // GloveBox - Service Worker
-const CACHE_NAME = 'glovebox-v4';
+const CACHE_NAME = 'glovebox-v5';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install

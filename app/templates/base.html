@@ -2,7 +2,7 @@
 <html lang="{{ CURRENT_LOCALE }}" dir="{{ 'rtl' if CURRENT_LOCALE == 'ar' else 'ltr' }}" class="h-full {% if current_user.is_authenticated and current_user.dark_mode %}dark{% endif %}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}{{ APP_NAME }}{% endblock %} - {{ APP_TAGLINE }}</title>
 
     <script>
