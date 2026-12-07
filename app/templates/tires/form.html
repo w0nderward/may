@@ -1,13 +1,13 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{% if tire_set and not can_write('tires') %}{{ tire_set.name }}{% elif tire_set %}{{ _('Edit Tire Set') }}{% else %}{{ _('Add Tire Set') }}{% endif %}{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tread-wheels.css') }}">
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('tires.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Back to tires') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if tire_set and not can_write('tires') %}{{ tire_set.name }}{% elif tire_set %}{{ _('Edit Tire Set') }}{% else %}{{ _('Add Tire Set') }}{% endif %}</h1>
-    </div>
+    {{ back_link(_('Back to tires'), url_for('tires.index')) }}
+{% set ds_title %}{% if tire_set and not can_write('tires') %}{{ tire_set.name }}{% elif tire_set %}{{ _('Edit Tire Set') }}{% else %}{{ _('Add Tire Set') }}{% endif %}{% endset %}
+{{ page_header(ds_title) }}
 
     {% if can_write('tires') %}
     <form method="POST" class="space-y-6">

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{% if trip %}{{ _('Edit Trip') }}{% else %}{{ _('Log Trip') }}{% endif %}{% endblock %}
 
 {% block content %}
@@ -8,10 +9,9 @@
 {% set form_hours = form_vehicle is not none and form_vehicle.tracks_hours() %}
 {% set form_unit = form_vehicle.get_reading_unit() if form_vehicle else current_user.distance_unit %}
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('trips.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to trips') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if trip %}{{ _('Edit Trip') }}{% else %}{{ _('Log Trip') }}{% endif %}</h1>
-    </div>
+    {{ back_link(_('Back to trips'), url_for('trips.index')) }}
+{% set ds_title %}{% if trip %}{{ _('Edit Trip') }}{% else %}{{ _('Log Trip') }}{% endif %}{% endset %}
+{{ page_header(ds_title) }}
 
     {% if not trip and templates %}
     <div class="mb-4 bg-white dark:bg-gray-800 shadow rounded-lg p-4">

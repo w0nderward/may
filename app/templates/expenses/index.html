@@ -1,23 +1,12 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Expenses') }}{% endblock %}
 
 {% block content %}
-<div class="sm:flex sm:items-center sm:justify-between mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Expenses') }}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ _('Track maintenance, repairs, insurance, and other costs') }}</p>
-    </div>
-    {% if can_write('expenses') %}
-    <a href="{{ url_for('expenses.new') }}"
-       class="mt-4 sm:mt-0 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-500 hover:bg-red-600">
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        {{ _('Add Expense') }}
-    </a>
-    {% endif %}
-</div>
-
+{% set ds_title %}{{ _('Expenses') }}{% endset %}
+{% set ds_sub %}{{ _('Track maintenance, repairs, insurance, and other costs') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
+{% endcall %}
 {% if expenses %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
     <div class="overflow-x-auto">

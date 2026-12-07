@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Price History') }} - {{ station.name }}{% endblock %}
 
 {% block extra_scripts %}
@@ -7,14 +8,11 @@
 {% endblock %}
 
 {% block content %}
-<div class="mb-6">
-    <a href="{{ url_for('stations.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to stations') }}</a>
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{{ station.name }}</h1>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-        {% if station.brand %}{{ station.brand }} &middot; {% endif %}
-        {{ station.address or station.city or _('No address') }}
-    </p>
-</div>
+{{ back_link(_('Back to stations'), url_for('stations.index')) }}
+{% set ds_title %}{{ station.name }}{% endset %}
+{% set ds_sub %}{% if station.brand %}{{ station.brand }} &middot; {% endif %}
+        {{ station.address or station.city or _('No address') }}{% endset %}
+{{ page_header(ds_title, subtitle=ds_sub) }}
 
 {# Your fill-ups at this station (#447): personal totals, optionally for a period. #}
 {% set field = 'mt-1 block w-40 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500' %}

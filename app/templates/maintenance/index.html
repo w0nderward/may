@@ -1,23 +1,12 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Maintenance Schedules') }}{% endblock %}
 
 {% block content %}
-<div class="mb-6 flex items-center justify-between">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Maintenance Schedules') }}</h1>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Set up recurring maintenance with automatic reminders') }}</p>
-    </div>
-    {% if can_write('maintenance') %}
-    <a href="{{ url_for('maintenance.new') }}"
-       class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        {{ _('Add Schedule') }}
-    </a>
-    {% endif %}
-</div>
-
+{% set ds_title %}{{ _('Maintenance Schedules') }}{% endset %}
+{% set ds_sub %}{{ _('Set up recurring maintenance with automatic reminders') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
+{% endcall %}
 <p class="mb-4"><a class="text-primary-600 hover:underline" href="{{ url_for('maintenance.history') }}">{{ _('Maintenance History') }}</a></p>
 {% if schedules %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">

@@ -1,13 +1,13 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{% if part %}{{ _('Edit Part') }}{% else %}{{ _('Add Part') }}{% endif %} - {{ vehicle.name }}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('vehicles.parts', vehicle_id=vehicle.id) }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to parts') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if part %}{{ _('Edit Part') }}{% else %}{{ _('Add Part') }}{% endif %}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ vehicle.name }}</p>
-    </div>
+    {{ back_link(_('Back to parts'), url_for('vehicles.parts', vehicle_id=vehicle.id)) }}
+{% set ds_title %}{% if part %}{{ _('Edit Part') }}{% else %}{{ _('Add Part') }}{% endif %}{% endset %}
+{% set ds_sub %}{{ vehicle.name }}{% endset %}
+{{ page_header(ds_title, subtitle=ds_sub) }}
 
     <form method="POST" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

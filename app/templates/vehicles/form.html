@@ -1,12 +1,12 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{% if vehicle %}{{ _('Edit Vehicle') }}{% else %}{{ _('Add Vehicle') }}{% endif %}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('vehicles.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Back to vehicles') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if vehicle %}{{ _('Edit Vehicle') }}{% else %}{{ _('Add New Vehicle') }}{% endif %}</h1>
-    </div>
+    {{ back_link(_('Back to vehicles'), url_for('vehicles.index')) }}
+{% set ds_title %}{% if vehicle %}{{ _('Edit Vehicle') }}{% else %}{{ _('Add New Vehicle') }}{% endif %}{% endset %}
+{{ page_header(ds_title) }}
 
     <form method="POST" enctype="multipart/form-data" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

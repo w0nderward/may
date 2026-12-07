@@ -1,23 +1,21 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Vehicles') }}{% endblock %}
 
 {% block content %}
-<div class="sm:flex sm:items-center sm:justify-between mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{% if show_archived %}{{ _('Archived Vehicles') }}{% else %}{{ _('Vehicles') }}{% endif %}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ _('Manage your cars, vans, motorbikes, and scooters') }}</p>
-    </div>
-    <div class="mt-4 sm:mt-0 flex items-center gap-3">
+{% set ds_title %}{% if show_archived %}{{ _('Archived Vehicles') }}{% else %}{{ _('Vehicles') }}{% endif %}{% endset %}
+{% set ds_sub %}{{ _('Manage your cars, vans, motorbikes, and scooters') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
         {% if archived_count > 0 %}
         <a href="{{ url_for('vehicles.index', archived='true' if not show_archived else 'false') }}"
-           class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700">
+           class="ds-btn ds-btn--secondary">
             {% if show_archived %}
-            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
             </svg>
             {{ _('Active Vehicles') }}
             {% else %}
-            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
             </svg>
             {{ _('Archived') }} ({{ archived_count }})
@@ -26,16 +24,15 @@
         {% endif %}
         {% if can_write('vehicles') %}
         <a href="{{ url_for('vehicles.new') }}"
-           class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
-            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+           class="ds-btn ds-btn--primary">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
             {{ _('Add Vehicle') }}
         </a>
         {% endif %}
-    </div>
-</div>
-
+    
+{% endcall %}
 {% if vehicles %}
 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {% for vehicle in vehicles %}

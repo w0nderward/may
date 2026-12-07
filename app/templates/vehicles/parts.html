@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Parts & Consumables') }} - {{ vehicle.name }}{% endblock %}
 
 {% block content %}
@@ -6,22 +7,10 @@
     <a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; Back to {{ vehicle.name }}</a>
 </div>
 
-<div class="flex items-center justify-between mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Parts & Consumables') }}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ vehicle.name }}</p>
-    </div>
-    {% if can_write('vehicles') %}
-    <a href="{{ url_for('vehicles.new_part', vehicle_id=vehicle.id) }}"
-       class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        {{ _('Add Part') }}
-    </a>
-    {% endif %}
-</div>
-
+{% set ds_title %}{{ _('Parts & Consumables') }}{% endset %}
+{% set ds_sub %}{{ vehicle.name }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
+{% endcall %}
 {% if parts_by_type %}
 <div class="space-y-6">
     {% for type_label, type_parts in parts_by_type.items() %}

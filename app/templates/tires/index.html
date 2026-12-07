@@ -1,23 +1,12 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Tires') }}{% endblock %}
 
 {% block content %}
-<div class="sm:flex sm:items-center sm:justify-between mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Tires') }}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ _('Track each set of tires on and off the vehicle, and the distance it has covered') }}</p>
-    </div>
-    {% if can_write('tires') %}
-    <a href="{{ url_for('tires.new') }}"
-       class="mt-4 sm:mt-0 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        {{ _('Add Tire Set') }}
-    </a>
-    {% endif %}
-</div>
-
+{% set ds_title %}{{ _('Tires') }}{% endset %}
+{% set ds_sub %}{{ _('Track each set of tires on and off the vehicle, and the distance it has covered') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
+{% endcall %}
 {% if tire_sets %}
 <div class="space-y-4">
     {% for tire_set in tire_sets %}

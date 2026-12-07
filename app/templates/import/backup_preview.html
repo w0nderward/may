@@ -1,15 +1,13 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Restore Backup') }}{% endblock %}
 
 {% block content %}
 <div class="max-w-3xl mx-auto">
-    <div class="mb-6">
-        <a href="{{ url_for('api.backup_restore_upload') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Choose a different file') }}</a>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{{ _('Restore Preview') }}</h1>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            {{ _('Nothing has been changed yet. This is what will be added to your account.') }}
-        </p>
-    </div>
+    {{ back_link(_('Choose a different file'), url_for('api.backup_restore_upload')) }}
+{% set ds_title %}{{ _('Restore Preview') }}{% endset %}
+{% set ds_sub %}{{ _('Nothing has been changed yet. This is what will be added to your account.') }}{% endset %}
+{{ page_header(ds_title, subtitle=ds_sub) }}
 
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 mb-6">
         <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">

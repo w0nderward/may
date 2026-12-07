@@ -33,6 +33,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   onto, one stage at a time. Button depth, table headers and card hover also
   follow OdoDash.
 
+- **Page headers and buttons everywhere.** Every list and form page now uses the
+  OdoDash page header (title, subtitle, actions), back link and button styles.
+  Page bodies are converted to the new layout one page at a time.
+
 ### Fixed
 
 - **About page update check.** It now looks at this fork's releases and compares

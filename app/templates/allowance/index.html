@@ -1,23 +1,12 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header, back_link %}
 {% block title %}{{ _('Mileage Allowance') }}{% endblock %}
 
 {% block content %}
-<div class="sm:flex sm:items-center sm:justify-between mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Mileage Allowance') }}</h1>
-        <p class="text-gray-500 dark:text-gray-400">{{ _('Record allowance income for business use; it offsets your running costs') }}</p>
-    </div>
-    {% if can_write('allowance') %}
-    <a href="{{ url_for('allowance.new') }}"
-       class="mt-4 sm:mt-0 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
-        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        {{ _('Add Allowance') }}
-    </a>
-    {% endif %}
-</div>
-
+{% set ds_title %}{{ _('Mileage Allowance') }}{% endset %}
+{% set ds_sub %}{{ _('Record allowance income for business use; it offsets your running costs') }}{% endset %}
+{% call page_header(ds_title, subtitle=ds_sub) %}
+{% endcall %}
 {% if allowances %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
     <div class="overflow-x-auto">
