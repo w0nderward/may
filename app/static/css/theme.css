@@ -99,3 +99,35 @@ html body::before {
     pointer-events: none;
 }
 html.dark body::before { background: var(--mn-surface, #1f2937); }
+
+/* ---- Depth and motion, after OdoDash's premium.css (MIT, moshiur-hridoy) ---- */
+:root { --th-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+html.dark main :is(div, section, article, ul).rounded-lg:is(.shadow, .shadow-sm, .shadow-md, .shadow-lg) {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+main :is(div, section, article, ul).rounded-lg:is(.shadow, .shadow-sm, .shadow-md, .shadow-lg) {
+    transition: transform 220ms var(--th-ease), box-shadow 220ms var(--th-ease), border-color 220ms var(--th-ease);
+}
+@media (hover: hover) {
+    main a.rounded-lg:is(.shadow, .shadow-sm, .shadow-md):hover,
+    main .hover\:shadow-md:hover { transform: translateY(-2px); }
+}
+button, a.rounded-md, a.rounded-lg {
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms var(--th-ease);
+}
+button:active:not(:disabled), a.rounded-md:active, a.rounded-lg:active { transform: scale(0.98); }
+.bg-primary-600 {
+    background-image: linear-gradient(180deg, var(--primary-500), var(--primary-600));
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.bg-primary-600:hover { background-image: linear-gradient(180deg, var(--primary-600), var(--primary-700)); }
+table thead th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+table tbody tr { transition: background-color 140ms ease; }
+main h1 { font-weight: 700; letter-spacing: -0.02em; }
+dd, .tabular-nums { font-feature-settings: "tnum" 1, "lnum" 1; }
+* { scrollbar-width: thin; scrollbar-color: var(--th-card-border) transparent; }
+@keyframes th-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+main > div > .grid > * { animation: th-rise 480ms var(--th-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
