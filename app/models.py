@@ -9,6 +9,10 @@ from sqlalchemy.ext.hybrid import hybrid_property
 from app import db
 from app.utils import utcnow
 
+# How many of the latest fill-up (or charging) spans count as "recent" when the
+# vehicle page's gauges compare them with the lifetime average.
+RECENT_SPANS = 3
+
 # Currency symbols for display in UI
 CURRENCY_SYMBOLS = {
     'USD': '$',
@@ -1181,10 +1185,6 @@ class Vehicle(db.Model):
             }
         }
 
-
-# How many of the latest fill-up (or charging) spans count as "recent" when the
-# vehicle page's gauges compare them with the lifetime average.
-RECENT_SPANS = 3
 
 # Tailpipe CO2 emitted per litre of fuel burned, in kg — standard UK
 # DEFRA/BEIS conversion factors (#218). Zero-tailpipe types are listed
