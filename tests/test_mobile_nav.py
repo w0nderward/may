@@ -52,3 +52,15 @@ def test_more_sheet_has_search_settings_and_logout(auth_client):
 def test_tab_bar_assets_are_served(auth_client):
     assert auth_client.get('/static/css/mobile-nav.css').status_code == 200
     assert auth_client.get('/static/js/mobile-nav.js').status_code == 200
+
+
+def test_every_navigation_icon_is_drawn(auth_client):
+    """A page whose icon is missing in the tab bar, sheets or sidebar shows a blank."""
+    import re
+    html = auth_client.get('/dashboard').text
+    parts = [html.split('class="tabbar')[1].split('</nav>')[0],
+             html.split('id="sheet-more"')[1],
+             html.split('data-sidebar')[1].split('</aside>')[0]]
+    for part in parts:
+        paths = re.findall(r'<path d="([^"]*)"', part)
+        assert paths and all(p.strip() for p in paths)
