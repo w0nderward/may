@@ -1,0 +1,76 @@
+/*
+ * Form skin: rounder controls, a clear focus ring, an invalid state that
+ * shows once a field has been touched, comfortable tap targets and no iOS
+ * zoom on phones, and a Save/Cancel row that stays in reach above the tab bar.
+ *
+ * The look follows OdoDash's forms (MIT, copyright moshiur-hridoy;
+ * https://github.com/moshiur-hridoy/OdoDash), itself a fork of May. It only
+ * restyles; markup and behaviour are this app's own.
+ */
+:root {
+    --fx-border: #d1d5db;
+    --fx-surface: #ffffff;
+    --fx-bar: rgb(255 255 255 / 0.94);
+    --fx-bar-border: #e5e7eb;
+    --fx-danger: #dc2626;
+}
+html.dark {
+    --fx-border: #4b5563;
+    --fx-surface: #1f2937;
+    --fx-bar: rgb(17 24 39 / 0.94);
+    --fx-bar-border: #374151;
+    --fx-danger: #f87171;
+}
+
+main :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="color"], [type="submit"], [type="button"]), select, textarea) {
+    border-radius: 0.625rem;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+main :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="color"], [type="submit"], [type="button"]), select, textarea):focus {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-500) 28%, transparent);
+    outline: none;
+}
+/* Shown only after the person has touched the field, so a fresh form is calm. */
+main :is(input, select, textarea):user-invalid,
+main :is(input, select, textarea)[aria-invalid="true"] {
+    border-color: var(--fx-danger);
+}
+main :is(input, select, textarea):user-invalid:focus,
+main :is(input, select, textarea)[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-danger) 28%, transparent);
+}
+
+@media (max-width: 639px) {
+    /* 16px stops iOS zooming into a field when it is focused. */
+    main :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="color"]), select, textarea) {
+        font-size: 16px;
+    }
+    main :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="color"]), select) {
+        min-height: 2.75rem;
+    }
+    /* Save and Cancel share the width and stay above the tab bar. */
+    main form .form-actions {
+        position: sticky;
+        bottom: calc(var(--tabbar-height, 4rem) + var(--tabbar-inset, 0.75rem));
+        z-index: 30;
+        margin: 1.5rem -1rem 0;
+        padding: 0.75rem 1rem;
+        gap: 0.75rem;
+        background: var(--fx-bar);
+        border-top: 1px solid var(--fx-bar-border);
+        -webkit-backdrop-filter: saturate(1.4) blur(12px);
+        backdrop-filter: saturate(1.4) blur(12px);
+    }
+    main form .form-actions > * {
+        flex: 1 1 0;
+        margin: 0;
+        text-align: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+    }
+    /* space-x-3 spacing is replaced by the gap above. */
+    main form .form-actions.space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0; }
+}

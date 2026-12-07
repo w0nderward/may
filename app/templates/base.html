@@ -148,6 +148,7 @@
         };
     </script>
     <script src="{{ HTMX_ASSET_URL }}" defer onerror="window.__loadHtmxFallback()"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
     <!-- Flatpickr date picker - CSS with CDN fallback -->
     <link rel="stylesheet" href="{{ FLATPICKR_CSS_ASSET_URL }}" onerror="this.onerror=null;this.href='{{ FLATPICKR_CSS_CDN_URL }}';">
     <!-- Flatpickr JS with CDN fallback -->

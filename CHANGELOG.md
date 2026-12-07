@@ -12,6 +12,12 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ### Changed
 
+- **Forms.** Rounder fields with a clear focus ring, a red border once a touched
+  field is invalid, and 16px text and larger tap targets on phones so iOS no
+  longer zooms in. The Save and Cancel row on the add and edit forms stays
+  visible above the tab bar on phones. Fuel forms open the decimal keypad and
+  check limits as you type (odometer up to 9,999,999, volume up to 10,000, and
+  prices and totals within sensible bounds). Styling follows OdoDash (MIT).
 - **Phone navigation.** On phones the top-bar menu is replaced by a bottom tab
   bar (Dashboard, two tabs that follow your visible menu items, a quick-add
   button and More). Quick-add lists the add actions you can use, with fuel
