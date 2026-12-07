@@ -2474,12 +2474,8 @@ msgid "API Key"
 msgstr "API klíč"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
-msgstr ""
-"Vygenerujte si API klíč pro programový přístup k aplikaci May. Můžete jej "
-"použít k integraci s jinými aplikacemi nebo k vytváření vlastních nástrojů."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
+msgstr "Vygenerujte si API klíč pro programový přístup k aplikaci GloveBox. Můžete jej použít k integraci s jinými aplikacemi nebo k vytváření vlastních nástrojů."
 
 #: app/templates/auth/settings.html:785
 msgid "Generate API Key"
@@ -2500,8 +2496,8 @@ msgid "Done"
 msgstr "Hotovo"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
-msgstr "Propojte May s externími službami a aplikacemi"
+msgid "Connect GloveBox with external services and applications"
+msgstr "Propojte GloveBox s externími službami a aplikacemi"
 
 #: app/templates/auth/settings.html:834
 msgid "Calendar"
@@ -2810,16 +2806,8 @@ msgid "Save Tessie Settings"
 msgstr "Uložit nastavení Tessie"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"Britští prodejci zveřejňují ceny na čerpacích stanicích v rámci vládního "
-"programu cenové transparentnosti. May podle PSČ spáruje vaše uložené stanice"
-" s těmito čerpacími stanicemi a zaznamenává ceny, takže historie cen i "
-"nejlevnější palivo zůstávají aktuální bez ručního zadávání."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "Britští prodejci zveřejňují ceny na čerpacích stanicích v rámci vládního programu cenové transparentnosti. GloveBox podle PSČ spáruje vaše uložené stanice s těmito čerpacími stanicemi a zaznamenává ceny, takže historie cen i nejlevnější palivo zůstávají aktuální bez ručního zadávání."
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3173,8 +3161,8 @@ msgid "Application Branding"
 msgstr "Vzhled a logo aplikace"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
-msgstr "Přizpůsobte si, jak se May zobrazuje všem uživatelům"
+msgid "Customize how GloveBox appears to all users"
+msgstr "Přizpůsobte si, jak se GloveBox zobrazuje všem uživatelům"
 
 #: app/templates/auth/settings.html:1767
 msgid "Application Name"

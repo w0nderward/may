@@ -1,4 +1,6 @@
-# May
+# GloveBox
+
+GloveBox is a personal fork of [May](https://github.com/dannymcc/may) by Danny McClelland, with Authentik sign-in, quick fuel entry, local photo reading, US fuel and recall services, web push and a Home Assistant fill-up nudge. Internal names (database, data paths, backup format) are unchanged, so May backups restore directly.
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/d3hkz6gwle)
 
@@ -6,7 +8,7 @@ A modern, self-hosted vehicle management application for tracking fuel consumpti
 
 ![Flask](https://img.shields.io/badge/Flask-Python-blue) ![GitHub Release](https://img.shields.io/github/v/release/dannymcc/may) ![License](https://img.shields.io/badge/license-MIT-green) ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED) ![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8)
 
-Named after James May, completing the trio of Top Gear presenters (alongside [Clarkson](https://github.com/linuxserver/Clarkson) and [Hammond](https://github.com/AlfHou/hammond)).
+May, the project GloveBox is forked from, was named after James May, completing the trio of Top Gear presenters (alongside [Clarkson](https://github.com/linuxserver/Clarkson) and [Hammond](https://github.com/AlfHou/hammond)).
 
 ## 📸 Screenshots
 
@@ -39,7 +41,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **👥 Multi-User**: Share vehicles between family members or team members
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
 - **🇺🇸 US Services**: VIN lookup and safety recall alerts from NHTSA, and weekly average fuel prices from the EIA
-- **📸 Photo Entry**: Photograph the odometer, the pump display or the receipt and May fills in the fill-up, read entirely on your own server
+- **📸 Photo Entry**: Photograph the odometer, the pump display or the receipt and GloveBox fills in the fill-up, read entirely on your own server
 - **📍 Find My Station**: Work out which station you're at from your location, with details and (optionally) live prices
 - **🔔 Push Notifications**: Alerts on your phone, including the iPhone Home Screen app, plus an in-app inbox
 - **📉 Fuel Economy Alerts**: Get notified when a tank is noticeably worse than usual
@@ -66,7 +68,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 ### Quick Start with Docker
 
 ```bash
-# Create a directory for May
+# Create a directory for GloveBox
 mkdir may && cd may
 
 # Download docker-compose.yml
@@ -89,7 +91,7 @@ docker run -d \
   ghcr.io/dannymcc/may:latest
 ```
 
-> **Running as a specific user (PUID/PGID):** May follows the [linuxserver.io](https://docs.linuxserver.io/general/understanding-puid-and-pgid/) convention. Set the optional `PUID` and `PGID` environment variables to make the container run as a specific host user/group so bind-mounted data is owned correctly. They default to `1000:1000`. On Unraid, set `PUID=99` and `PGID=100`.
+> **Running as a specific user (PUID/PGID):** GloveBox follows the [linuxserver.io](https://docs.linuxserver.io/general/understanding-puid-and-pgid/) convention. Set the optional `PUID` and `PGID` environment variables to make the container run as a specific host user/group so bind-mounted data is owned correctly. They default to `1000:1000`. On Unraid, set `PUID=99` and `PGID=100`.
 
 Access the application at `http://localhost:5050`
 
@@ -97,7 +99,7 @@ Access the application at `http://localhost:5050`
 - Username: `admin`
 - Password: Check your container logs for the auto-generated password
 
-On first run, if no `ADMIN_PASSWORD` environment variable is set, May generates a secure random password and prints it to the console:
+On first run, if no `ADMIN_PASSWORD` environment variable is set, GloveBox generates a secure random password and prints it to the console:
 
 ```
 ============================================================
@@ -152,19 +154,19 @@ DATABASE_URL=sqlite:////srv/may/data/may.db
 UPLOAD_FOLDER=/srv/may/data/uploads
 ```
 
-If you don't set `SECRET_KEY`, May generates one on first start and saves it to
+If you don't set `SECRET_KEY`, GloveBox generates one on first start and saves it to
 `.secret_key` in its data folder, so logins survive restarts. Set it yourself if
 you'd rather manage the key, or if you run more than one instance behind a load
 balancer and want them to share sessions.
 
 The supplied `docker-compose.yml` passes a placeholder `SECRET_KEY` when you
-haven't set one of your own, so under Compose May signs sessions with that
+haven't set one of your own, so under Compose GloveBox signs sessions with that
 rather than generating a key. Set `SECRET_KEY` in `.env` next to
-`docker-compose.yml`, or remove the line from the compose file to let May
+`docker-compose.yml`, or remove the line from the compose file to let GloveBox
 generate and keep its own.
 
 The `.env` file must sit next to `config.py` in the application directory, and
-it is read when May starts. Variables set in the real environment take
+it is read when GloveBox starts. Variables set in the real environment take
 precedence over `.env`.
 
 Under Docker Compose, `.env` is only used for `${VAR}` substitution in
@@ -246,7 +248,7 @@ Saving a fuel log returns you to the fuel log list, unless you started from a ve
 
 #### Dual-fuel vehicles (petrol + LPG)
 Give the vehicle a secondary fuel type and each fill-up gets a **Fuel Type**
-selector. May then keeps the two fuels apart: each fuel gets its own average on
+selector. GloveBox then keeps the two fuels apart: each fuel gets its own average on
 the vehicle page, built only from fill-ups of that fuel, because a combined
 figure would describe neither.
 
@@ -405,7 +407,7 @@ or from Settings → Users → Edit:
 
 | Role | What the account can do |
 | --- | --- |
-| **Editor** | Full control of the vehicles and data the account can see. This is the default, and matches how May behaved before roles existed. |
+| **Editor** | Full control of the vehicles and data the account can see. This is the default, and matches how GloveBox behaved before roles existed. |
 | **Contributor** | Record fuel fill-ups and charging sessions. Everything else — expenses, maintenance, trips, reminders, vehicles — is read-only. Suited to drivers. |
 | **Viewer** | See everything the account has access to, but change nothing. Suited to a vehicle owner who only wants the figures. |
 
@@ -421,7 +423,7 @@ settings, password, notifications and API key.
 
 ## 🔌 API
 
-May includes a REST API for automation and integrations:
+GloveBox includes a REST API for automation and integrations:
 
 ```bash
 # Generate an API key in Settings > API
@@ -438,7 +440,7 @@ created through the API. See the API documentation at `/api/docs` when logged in
 
 UK retailers publish their forecourt prices as open JSON feeds under the
 government [fuel price transparency scheme](https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email).
-May can read those feeds and record the prices against your saved stations, so
+GloveBox can read those feeds and record the prices against your saved stations, so
 price history and Cheapest Fuel stay current without manual entry. No API key is
 needed.
 
@@ -448,7 +450,7 @@ To use it:
 2. Give each saved station its postcode — that is what stations are matched on
    the first time. Where a postcode covers more than one forecourt, coordinates
    (if set) and then brand break the tie.
-3. Once a station has been matched, May remembers which forecourt it stands for
+3. Once a station has been matched, GloveBox remembers which forecourt it stands for
    and goes straight to it on later refreshes, so a station keeps reporting the
    same forecourt even if its postcode is edited. A remembered forecourt that
    drops out of the feed is reported as unmatched rather than quietly resolving
@@ -472,7 +474,7 @@ Create vehicle sensors in Home Assistant:
 ```yaml
 sensor:
   - platform: rest
-    name: "May Vehicle Stats"
+    name: "GloveBox Vehicle Stats"
     resource: http://your-may-instance/api/ha/summary
     headers:
       Authorization: Bearer may_your_api_key
@@ -499,7 +501,7 @@ The calendar includes:
 
 ## 🌍 Supported Languages
 
-May is available in the following languages:
+GloveBox is available in the following languages:
 
 | Language | Code | Language | Code |
 |----------|------|----------|------|
@@ -609,6 +611,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
+- [May](https://github.com/dannymcc/may) by Danny McClelland, the project this is forked from (MIT)
+- [OdoDash](https://github.com/moshiur-hridoy/OdoDash) by moshiur-hridoy, another May fork, whose mobile navigation and design are the model for GloveBox's restyle (MIT; its copyright notice is kept in `LICENSE` wherever its code is reused)
 - App icon design by [@lancetm714](https://github.com/lancetm714)
 
 ---

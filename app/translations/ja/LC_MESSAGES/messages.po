@@ -2421,9 +2421,7 @@ msgid "API Key"
 msgstr "APIキー"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
 msgstr "MayにプログラムからアクセスするためのAPIキーを生成します。他のアプリケーションとの連携や独自ツールの構築に使用できます。"
 
 #: app/templates/auth/settings.html:785
@@ -2443,7 +2441,7 @@ msgid "Done"
 msgstr "完了"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
+msgid "Connect GloveBox with external services and applications"
 msgstr "Mayを外部サービスやアプリケーションと接続"
 
 #: app/templates/auth/settings.html:834
@@ -2737,14 +2735,8 @@ msgid "Save Tessie Settings"
 msgstr "Tessie設定を保存"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"英国の販売事業者は、政府の燃料価格透明化制度に基づいてスタンドの価格を公開しています。May "
-"は保存済みのスタンドを郵便番号でこれらのスタンドと照合して価格を記録するため、価格履歴と最安燃料が手入力なしで最新に保たれます。"
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "英国の販売事業者は、政府の燃料価格透明化制度に基づいてスタンドの価格を公開しています。GloveBox は保存済みのスタンドを郵便番号でこれらのスタンドと照合して価格を記録するため、価格履歴と最安燃料が手入力なしで最新に保たれます。"
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3080,7 +3072,7 @@ msgid "Application Branding"
 msgstr "アプリケーションブランディング"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
+msgid "Customize how GloveBox appears to all users"
 msgstr "全ユーザーへのMayの表示をカスタマイズ"
 
 #: app/templates/auth/settings.html:1767

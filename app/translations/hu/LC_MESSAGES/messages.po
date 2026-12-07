@@ -2486,12 +2486,8 @@ msgid "API Key"
 msgstr "API kulcs"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
-msgstr ""
-"Generálj API-kulcsot a May programozott eléréséhez. Használhatod más "
-"alkalmazások integrálására vagy saját eszközök készítésére."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
+msgstr "Generálj API-kulcsot a GloveBox programozott eléréséhez. Használhatod más alkalmazások integrálására vagy saját eszközök készítésére."
 
 #: app/templates/auth/settings.html:785
 msgid "Generate API Key"
@@ -2512,7 +2508,7 @@ msgid "Done"
 msgstr "Kész"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
+msgid "Connect GloveBox with external services and applications"
 msgstr "Kapcsold össze a Mayt külső szolgáltatásokkal és alkalmazásokkal"
 
 #: app/templates/auth/settings.html:834
@@ -2822,17 +2818,8 @@ msgid "Save Tessie Settings"
 msgstr "Tessie beállítások mentése"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"A brit forgalmazók a kormányzati üzemanyagár-átláthatósági program keretében"
-" közzéteszik a töltőállomási áraikat. A May irányítószám alapján párosítja a"
-" mentett állomásaidat ezekhez a töltőállomásokhoz, és rögzíti az árakat, így"
-" az árelőzmények és a Legolcsóbb üzemanyag kézi bevitel nélkül is "
-"naprakészek maradnak."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "A brit forgalmazók a kormányzati üzemanyagár-átláthatósági program keretében közzéteszik a töltőállomási áraikat. A GloveBox irányítószám alapján párosítja a mentett állomásaidat ezekhez a töltőállomásokhoz, és rögzíti az árakat, így az árelőzmények és a Legolcsóbb üzemanyag kézi bevitel nélkül is naprakészek maradnak."
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3189,8 +3176,8 @@ msgid "Application Branding"
 msgstr "Alkalmazás arculat"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
-msgstr "Állítsd be hogyan nézzen ki a May a felhasználók számára"
+msgid "Customize how GloveBox appears to all users"
+msgstr "Állítsd be hogyan nézzen ki a GloveBox a felhasználók számára"
 
 #: app/templates/auth/settings.html:1767
 msgid "Application Name"

@@ -2450,12 +2450,8 @@ msgid "API Key"
 msgstr "مفتاح API"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
-msgstr ""
-"أنشئ مفتاح API للوصول إلى May برمجياً. يمكنك استخدامه للتكامل مع تطبيقات "
-"أخرى أو بناء أدواتك الخاصة."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
+msgstr "أنشئ مفتاح API للوصول إلى GloveBox برمجياً. يمكنك استخدامه للتكامل مع تطبيقات أخرى أو بناء أدواتك الخاصة."
 
 #: app/templates/auth/settings.html:785
 msgid "Generate API Key"
@@ -2474,8 +2470,8 @@ msgid "Done"
 msgstr "تم"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
-msgstr "اربط May بخدمات وتطبيقات خارجية"
+msgid "Connect GloveBox with external services and applications"
+msgstr "اربط GloveBox بخدمات وتطبيقات خارجية"
 
 #: app/templates/auth/settings.html:834
 msgid "Calendar"
@@ -2776,15 +2772,8 @@ msgid "Save Tessie Settings"
 msgstr "حفظ إعدادات Tessie"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"ينشر الموزعون في المملكة المتحدة أسعار المحطات ضمن برنامج الحكومة لشفافية "
-"أسعار الوقود. يطابق May محطاتك المحفوظة مع تلك المحطات عبر الرمز البريدي "
-"ويسجّل الأسعار، فيبقى سجل الأسعار وأرخص وقود محدَّثين دون إدخال يدوي."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "ينشر الموزعون في المملكة المتحدة أسعار المحطات ضمن برنامج الحكومة لشفافية أسعار الوقود. يطابق GloveBox محطاتك المحفوظة مع تلك المحطات عبر الرمز البريدي ويسجّل الأسعار، فيبقى سجل الأسعار وأرخص وقود محدَّثين دون إدخال يدوي."
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3131,8 +3120,8 @@ msgid "Application Branding"
 msgstr "العلامة التجارية للتطبيق"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
-msgstr "خصّص كيفية ظهور May لجميع المستخدمين"
+msgid "Customize how GloveBox appears to all users"
+msgstr "خصّص كيفية ظهور GloveBox لجميع المستخدمين"
 
 #: app/templates/auth/settings.html:1767
 msgid "Application Name"

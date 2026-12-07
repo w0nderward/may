@@ -1558,7 +1558,7 @@ class AppSettings(db.Model):
     def get_all_branding():
         """Get all branding settings as a dictionary"""
         defaults = {
-            'app_name': 'May',
+            'app_name': 'GloveBox',
             'app_tagline': 'Vehicle Management',
             'primary_color': '#0284c7',
             'logo_filename': None,
@@ -1568,6 +1568,9 @@ class AppSettings(db.Model):
         result = defaults.copy()
         for s in settings:
             result[s.key] = s.value
+        # Instances that saved the old default name pick up the new one.
+        if result['app_name'] == 'May':
+            result['app_name'] = 'GloveBox'
         return result
 
 

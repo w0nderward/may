@@ -85,7 +85,7 @@ def forgot_password():
 
             reset_url = url_for('auth.reset_password', token=token, _external=True)
             branding = AppSettings.get_all_branding()
-            app_name = branding.get('app_name', 'May')
+            app_name = branding.get('app_name', 'GloveBox')
 
             body = f"You requested a password reset for your {app_name} account.\n\nClick the link below to reset your password:\n{reset_url}\n\nThis link expires in 1 hour.\n\nIf you did not request this, you can safely ignore this email."
             html_body = f"""
@@ -567,7 +567,7 @@ def smtp_settings():
 def branding():
 
     # Save branding settings
-    AppSettings.set('app_name', request.form.get('app_name', 'May'))
+    AppSettings.set('app_name', request.form.get('app_name', 'GloveBox'))
     AppSettings.set('app_tagline', request.form.get('app_tagline', 'Vehicle Management'))
     AppSettings.set('primary_color', request.form.get('primary_color', '#0284c7'))
 
@@ -934,7 +934,7 @@ def push_unsubscribe():
 def push_test():
     from app.services import push
     from app.models import InAppNotification
-    sent = push.send_to_user(current_user, _('May test notification'),
+    sent = push.send_to_user(current_user, _('GloveBox test notification'),
                              _('Push notifications are working on this device.'),
                              url=url_for('auth.inbox'),
                              badge=InAppNotification.unread_count(current_user.id))

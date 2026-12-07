@@ -2485,13 +2485,8 @@ msgid "API Key"
 msgstr "API-sleutel"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
-msgstr ""
-"Genereer een API-sleutel om May programmatisch te benaderen. U kunt deze "
-"gebruiken om te integreren met andere applicaties of uw eigen tools te "
-"bouwen."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
+msgstr "Genereer een API-sleutel om GloveBox programmatisch te benaderen. U kunt deze gebruiken om te integreren met andere applicaties of uw eigen tools te bouwen."
 
 #: app/templates/auth/settings.html:785
 msgid "Generate API Key"
@@ -2512,8 +2507,8 @@ msgid "Done"
 msgstr "Gereed"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
-msgstr "Verbind May met externe diensten en applicaties"
+msgid "Connect GloveBox with external services and applications"
+msgstr "Verbind GloveBox met externe diensten en applicaties"
 
 #: app/templates/auth/settings.html:834
 msgid "Calendar"
@@ -2823,17 +2818,8 @@ msgid "Save Tessie Settings"
 msgstr "Tessie-instellingen opslaan"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"Britse aanbieders publiceren hun tankstationprijzen in het kader van de "
-"overheidsregeling voor prijstransparantie. May koppelt uw opgeslagen "
-"stations op postcode aan die tankstations en legt de prijzen vast, zodat het"
-" prijsverloop en Goedkoopste brandstof actueel blijven zonder handmatige "
-"invoer."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "Britse aanbieders publiceren hun tankstationprijzen in het kader van de overheidsregeling voor prijstransparantie. GloveBox koppelt uw opgeslagen stations op postcode aan die tankstations en legt de prijzen vast, zodat het prijsverloop en Goedkoopste brandstof actueel blijven zonder handmatige invoer."
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3188,8 +3174,8 @@ msgid "Application Branding"
 msgstr "Applicatiehuisstijl"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
-msgstr "Pas aan hoe May eruitziet voor alle gebruikers"
+msgid "Customize how GloveBox appears to all users"
+msgstr "Pas aan hoe GloveBox eruitziet voor alle gebruikers"
 
 #: app/templates/auth/settings.html:1767
 msgid "Application Name"

@@ -2475,13 +2475,8 @@ msgid "API Key"
 msgstr "API-nøgle"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
-msgstr ""
-"Generer en API-nøgle for at få programmatisk adgang til May. Du kan bruge "
-"den til at integrere med andre applikationer eller bygge dine egne "
-"værktøjer."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
+msgstr "Generer en API-nøgle for at få programmatisk adgang til GloveBox. Du kan bruge den til at integrere med andre applikationer eller bygge dine egne værktøjer."
 
 #: app/templates/auth/settings.html:785
 msgid "Generate API Key"
@@ -2502,8 +2497,8 @@ msgid "Done"
 msgstr "Færdig"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
-msgstr "Forbind May med eksterne tjenester og applikationer"
+msgid "Connect GloveBox with external services and applications"
+msgstr "Forbind GloveBox med eksterne tjenester og applikationer"
 
 #: app/templates/auth/settings.html:834
 msgid "Calendar"
@@ -2809,16 +2804,8 @@ msgid "Save Tessie Settings"
 msgstr "Gem Tessie-indstillinger"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"Britiske forhandlere offentliggør stationspriser under den statslige ordning"
-" for prisgennemsigtighed. May matcher dine gemte stationer med disse "
-"stationer via postnummer og registrerer priserne, så prishistorik og "
-"Billigste brændstof holdes opdateret uden manuel indtastning."
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "Britiske forhandlere offentliggør stationspriser under den statslige ordning for prisgennemsigtighed. GloveBox matcher dine gemte stationer med disse stationer via postnummer og registrerer priserne, så prishistorik og Billigste brændstof holdes opdateret uden manuel indtastning."
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3172,8 +3159,8 @@ msgid "Application Branding"
 msgstr "Applikationsbranding"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
-msgstr "Tilpas, hvordan May vises for alle brugere"
+msgid "Customize how GloveBox appears to all users"
+msgstr "Tilpas, hvordan GloveBox vises for alle brugere"
 
 #: app/templates/auth/settings.html:1767
 msgid "Application Name"

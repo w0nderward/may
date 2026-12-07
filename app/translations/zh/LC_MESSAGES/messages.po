@@ -2418,9 +2418,7 @@ msgid "API Key"
 msgstr "API密钥"
 
 #: app/templates/auth/settings.html:782
-msgid ""
-"Generate an API key to access May programmatically. You can use it to "
-"integrate with other applications or build your own tools."
+msgid "Generate an API key to access GloveBox programmatically. You can use it to integrate with other applications or build your own tools."
 msgstr "生成API密钥以便通过编程方式访问May。您可以用它与其他应用集成或构建自己的工具。"
 
 #: app/templates/auth/settings.html:785
@@ -2440,7 +2438,7 @@ msgid "Done"
 msgstr "完成"
 
 #: app/templates/auth/settings.html:820
-msgid "Connect May with external services and applications"
+msgid "Connect GloveBox with external services and applications"
 msgstr "将May与外部服务和应用连接"
 
 #: app/templates/auth/settings.html:834
@@ -2731,14 +2729,8 @@ msgid "Save Tessie Settings"
 msgstr "保存Tessie设置"
 
 #: app/templates/auth/settings.html:1297
-msgid ""
-"UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts by "
-"postcode and records the prices, so price history and Cheapest Fuel stay up "
-"to date without manual entry."
-msgstr ""
-"英国零售商依据政府燃油价格透明计划公布加油站价格。May "
-"通过邮政编码将您保存的加油站与这些加油站匹配并记录价格，因此价格历史和最便宜燃油无需手动录入即可保持最新。"
+msgid "UK retailers publish forecourt prices under the government fuel price transparency scheme. GloveBox matches your saved stations to those forecourts by postcode and records the prices, so price history and Cheapest Fuel stay up to date without manual entry."
+msgstr "英国零售商依据政府燃油价格透明计划公布加油站价格。GloveBox 通过邮政编码将您保存的加油站与这些加油站匹配并记录价格，因此价格历史和最便宜燃油无需手动录入即可保持最新。"
 
 #: app/templates/auth/settings.html:1301
 msgid "Before you start"
@@ -3071,7 +3063,7 @@ msgid "Application Branding"
 msgstr "应用品牌"
 
 #: app/templates/auth/settings.html:1761
-msgid "Customize how May appears to all users"
+msgid "Customize how GloveBox appears to all users"
 msgstr "自定义May对所有用户的外观"
 
 #: app/templates/auth/settings.html:1767

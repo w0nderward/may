@@ -10,6 +10,15 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+### Changed
+
+- **Renamed to GloveBox.** Only the visible name changed: default app name, web app
+  manifest, offline page, PDF reports, notifications, calendar feeds and docs.
+  The database file, data paths, Docker image, URLs and backup format are
+  unchanged. An instance that saved the old default name "May" under
+  Branding shows GloveBox until a different name is set. The service worker
+  cache is renamed so installed phones refresh.
+
 ### Added
 
 - **Sign in with Authentik** (or any OpenID Connect provider). Existing

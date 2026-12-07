@@ -134,10 +134,10 @@ def calendar_feed(user):
         ical = '\r\n'.join([
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//May Vehicle Management//EN',
+            'PRODID:-//GloveBox//EN',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
-            f'X-WR-CALNAME:May - {user.username}',
+            f'X-WR-CALNAME:GloveBox - {user.username}',
             'END:VCALENDAR'
         ])
         return Response(ical, mimetype='text/calendar')
@@ -251,10 +251,10 @@ def calendar_feed(user):
     ical_lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//May Vehicle Management//EN',
+        'PRODID:-//GloveBox//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
-        f'X-WR-CALNAME:May - {user.username}',
+        f'X-WR-CALNAME:GloveBox - {user.username}',
         'X-WR-CALDESC:Vehicle reminders, maintenance, and document expiry dates',
     ]
 

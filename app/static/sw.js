@@ -1,5 +1,5 @@
-// May - Service Worker
-const CACHE_NAME = 'may-v4';
+// GloveBox - Service Worker
+const CACHE_NAME = 'glovebox-v1';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install
@@ -112,7 +112,7 @@ self.addEventListener('push', (event) => {
     tag: data.tag || undefined,
     data: { url: data.url || '/' }
   };
-  const jobs = [self.registration.showNotification(data.title || 'May', options)];
+  const jobs = [self.registration.showNotification(data.title || 'GloveBox', options)];
   if (typeof data.badge === 'number' && self.navigator && 'setAppBadge' in self.navigator) {
     jobs.push(self.navigator.setAppBadge(data.badge).catch(() => {}));
   }

@@ -11,7 +11,7 @@ rest:
     headers:
       Authorization: Bearer YOUR_API_TOKEN
     sensor:
-      - name: "May Vehicles Count"
+      - name: "GloveBox Vehicles Count"
         value_template: "{{ value_json.count }}"
 
 sensor:

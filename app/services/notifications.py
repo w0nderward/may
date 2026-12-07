@@ -32,7 +32,7 @@ class NotificationService:
         return {
             'api_key': AppSettings.get('resend_api_key'),
             'sender': AppSettings.get('resend_sender'),
-            'sender_name': AppSettings.get('resend_sender_name') or 'May',
+            'sender_name': AppSettings.get('resend_sender_name') or 'GloveBox',
         }
 
     @staticmethod
@@ -63,7 +63,7 @@ class NotificationService:
         if not config.get('api_key') or not config.get('sender'):
             return False, "Resend not configured"
 
-        sender_name = (config.get('sender_name') or 'May').replace('<', '').replace('>', '').strip()
+        sender_name = (config.get('sender_name') or 'GloveBox').replace('<', '').replace('>', '').strip()
         payload = {
             'from': f"{sender_name} <{config['sender']}>",
             'to': [to_email],
@@ -109,7 +109,7 @@ class NotificationService:
             'username': AppSettings.get('smtp_username'),
             'password': AppSettings.get('smtp_password'),
             'sender': AppSettings.get('smtp_sender'),
-            'sender_name': AppSettings.get('smtp_sender_name', 'May'),
+            'sender_name': AppSettings.get('smtp_sender_name', 'GloveBox'),
             'use_tls': AppSettings.get('smtp_tls', 'true') == 'true',
             'use_ssl': AppSettings.get('smtp_ssl', 'false') == 'true',
         }
@@ -318,7 +318,7 @@ class NotificationService:
                 {"<p><strong>Vehicle:</strong> " + reminder.vehicle.name + "</p>" if reminder and reminder.vehicle else ""}
                 {"<p><strong>Due Date:</strong> " + reminder.due_date.strftime('%B %d, %Y') + "</p>" if reminder and reminder.due_date else ""}
                 <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
-                <p style="color: #6b7280; font-size: 12px;">This notification was sent by May Vehicle Manager.</p>
+                <p style="color: #6b7280; font-size: 12px;">This notification was sent by GloveBox.</p>
             </body>
             </html>
             """
@@ -341,7 +341,7 @@ class NotificationService:
         """Send a test notification to verify user's settings."""
         return NotificationService.send_notification(
             user,
-            "Test Notification from May",
+            "Test Notification from GloveBox",
             "This is a test notification to verify your notification settings are working correctly.",
         )
 
