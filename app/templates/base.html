@@ -431,69 +431,7 @@
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             {% if UNREAD_NOTIFICATIONS %}<span class="absolute top-0.5 right-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-[1.1rem] text-center">{{ UNREAD_NOTIFICATIONS if UNREAD_NOTIFICATIONS < 100 else '99+' }}</span>{% endif %}
                         </a>
-                        <button type="button" id="mobile-menu-button" aria-label="{{ _('Menu') }}" aria-controls="mobile-menu" aria-expanded="false"
-                                onclick="var m = document.getElementById('mobile-menu'); m.classList.toggle('hidden'); this.setAttribute('aria-expanded', !m.classList.contains('hidden'));"
-                                class="inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-500 dark:text-gray-400">
-                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                            </svg>
-                        </button>
                     </div>
-                </div>
-            </div>
-            <div class="sm:hidden hidden" id="mobile-menu">
-                <div class="space-y-1 pb-3 pt-2">
-                    <a href="{{ url_for('main.dashboard') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Dashboard') }}</a>
-                    {% if current_user.show_menu_vehicles is not defined or current_user.show_menu_vehicles %}
-                    <a href="{{ url_for('vehicles.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Vehicles') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_fuel is not defined or current_user.show_menu_fuel %}
-                    <a href="{{ url_for('fuel.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Fuel Logs') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_expenses is not defined or current_user.show_menu_expenses %}
-                    <a href="{{ url_for('expenses.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Expenses') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_reminders is not defined or current_user.show_menu_reminders %}
-                    <a href="{{ url_for('reminders.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Reminders') }}</a>
-                    {% endif %}
-                    <a href="{{ url_for('search.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Search') }}</a>
-                    {% if current_user.show_menu_trips is not defined or current_user.show_menu_trips %}
-                    <a href="{{ url_for('trips.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Trips') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_charging is not defined or current_user.show_menu_charging %}
-                    <a href="{{ url_for('charging.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('EV Charging') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_maintenance is not defined or current_user.show_menu_maintenance %}
-                    <a href="{{ url_for('maintenance.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Maintenance') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_recurring is not defined or current_user.show_menu_recurring %}
-                    <a href="{{ url_for('recurring.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Recurring') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_documents is not defined or current_user.show_menu_documents %}
-                    <a href="{{ url_for('documents.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Documents') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_stations is not defined or current_user.show_menu_stations %}
-                    <a href="{{ url_for('stations.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Fuel Stations') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_allowance is not defined or current_user.show_menu_allowance %}
-                    <a href="{{ url_for('allowance.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Mileage Allowance') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_tires is not defined or current_user.show_menu_tires %}
-                    <a href="{{ url_for('tires.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Tires') }}</a>
-                    {% endif %}
-                    {% if current_user.show_menu_notes is not defined or current_user.show_menu_notes %}
-                    <a href="{{ url_for('notes.index') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Notes') }}</a>
-                    {% endif %}
-                    {% if can_write('fuel') %}
-                    <a href="{{ url_for('fuel.quick') }}" class="block px-4 py-2 text-base font-medium text-primary-600 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Quick Fuel Entry') }}</a>
-                    {% endif %}
-                    <a href="{{ url_for('auth.settings') }}" class="block px-4 py-2 text-base font-medium text-gray-500 dark:text-gray-400 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ _('Settings') }}</a>
-                    <a href="{{ url_for('auth.logout') }}" class="flex items-center gap-2 px-4 py-2 text-base font-medium text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                        </svg>
-                        {{ _('Logout') }}
-                    </a>
                 </div>
             </div>
         </nav>
@@ -515,19 +453,8 @@
                 {% block content %}{% endblock %}
             </div>
         </main>
-        {% if current_user.show_quick_fab and can_write('fuel') and request.endpoint not in ('fuel.quick', 'fuel.new', 'fuel.edit') %}
-        {# One-tap fuel logging on phones. Pre-selects the vehicle being viewed. #}
-        <a href="{{ url_for('fuel.quick', vehicle_id=request.view_args.get('vehicle_id') if request.view_args and request.view_args.get('vehicle_id') else None) }}"
-           data-quick-fuel-fab
-           class="sm:hidden fixed right-4 z-40 inline-flex items-center justify-center h-14 w-14 rounded-full shadow-lg text-white bg-primary-600 hover:bg-primary-700 active:scale-95 transition focus:outline-none focus:ring-4 focus:ring-primary-300"
-           style="bottom: calc(1.25rem + env(safe-area-inset-bottom));"
-           title="{{ _('Quick Fuel Entry') }}" aria-label="{{ _('Quick Fuel Entry') }}">
-            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21V5a2 2 0 012-2h7a2 2 0 012 2v16M3 21h11M6 8h5M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V9l-3-3"/>
-            </svg>
-        </a>
-        <div class="sm:hidden h-16" aria-hidden="true"></div>
-        {% endif %}
+        {# Phone navigation: tab bar and sheets (below sm); includes the one-tap fuel shortcut. #}
+        {% include 'partials/mobile_nav.html' %}
     </div>
     {% else %}
     <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">

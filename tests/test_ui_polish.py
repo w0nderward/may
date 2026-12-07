@@ -20,9 +20,12 @@ def test_more_menu_is_not_highlighted_on_top_level_pages(auth_client):
 
 def test_menu_buttons_are_announced_to_screen_readers(auth_client):
     body = auth_client.get('/dashboard').get_data(as_text=True)
-    mobile = re.search(r'<button[^>]*id="mobile-menu-button"[^>]*>', body, re.S).group(0)
-    assert 'aria-label="Menu"' in mobile
-    assert 'aria-expanded="false"' in mobile and 'aria-controls="mobile-menu"' in mobile
+    # Phones use the bottom tab bar, whose "More" button opens a sheet.
+    assert 'id="mobile-menu-button"' not in body
+    nav = re.search(r'<nav class="tabbar[^>]*>', body, re.S).group(0)
+    assert 'aria-label="Menu"' in nav
+    sheet_button = re.search(r'<button[^>]*data-sheet-open="sheet-more"[^>]*>', body, re.S).group(0)
+    assert 'aria-haspopup="dialog"' in sheet_button
     more = re.search(r'<button[^>]*id="more-menu-button"[^>]*>', body, re.S).group(0)
     assert 'aria-haspopup="true"' in more and 'aria-expanded="false"' in more
     for label in ('Search', 'Settings', 'Logout'):

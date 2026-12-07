@@ -1,0 +1,151 @@
+{#- Phone navigation: a bottom tab bar, a quick-add sheet and a "More" sheet.
+    Shown below the sm breakpoint, where it replaces the top bar's menu; the top
+    navigation is unchanged from sm up. It follows the same menu-visibility
+    settings and write permissions as the top navigation.
+
+    The layout and styles are adapted from OdoDash (MIT,
+    github.com/moshiur-hridoy/OdoDash, copyright moshiur-hridoy), itself a fork
+    of May. Quick fuel entry stays this app's own full-page flow. -#}
+{% set ep = request.endpoint or '' %}
+{% set nav_icons = {
+    'grid': 'M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM14 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM14 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z',
+    'car': 'M5 17h-1a1 1 0 0 1-1-1v-4l2-5h10l3 5h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1M9 17h6M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    'fuel': 'M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M3 20h12M4 11h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3',
+    'receipt': 'M5 3v18l2-1.5L9 21l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5V3l-2 1.5L15 3l-2 1.5L11 3 9 4.5 7 3 5 4.5zM9 9h6M9 13h6M9 17h3',
+    'bell': 'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+    'map': 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
+    'wrench': 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+    'repeat': 'M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',
+    'document': 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',
+    'pin': 'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    'bolt': 'M13 2L4 14h7l-1 8 9-12h-7z',
+    'wallet': 'M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 6v13a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',
+    'tire': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 3v5M12 16v5M3 12h5M16 12h5',
+    'note': 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
+    'plus': 'M12 5v14M5 12h14',
+    'menu': 'M4 6h16M4 12h16M4 18h16',
+    'search': 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',
+    'settings': 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+    'logout': 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'
+} %}
+{% set nav_links = [
+    ('vehicles', 'vehicles.index', _('Vehicles'), ep.startswith('vehicles.')),
+    ('fuel', 'fuel.index', _('Fuel Logs'), ep.startswith('fuel.')),
+    ('charging', 'charging.index', _('EV Charging'), ep.startswith('charging.')),
+    ('expenses', 'expenses.index', _('Expenses'), ep.startswith('expenses.')),
+    ('reminders', 'reminders.index', _('Reminders'), ep.startswith('reminders.')),
+    ('trips', 'trips.index', _('Trips'), ep.startswith('trips.')),
+    ('maintenance', 'maintenance.index', _('Maintenance'), ep.startswith('maintenance.')),
+    ('recurring', 'recurring.index', _('Recurring'), ep.startswith('recurring.')),
+    ('documents', 'documents.index', _('Documents'), ep.startswith('documents.')),
+    ('stations', 'stations.index', _('Fuel Stations'), ep.startswith('stations.')),
+    ('allowance', 'allowance.index', _('Mileage Allowance'), ep.startswith('allowance.')),
+    ('tires', 'tires.index', _('Tires'), ep.startswith('tires.')),
+    ('notes', 'notes.index', _('Notes'), ep.startswith('notes.')),
+] %}
+{% set visible = [] %}
+{% for key, endpoint, label, active in nav_links %}
+    {% set flag = current_user|attr('show_menu_' ~ key) %}
+    {% if flag is not defined or flag %}{% if visible.append((key, endpoint, label, active)) %}{% endif %}{% endif %}
+{% endfor %}
+{#- Someone whose vehicles are all electric never fills up: charging takes
+    fuel's place as a tab and first in the quick-add sheet. -#}
+{% set user_vehicles = current_user.get_all_vehicles() %}
+{% set electric_only = user_vehicles and not (user_vehicles|selectattr('fuel_type', 'ne', 'electric')|list) %}
+{#- The two tabs beside Dashboard: the first visible of these, in order. -#}
+{% set tab_keys = [] %}
+{% set enabled_keys = visible|map(attribute=0)|list %}
+{% for key in (('charging',) if electric_only else ('fuel',)) + ('expenses', 'vehicles', 'reminders', 'trips') %}
+    {% if key in enabled_keys and tab_keys|length < 2 and tab_keys.append(key) %}{% endif %}
+{% endfor %}
+{% set tabs = [] %}
+{% for key in tab_keys %}{% for item in visible if item[0] == key %}{% if tabs.append(item) %}{% endif %}{% endfor %}{% endfor %}
+{% set more_links = visible|rejectattr(0, 'in', tab_keys)|list %}
+{% set more_active = more_links|selectattr(3)|list|length > 0 or ep.startswith('search.') or ep == 'auth.settings' or ep.startswith('auth.inbox') %}
+{#- Add actions. Fuel opens the full-page quick entry, with the vehicle being
+    viewed pre-selected, and carries the marker the "quick fuel shortcut"
+    setting controls. -#}
+{% set add_actions = [] %}
+{% set viewed_vehicle = request.view_args.get('vehicle_id') if request.view_args else None %}
+{% set can_charge = can_write('charging') and 'charging' in enabled_keys %}
+{% set fuel_url = url_for('fuel.quick', vehicle_id=viewed_vehicle) if viewed_vehicle else url_for('fuel.quick') %}
+{% if electric_only and can_charge %}{% if add_actions.append((url_for('charging.new'), _('Add Charging Session'), nav_icons['bolt'], false)) %}{% endif %}{% endif %}
+{% if can_write('fuel') and 'fuel' in enabled_keys and not electric_only %}
+    {% if add_actions.append((fuel_url, _('Add Fuel Log'), nav_icons['fuel'], current_user.show_quick_fab)) %}{% endif %}
+{% endif %}
+{% if can_write('expenses') and 'expenses' in enabled_keys %}{% if add_actions.append((url_for('expenses.new'), _('Add Expense'), nav_icons['receipt'], false)) %}{% endif %}{% endif %}
+{% if can_write('trips') and 'trips' in enabled_keys %}{% if add_actions.append((url_for('trips.new'), _('Log Trip'), nav_icons['map'], false)) %}{% endif %}{% endif %}
+{% if can_charge and not electric_only %}{% if add_actions.append((url_for('charging.new'), _('Add Charging Session'), nav_icons['bolt'], false)) %}{% endif %}{% endif %}
+{% if can_write('reminders') and 'reminders' in enabled_keys %}{% if add_actions.append((url_for('reminders.new'), _('Add Reminder'), nav_icons['bell'], false)) %}{% endif %}{% endif %}
+{% if can_write('notes') and 'notes' in enabled_keys %}{% if add_actions.append((url_for('notes.new'), _('Add Note'), nav_icons['note'], false)) %}{% endif %}{% endif %}
+
+{% macro tab_icon(path) -%}
+<svg class="tabbar__icon" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg>
+{%- endmacro %}
+{% macro sheet_link(href, label, path, active=false, fuel_shortcut=false) -%}
+<a href="{{ href }}"{% if fuel_shortcut %} data-quick-fuel-fab{% endif %} class="sheet__item{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+    <span class="sheet__item-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg></span>
+    <span class="sheet__item-label">{{ label }}</span>
+</a>
+{%- endmacro %}
+{% macro action_icon(path, size=22) -%}
+<svg width="{{ size }}" height="{{ size }}" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg>
+{%- endmacro %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile-nav.css') }}">
+<nav class="tabbar sm:hidden" aria-label="{{ _('Menu') }}" data-tabbar>
+    <a href="{{ url_for('main.dashboard') }}" class="tabbar__tab{% if ep in ('main.dashboard', 'main.index') %} is-active{% endif %}"{% if ep in ('main.dashboard', 'main.index') %} aria-current="page"{% endif %}>
+        {{ tab_icon(nav_icons['grid']) }}<span>{{ _('Dashboard') }}</span>
+    </a>
+    {% for key, endpoint, label, active in tabs[:1] %}
+    <a href="{{ url_for(endpoint) }}" class="tabbar__tab{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+        {{ tab_icon(nav_icons[key]) }}<span>{{ label }}</span>
+    </a>
+    {% endfor %}
+    {% if add_actions %}
+    <button type="button" class="tabbar__add" data-sheet-open="sheet-add" aria-haspopup="dialog" aria-label="{{ _('Add') }}">
+        {{ action_icon(nav_icons['plus'], 24) }}
+    </button>
+    {% endif %}
+    {% for key, endpoint, label, active in tabs[1:] %}
+    <a href="{{ url_for(endpoint) }}" class="tabbar__tab{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+        {{ tab_icon(nav_icons[key]) }}<span>{{ label }}</span>
+    </a>
+    {% endfor %}
+    <button type="button" class="tabbar__tab{% if more_active %} is-active{% endif %}" data-sheet-open="sheet-more" aria-haspopup="dialog">
+        {{ tab_icon(nav_icons['menu']) }}<span>{{ _('More') }}</span>
+    </button>
+</nav>
+
+{% if add_actions %}
+<div class="sheet" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="sheet-add-title" hidden>
+    <div class="sheet__backdrop" data-sheet-close></div>
+    <div class="sheet__panel">
+        <div class="sheet__handle" aria-hidden="true"></div>
+        <h2 class="sheet__title" id="sheet-add-title">{{ _('Add') }}</h2>
+        <div class="sheet__grid">
+            {% for href, label, path, shortcut in add_actions %}{{ sheet_link(href, label, path, false, shortcut) }}{% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="sheet" id="sheet-more" role="dialog" aria-modal="true" aria-labelledby="sheet-more-title" hidden>
+    <div class="sheet__backdrop" data-sheet-close></div>
+    <div class="sheet__panel">
+        <div class="sheet__handle" aria-hidden="true"></div>
+        <h2 class="sheet__title" id="sheet-more-title">{{ _('More') }}</h2>
+        <div class="sheet__grid">
+            {% for key, endpoint, label, active in more_links %}{{ sheet_link(url_for(endpoint), label, nav_icons[key], active) }}{% endfor %}
+        </div>
+        <div class="sheet__footer">
+            <span class="sheet__user">{{ current_user.username }}</span>
+            <div class="sheet__actions">
+                <a href="{{ url_for('search.index') }}" class="sheet__action" title="{{ _('Search') }}" aria-label="{{ _('Search') }}">{{ action_icon(nav_icons['search']) }}</a>
+                <a href="{{ url_for('auth.settings') }}" class="sheet__action{% if ep == 'auth.settings' %} is-active{% endif %}" title="{{ _('Settings') }}" aria-label="{{ _('Settings') }}">{{ action_icon(nav_icons['settings']) }}</a>
+                <a href="{{ url_for('auth.logout') }}" class="sheet__action sheet__action--danger" title="{{ _('Logout') }}" aria-label="{{ _('Logout') }}">{{ action_icon(nav_icons['logout']) }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/mobile-nav.js') }}" defer></script>

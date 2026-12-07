@@ -12,6 +12,14 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ### Changed
 
+- **Phone navigation.** On phones the top-bar menu is replaced by a bottom tab
+  bar (Dashboard, two tabs that follow your visible menu items, a quick-add
+  button and More). Quick-add lists the add actions you can use, with fuel
+  first, and More holds the remaining pages, search, settings and log out. It
+  follows the menu-visibility and role settings. The notification bell stays in
+  the top bar, and the quick fuel shortcut setting still controls the fuel
+  entry's one-tap marker. The floating fuel button is gone, since quick-add
+  replaces it. Layout and styles adapted from OdoDash (MIT).
 - **Renamed to GloveBox.** Only the visible name changed: default app name, web app
   manifest, offline page, PDF reports, notifications, calendar feeds and docs.
   The database file, data paths, Docker image, URLs and backup format are
