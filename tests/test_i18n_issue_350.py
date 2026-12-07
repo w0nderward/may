@@ -126,7 +126,7 @@ class TestHungarianUsesInformalAddress:
 
         forecourts = messages[
             'UK retailers publish forecourt prices under the government fuel '
-            'price transparency scheme. May matches your saved stations to '
+            'price transparency scheme. GloveBox matches your saved stations to '
             'those forecourts by postcode and records the prices, so price '
             'history and Cheapest Fuel stay up to date without manual entry.'
         ]
