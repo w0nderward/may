@@ -6080,3 +6080,51 @@ msgstr "Egy út sem felel meg ezeknek a szűrőknek."
 
 msgid "Entries"
 msgstr "Bejegyzések"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%%-kal jobb az átlagodnál"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%%-kal rosszabb az átlagodnál"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "Buy"
+msgstr "Vásárlás"
+
+msgid "Delete this charging session?"
+msgstr "Törlöd ezt a töltést?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "%(start)s – %(end)s"
+
+msgid "In line with your average"
+msgstr "Az átlagoddal egyező"
+
+msgid "Last %(num)d charges"
+msgstr "Utolsó %(num)d töltés"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Utolsó %(num)d tankolás"
+
+msgid "Last charge"
+msgstr "Utolsó töltés"
+
+msgid "Last fill"
+msgstr "Utolsó tankolás"
+
+msgid "Owned for"
+msgstr "Birtokában"
+
+msgid "Purchase Date"
+msgstr "Vásárlás dátuma"
+
+msgid "day(s)"
+msgstr "nap"
+
+msgid "month(s)"
+msgstr "hónap"
+
+msgid "year(s)"
+msgstr "év"

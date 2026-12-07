@@ -6041,3 +6041,51 @@ msgstr "Ingen turer samsvarer med disse filtrene."
 
 msgid "Entries"
 msgstr "Oppføringer"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% bedre enn gjennomsnittet ditt"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% dårligere enn gjennomsnittet ditt"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Buy"
+msgstr "Kjøp"
+
+msgid "Delete this charging session?"
+msgstr "Slette denne ladeøkten?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Fra %(start)s til %(end)s"
+
+msgid "In line with your average"
+msgstr "På linje med gjennomsnittet ditt"
+
+msgid "Last %(num)d charges"
+msgstr "Siste %(num)d ladinger"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Siste %(num)d tankinger"
+
+msgid "Last charge"
+msgstr "Siste lading"
+
+msgid "Last fill"
+msgstr "Siste fylling"
+
+msgid "Owned for"
+msgstr "Eid i"
+
+msgid "Purchase Date"
+msgstr "Kjøpsdato"
+
+msgid "day(s)"
+msgstr "dag(er)"
+
+msgid "month(s)"
+msgstr "måned(er)"
+
+msgid "year(s)"
+msgstr "år"

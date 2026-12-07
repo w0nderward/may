@@ -10,8 +10,8 @@ from flask_babel import gettext as _
 from sqlalchemy import func
 from werkzeug.utils import secure_filename
 from app import db
-from app.utils import parse_decimal, utcnow
-from app.models import Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, AppSettings
+from app.utils import parse_decimal, utcnow, consumption_trend, LOWER_IS_BETTER_UNITS
+from app.models import Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, ChargingSession, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, AppSettings
 from app.services.tessie import TessieService
 
 bp = Blueprint('vehicles', __name__, url_prefix='/vehicles')
@@ -190,6 +190,38 @@ def view(vehicle_id):
     # Get recent activity
     recent_logs = vehicle.fuel_logs.order_by(FuelLog.date.desc(), FuelLog.odometer.desc()).limit(10).all()
     recent_expenses = vehicle.expenses.order_by(Expense.date.desc()).limit(10).all()
+    recent_charges = (vehicle.charging_sessions.order_by(ChargingSession.date.desc()).limit(10).all()
+                      if vehicle.uses_charging() else [])
+
+    # One log for the page, newest first: the last ten of each kind, so a
+    # filter to one kind still has ten rows to show.
+    activity = ([{'kind': 'fuel', 'date': log.date, 'entry': log} for log in recent_logs]
+                + [{'kind': 'charging', 'date': session.date, 'entry': session} for session in recent_charges]
+                + [{'kind': 'expense', 'date': expense.date, 'entry': expense} for expense in recent_expenses])
+    activity.sort(key=lambda row: _as_date(row['date']), reverse=True)
+
+    # Spending for this vehicle over the last six months, oldest first, the
+    # same columns the dashboard draws for every vehicle together.
+    from app.routes.main import _spending_between, _add_months
+    this_month = datetime(utcnow().year, utcnow().month, 1)
+    month_totals = [(month, sum(_spending_between([vehicle.id], month, _add_months(month, 1)).values()))
+                    for month in (_add_months(this_month, -i) for i in range(5, -1, -1))]
+
+    # Average monthly running cost over the last twelve complete months. The
+    # current month is left out because it is not over yet, and leading months
+    # with nothing logged are dropped, so a newer vehicle is averaged over the
+    # months it has actually been driven rather than diluted by empty ones.
+    full_months = [(month, sum(_spending_between([vehicle.id], month, _add_months(month, 1)).values()))
+                   for month in (_add_months(this_month, -i) for i in range(12, 0, -1))]
+    while full_months and not full_months[0][1]:
+        full_months.pop(0)
+    month_average = None
+    if full_months:
+        month_average = {
+            'value': sum(total for _, total in full_months) / len(full_months),
+            'first': full_months[0][0],
+            'last': full_months[-1][0],
+        }
 
     # Get specifications
     specs = vehicle.specs.all()
@@ -209,10 +241,15 @@ def view(vehicle_id):
         'avg_consumption': vehicle.get_average_consumption(current_user.consumption_unit, current_user.volume_unit),
         # Dual-fuel vehicles get a figure per fuel rather than one blended
         # number that describes neither fuel (#221).
-        'consumption_by_fuel': vehicle.get_average_consumption_by_fuel(
-            current_user.consumption_unit, current_user.volume_unit),
+        'consumption_by_fuel': [
+            dict(entry, trend=_gauge_trend(
+                entry['recent'],
+                (vehicle.get_consumption_unit() or current_user.consumption_unit) in LOWER_IS_BETTER_UNITS))
+            for entry in vehicle.get_average_consumption_by_fuel(
+                current_user.consumption_unit, current_user.volume_unit)],
+        'charging_trend': _gauge_trend(vehicle.get_recent_charging_consumption(), True),
         'cost_per_distance': vehicle.get_cost_per_distance(),
-        'net_cost_per_distance': vehicle.get_net_cost_per_distance(),
+        'net_cost_per_distance': vehicle.get_net_cost_per_distance() if current_user.show_net_cost_per_distance else None,
         'total_fuel_volume': vehicle.get_total_fuel_volume(),
         'total_co2_kg': vehicle.get_total_co2_kg(current_user.volume_unit),
         'fuel_logs_count': vehicle.fuel_logs.count(),
@@ -265,6 +302,10 @@ def view(vehicle_id):
                            vehicle=vehicle,
                            recent_logs=recent_logs,
                            recent_expenses=recent_expenses,
+                           last_charge=recent_charges[0] if recent_charges else None,
+                           activity=activity,
+                           month_totals=month_totals,
+                           month_average=month_average,
                            specs=specs,
                            stats=stats,
                            expenses_by_category=expenses_by_category,
@@ -279,6 +320,25 @@ def view(vehicle_id):
                            photos=_vehicle_photos(vehicle),
                            can_edit=_owns_vehicle(vehicle),
                            annual_mileage_stats=vehicle.get_annual_mileage_stats())
+
+
+def _gauge_trend(pair, lower_is_better):
+    """How the latest spans compare with the lifetime figure, for a gauge.
+
+    ``pair`` is ``(recent, average)`` from the vehicle, or None when there are
+    too few spans to say. The trend is 'better' (green), 'steady' (yellow) or
+    'worse' (red); ``change`` is the gap as a whole percentage.
+    """
+    if not pair:
+        return None
+    recent, average = pair
+    trend = consumption_trend(recent, average, lower_is_better) or 'steady'
+    return {'trend': trend, 'recent': recent, 'change': abs(round((recent / average - 1) * 100))}
+
+
+def _as_date(value):
+    """A date from a date or datetime, so the kinds of log sort together."""
+    return value.date() if isinstance(value, datetime) else value
 
 
 @bp.route('/<int:vehicle_id>/edit', methods=['GET', 'POST'])

@@ -6121,3 +6121,51 @@ msgstr "Keine Fahrten entsprechen diesen Filtern."
 
 msgid "Entries"
 msgstr "Einträge"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% besser als Ihr Durchschnitt"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% schlechter als Ihr Durchschnitt"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Buy"
+msgstr "Kaufen"
+
+msgid "Delete this charging session?"
+msgstr "Diesen Ladevorgang löschen?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Von %(start)s bis %(end)s"
+
+msgid "In line with your average"
+msgstr "Im Rahmen Ihres Durchschnitts"
+
+msgid "Last %(num)d charges"
+msgstr "Letzte %(num)d Ladevorgänge"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Letzte %(num)d Tankfüllungen"
+
+msgid "Last charge"
+msgstr "Letzte Ladung"
+
+msgid "Last fill"
+msgstr "Letzte Tankfüllung"
+
+msgid "Owned for"
+msgstr "Im Besitz seit"
+
+msgid "Purchase Date"
+msgstr "Kaufdatum"
+
+msgid "day(s)"
+msgstr "Tag(e)"
+
+msgid "month(s)"
+msgstr "Monat(e)"
+
+msgid "year(s)"
+msgstr "Jahr(e)"

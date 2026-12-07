@@ -6082,3 +6082,51 @@ msgstr "Geen ritten voldoen aan deze filters."
 
 msgid "Entries"
 msgstr "Vermeldingen"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% beter dan uw gemiddelde"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% slechter dan uw gemiddelde"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "Buy"
+msgstr "Kopen"
+
+msgid "Delete this charging session?"
+msgstr "Deze laadsessie verwijderen?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Van %(start)s tot %(end)s"
+
+msgid "In line with your average"
+msgstr "In lijn met uw gemiddelde"
+
+msgid "Last %(num)d charges"
+msgstr "Laatste %(num)d laadbeurten"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Laatste %(num)d tankbeurten"
+
+msgid "Last charge"
+msgstr "Laatste laadbeurt"
+
+msgid "Last fill"
+msgstr "Laatste tankbeurt"
+
+msgid "Owned for"
+msgstr "In bezit sinds"
+
+msgid "Purchase Date"
+msgstr "Aankoopdatum"
+
+msgid "day(s)"
+msgstr "dag(en)"
+
+msgid "month(s)"
+msgstr "maand(en)"
+
+msgid "year(s)"
+msgstr "jaar"

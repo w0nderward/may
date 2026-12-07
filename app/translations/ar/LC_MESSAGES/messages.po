@@ -5975,3 +5975,51 @@ msgstr "لا توجد رحلات تطابق هذه المرشحات."
 
 msgid "Entries"
 msgstr "الإدخالات"
+
+msgid "%(pct)d%% better than your average"
+msgstr "أفضل من متوسطك بنسبة %(pct)d%%"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "أسوأ من متوسطك بنسبة %(pct)d%%"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Buy"
+msgstr "شراء"
+
+msgid "Delete this charging session?"
+msgstr "حذف جلسة الشحن هذه؟"
+
+msgid "From %(start)s to %(end)s"
+msgstr "من %(start)s إلى %(end)s"
+
+msgid "In line with your average"
+msgstr "ضمن متوسطك"
+
+msgid "Last %(num)d charges"
+msgstr "آخر %(num)d عمليات شحن"
+
+msgid "Last %(num)d fill-ups"
+msgstr "آخر %(num)d عمليات تعبئة"
+
+msgid "Last charge"
+msgstr "آخر شحن"
+
+msgid "Last fill"
+msgstr "آخر تعبئة"
+
+msgid "Owned for"
+msgstr "مدة الملكية"
+
+msgid "Purchase Date"
+msgstr "تاريخ الشراء"
+
+msgid "day(s)"
+msgstr "يوم"
+
+msgid "month(s)"
+msgstr "شهر"
+
+msgid "year(s)"
+msgstr "سنة"

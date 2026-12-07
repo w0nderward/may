@@ -6045,3 +6045,51 @@ msgstr "Mikään matka ei vastaa näitä suodattimia."
 
 msgid "Entries"
 msgstr "Merkinnät"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% parempi kuin keskiarvosi"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% huonompi kuin keskiarvosi"
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "Buy"
+msgstr "Osta"
+
+msgid "Delete this charging session?"
+msgstr "Poistetaanko tämä lataus?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "%(start)s – %(end)s"
+
+msgid "In line with your average"
+msgstr "Keskiarvosi mukainen"
+
+msgid "Last %(num)d charges"
+msgstr "Viimeiset %(num)d latausta"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Viimeiset %(num)d tankkausta"
+
+msgid "Last charge"
+msgstr "Viimeisin lataus"
+
+msgid "Last fill"
+msgstr "Viimeisin tankkaus"
+
+msgid "Owned for"
+msgstr "Omistettu"
+
+msgid "Purchase Date"
+msgstr "Ostopäivä"
+
+msgid "day(s)"
+msgstr "päivää"
+
+msgid "month(s)"
+msgstr "kuukautta"
+
+msgid "year(s)"
+msgstr "vuotta"

@@ -6094,3 +6094,51 @@ msgstr "Aucun trajet ne correspond à ces filtres."
 
 msgid "Entries"
 msgstr "Entrées"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% mieux que votre moyenne"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% moins bien que votre moyenne"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "Buy"
+msgstr "Acheter"
+
+msgid "Delete this charging session?"
+msgstr "Supprimer cette session de recharge ?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "De %(start)s à %(end)s"
+
+msgid "In line with your average"
+msgstr "Dans votre moyenne"
+
+msgid "Last %(num)d charges"
+msgstr "%(num)d dernières recharges"
+
+msgid "Last %(num)d fill-ups"
+msgstr "%(num)d derniers pleins"
+
+msgid "Last charge"
+msgstr "Dernière recharge"
+
+msgid "Last fill"
+msgstr "Dernier plein"
+
+msgid "Owned for"
+msgstr "Possédé depuis"
+
+msgid "Purchase Date"
+msgstr "Date d'achat"
+
+msgid "day(s)"
+msgstr "jour(s)"
+
+msgid "month(s)"
+msgstr "mois"
+
+msgid "year(s)"
+msgstr "an(s)"

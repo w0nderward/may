@@ -6048,3 +6048,51 @@ msgstr "Těmto filtrům neodpovídají žádné jízdy."
 
 msgid "Entries"
 msgstr "Záznamy"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% lépe než váš průměr"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% hůře než váš průměr"
+
+msgid "All"
+msgstr "Vše"
+
+msgid "Buy"
+msgstr "Koupit"
+
+msgid "Delete this charging session?"
+msgstr "Smazat toto nabíjení?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Od %(start)s do %(end)s"
+
+msgid "In line with your average"
+msgstr "V souladu s vaším průměrem"
+
+msgid "Last %(num)d charges"
+msgstr "Posledních %(num)d nabíjení"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Posledních %(num)d tankování"
+
+msgid "Last charge"
+msgstr "Poslední nabíjení"
+
+msgid "Last fill"
+msgstr "Poslední tankování"
+
+msgid "Owned for"
+msgstr "Ve vlastnictví"
+
+msgid "Purchase Date"
+msgstr "Datum nákupu"
+
+msgid "day(s)"
+msgstr "den/dny"
+
+msgid "month(s)"
+msgstr "měsíc(e)"
+
+msgid "year(s)"
+msgstr "rok(y)"

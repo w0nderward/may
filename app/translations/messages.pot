@@ -5909,3 +5909,67 @@ msgstr ""
 #: app/templates
 msgid "Entries"
 msgstr ""
+
+#: app/templates
+msgid "%(pct)d%% better than your average"
+msgstr ""
+
+#: app/templates
+msgid "%(pct)d%% worse than your average"
+msgstr ""
+
+#: app/templates
+msgid "All"
+msgstr ""
+
+#: app/templates
+msgid "Buy"
+msgstr ""
+
+#: app/templates
+msgid "Delete this charging session?"
+msgstr ""
+
+#: app/templates
+msgid "From %(start)s to %(end)s"
+msgstr ""
+
+#: app/templates
+msgid "In line with your average"
+msgstr ""
+
+#: app/templates
+msgid "Last %(num)d charges"
+msgstr ""
+
+#: app/templates
+msgid "Last %(num)d fill-ups"
+msgstr ""
+
+#: app/templates
+msgid "Last charge"
+msgstr ""
+
+#: app/templates
+msgid "Last fill"
+msgstr ""
+
+#: app/templates
+msgid "Owned for"
+msgstr ""
+
+#: app/templates
+msgid "Purchase Date"
+msgstr ""
+
+#: app/templates
+msgid "day(s)"
+msgstr ""
+
+#: app/templates
+msgid "month(s)"
+msgstr ""
+
+#: app/templates
+msgid "year(s)"
+msgstr ""

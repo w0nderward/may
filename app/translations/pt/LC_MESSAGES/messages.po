@@ -6072,3 +6072,51 @@ msgstr "Nenhuma viagem corresponde a estes filtros."
 
 msgid "Entries"
 msgstr "Registos"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% melhor que a sua média"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% pior que a sua média"
+
+msgid "All"
+msgstr "Tudo"
+
+msgid "Buy"
+msgstr "Comprar"
+
+msgid "Delete this charging session?"
+msgstr "Eliminar esta sessão de carregamento?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "De %(start)s a %(end)s"
+
+msgid "In line with your average"
+msgstr "Em linha com a sua média"
+
+msgid "Last %(num)d charges"
+msgstr "Últimos %(num)d carregamentos"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Últimos %(num)d abastecimentos"
+
+msgid "Last charge"
+msgstr "Último carregamento"
+
+msgid "Last fill"
+msgstr "Último abastecimento"
+
+msgid "Owned for"
+msgstr "Na sua posse há"
+
+msgid "Purchase Date"
+msgstr "Data de compra"
+
+msgid "day(s)"
+msgstr "dia(s)"
+
+msgid "month(s)"
+msgstr "mês(es)"
+
+msgid "year(s)"
+msgstr "ano(s)"

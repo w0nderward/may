@@ -6063,3 +6063,51 @@ msgstr "Нет поездок, подходящих под эти фильтры
 
 msgid "Entries"
 msgstr "Записи"
+
+msgid "%(pct)d%% better than your average"
+msgstr "На %(pct)d%% лучше вашего среднего"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "На %(pct)d%% хуже вашего среднего"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Buy"
+msgstr "Купить"
+
+msgid "Delete this charging session?"
+msgstr "Удалить эту сессию зарядки?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "С %(start)s по %(end)s"
+
+msgid "In line with your average"
+msgstr "В пределах вашего среднего"
+
+msgid "Last %(num)d charges"
+msgstr "Последние %(num)d зарядки"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Последние %(num)d заправки"
+
+msgid "Last charge"
+msgstr "Последняя зарядка"
+
+msgid "Last fill"
+msgstr "Последняя заправка"
+
+msgid "Owned for"
+msgstr "Во владении"
+
+msgid "Purchase Date"
+msgstr "Дата покупки"
+
+msgid "day(s)"
+msgstr "дн."
+
+msgid "month(s)"
+msgstr "мес."
+
+msgid "year(s)"
+msgstr "г."

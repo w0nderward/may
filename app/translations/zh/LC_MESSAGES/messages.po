@@ -5871,3 +5871,51 @@ msgstr "没有符合筛选条件的行程。"
 
 msgid "Entries"
 msgstr "条目"
+
+msgid "%(pct)d%% better than your average"
+msgstr "比平均水平好 %(pct)d%%"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "比平均水平差 %(pct)d%%"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Buy"
+msgstr "购买"
+
+msgid "Delete this charging session?"
+msgstr "删除这次充电记录？"
+
+msgid "From %(start)s to %(end)s"
+msgstr "%(start)s 至 %(end)s"
+
+msgid "In line with your average"
+msgstr "与平均水平相当"
+
+msgid "Last %(num)d charges"
+msgstr "最近 %(num)d 次充电"
+
+msgid "Last %(num)d fill-ups"
+msgstr "最近 %(num)d 次加油"
+
+msgid "Last charge"
+msgstr "上次充电"
+
+msgid "Last fill"
+msgstr "上次加油"
+
+msgid "Owned for"
+msgstr "拥有时长"
+
+msgid "Purchase Date"
+msgstr "购买日期"
+
+msgid "day(s)"
+msgstr "天"
+
+msgid "month(s)"
+msgstr "个月"
+
+msgid "year(s)"
+msgstr "年"

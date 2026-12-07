@@ -5889,3 +5889,51 @@ msgstr "이 필터와 일치하는 운행이 없습니다."
 
 msgid "Entries"
 msgstr "항목"
+
+msgid "%(pct)d%% better than your average"
+msgstr "평균보다 %(pct)d%% 좋음"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "평균보다 %(pct)d%% 나쁨"
+
+msgid "All"
+msgstr "전체"
+
+msgid "Buy"
+msgstr "구매"
+
+msgid "Delete this charging session?"
+msgstr "이 충전 기록을 삭제할까요?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "%(start)s ~ %(end)s"
+
+msgid "In line with your average"
+msgstr "평균 수준"
+
+msgid "Last %(num)d charges"
+msgstr "최근 %(num)d회 충전"
+
+msgid "Last %(num)d fill-ups"
+msgstr "최근 %(num)d회 주유"
+
+msgid "Last charge"
+msgstr "최근 충전"
+
+msgid "Last fill"
+msgstr "최근 주유"
+
+msgid "Owned for"
+msgstr "보유 기간"
+
+msgid "Purchase Date"
+msgstr "구입일"
+
+msgid "day(s)"
+msgstr "일"
+
+msgid "month(s)"
+msgstr "개월"
+
+msgid "year(s)"
+msgstr "년"

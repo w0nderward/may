@@ -6055,3 +6055,51 @@ msgstr "Żadna podróż nie pasuje do tych filtrów."
 
 msgid "Entries"
 msgstr "Wpisy"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% lepiej niż Twoja średnia"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% gorzej niż Twoja średnia"
+
+msgid "All"
+msgstr "Wszystko"
+
+msgid "Buy"
+msgstr "Kup"
+
+msgid "Delete this charging session?"
+msgstr "Usunąć tę sesję ładowania?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Od %(start)s do %(end)s"
+
+msgid "In line with your average"
+msgstr "Zgodnie z Twoją średnią"
+
+msgid "Last %(num)d charges"
+msgstr "Ostatnie %(num)d ładowania"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Ostatnie %(num)d tankowania"
+
+msgid "Last charge"
+msgstr "Ostatnie ładowanie"
+
+msgid "Last fill"
+msgstr "Ostatnie tankowanie"
+
+msgid "Owned for"
+msgstr "W posiadaniu od"
+
+msgid "Purchase Date"
+msgstr "Data zakupu"
+
+msgid "day(s)"
+msgstr "dni"
+
+msgid "month(s)"
+msgstr "mies."
+
+msgid "year(s)"
+msgstr "lat(a)"

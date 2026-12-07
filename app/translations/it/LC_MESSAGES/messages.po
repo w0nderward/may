@@ -6090,3 +6090,51 @@ msgstr "Nessun viaggio corrisponde a questi filtri."
 
 msgid "Entries"
 msgstr "Voci"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% meglio della tua media"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% peggio della tua media"
+
+msgid "All"
+msgstr "Tutto"
+
+msgid "Buy"
+msgstr "Acquista"
+
+msgid "Delete this charging session?"
+msgstr "Eliminare questa sessione di ricarica?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Da %(start)s a %(end)s"
+
+msgid "In line with your average"
+msgstr "In linea con la tua media"
+
+msgid "Last %(num)d charges"
+msgstr "Ultime %(num)d ricariche"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Ultimi %(num)d rifornimenti"
+
+msgid "Last charge"
+msgstr "Ultima ricarica"
+
+msgid "Last fill"
+msgstr "Ultimo rifornimento"
+
+msgid "Owned for"
+msgstr "Posseduto da"
+
+msgid "Purchase Date"
+msgstr "Data di acquisto"
+
+msgid "day(s)"
+msgstr "giorno/i"
+
+msgid "month(s)"
+msgstr "mese/i"
+
+msgid "year(s)"
+msgstr "anno/i"

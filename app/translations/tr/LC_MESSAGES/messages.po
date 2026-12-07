@@ -6061,3 +6061,51 @@ msgstr "Bu filtrelerle eşleşen yolculuk yok."
 
 msgid "Entries"
 msgstr "Kayıtlar"
+
+msgid "%(pct)d%% better than your average"
+msgstr "Ortalamanızdan %%%(pct)d daha iyi"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "Ortalamanızdan %%%(pct)d daha kötü"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Buy"
+msgstr "Satın al"
+
+msgid "Delete this charging session?"
+msgstr "Bu şarj oturumu silinsin mi?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "%(start)s – %(end)s"
+
+msgid "In line with your average"
+msgstr "Ortalamanızla uyumlu"
+
+msgid "Last %(num)d charges"
+msgstr "Son %(num)d şarj"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Son %(num)d yakıt alımı"
+
+msgid "Last charge"
+msgstr "Son şarj"
+
+msgid "Last fill"
+msgstr "Son yakıt alımı"
+
+msgid "Owned for"
+msgstr "Sahiplik süresi"
+
+msgid "Purchase Date"
+msgstr "Satın alma tarihi"
+
+msgid "day(s)"
+msgstr "gün"
+
+msgid "month(s)"
+msgstr "ay"
+
+msgid "year(s)"
+msgstr "yıl"

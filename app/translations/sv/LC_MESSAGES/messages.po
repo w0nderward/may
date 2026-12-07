@@ -6055,3 +6055,51 @@ msgstr "Inga resor matchar de här filtren."
 
 msgid "Entries"
 msgstr "Poster"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% bättre än ditt genomsnitt"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% sämre än ditt genomsnitt"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "Buy"
+msgstr "Köp"
+
+msgid "Delete this charging session?"
+msgstr "Ta bort den här laddningen?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Från %(start)s till %(end)s"
+
+msgid "In line with your average"
+msgstr "I linje med ditt genomsnitt"
+
+msgid "Last %(num)d charges"
+msgstr "Senaste %(num)d laddningarna"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Senaste %(num)d tankningarna"
+
+msgid "Last charge"
+msgstr "Senaste laddning"
+
+msgid "Last fill"
+msgstr "Senaste tankning"
+
+msgid "Owned for"
+msgstr "Ägt i"
+
+msgid "Purchase Date"
+msgstr "Inköpsdatum"
+
+msgid "day(s)"
+msgstr "dag(ar)"
+
+msgid "month(s)"
+msgstr "månad(er)"
+
+msgid "year(s)"
+msgstr "år"

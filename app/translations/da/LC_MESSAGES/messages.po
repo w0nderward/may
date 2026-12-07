@@ -6055,3 +6055,51 @@ msgstr "Ingen ture matcher disse filtre."
 
 msgid "Entries"
 msgstr "Poster"
+
+msgid "%(pct)d%% better than your average"
+msgstr "%(pct)d%% bedre end dit gennemsnit"
+
+msgid "%(pct)d%% worse than your average"
+msgstr "%(pct)d%% dårligere end dit gennemsnit"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Buy"
+msgstr "Køb"
+
+msgid "Delete this charging session?"
+msgstr "Slet denne opladning?"
+
+msgid "From %(start)s to %(end)s"
+msgstr "Fra %(start)s til %(end)s"
+
+msgid "In line with your average"
+msgstr "På linje med dit gennemsnit"
+
+msgid "Last %(num)d charges"
+msgstr "Seneste %(num)d opladninger"
+
+msgid "Last %(num)d fill-ups"
+msgstr "Seneste %(num)d tankninger"
+
+msgid "Last charge"
+msgstr "Seneste opladning"
+
+msgid "Last fill"
+msgstr "Seneste tankning"
+
+msgid "Owned for"
+msgstr "Ejet i"
+
+msgid "Purchase Date"
+msgstr "Købsdato"
+
+msgid "day(s)"
+msgstr "dag(e)"
+
+msgid "month(s)"
+msgstr "måned(er)"
+
+msgid "year(s)"
+msgstr "år"
