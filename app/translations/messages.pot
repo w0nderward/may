@@ -5709,3 +5709,59 @@ msgstr ""
 msgid "No fuel prices recorded yet."
 msgstr ""
 
+
+#: app/templates/auth/settings.html
+msgid "Saved backups"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Back up now"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Delete this backup?"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "No saved backups yet."
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Backup schedule"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "How often"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Copies to keep"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Daily"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Weekly"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Save schedule"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Backup schedule saved"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Backup saved"
+msgstr ""
+
+#: app/templates/auth/settings.html
+msgid "Backup deleted"
+msgstr ""

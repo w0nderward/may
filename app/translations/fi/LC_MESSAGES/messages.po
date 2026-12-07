@@ -5895,3 +5895,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Polttoaineen hintoja ei ole vielä kirjattu."
+
+msgid "Saved backups"
+msgstr "Tallennetut varmuuskopiot"
+
+msgid "Back up now"
+msgstr "Varmuuskopioi nyt"
+
+msgid "Delete this backup?"
+msgstr "Poistetaanko tämä varmuuskopio?"
+
+msgid "No saved backups yet."
+msgstr "Ei vielä tallennettuja varmuuskopioita."
+
+msgid "Backup schedule"
+msgstr "Varmuuskopioinnin aikataulu"
+
+msgid "How often"
+msgstr "Kuinka usein"
+
+msgid "Copies to keep"
+msgstr "Säilytettävät kopiot"
+
+msgid "Daily"
+msgstr "Päivittäin"
+
+msgid "Weekly"
+msgstr "Viikoittain"
+
+msgid "Save schedule"
+msgstr "Tallenna aikataulu"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Valitse, kuinka usein varmuuskopio otetaan, ja säilytä 1–%(max)d kopiota."
+
+msgid "Backup schedule saved"
+msgstr "Varmuuskopioinnin aikataulu tallennettu"
+
+msgid "Backup saved"
+msgstr "Varmuuskopio tallennettu"
+
+msgid "Backup deleted"
+msgstr "Varmuuskopio poistettu"

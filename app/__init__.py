@@ -496,7 +496,7 @@ def create_app(config_class=Config):
         fmt = formats.get(style, formats['default'])
         return value.strftime(fmt)
 
-    from app.routes import main, auth, vehicles, fuel, expenses, api, reminders, maintenance, documents, stations, recurring, homeassistant, calendar, trips, charging, notes, allowance, search, tires
+    from app.routes import main, auth, vehicles, fuel, expenses, api, reminders, maintenance, documents, stations, recurring, homeassistant, calendar, trips, charging, notes, allowance, search, tires, backups
     app.register_blueprint(main.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(vehicles.bp)
@@ -516,6 +516,7 @@ def create_app(config_class=Config):
     app.register_blueprint(allowance.bp)
     app.register_blueprint(search.bp)
     app.register_blueprint(tires.bp)
+    app.register_blueprint(backups.bp)
 
     # Per-user permissions (#285) — refuse writes the account's role does not
     # cover, and expose can_write() to templates.
@@ -704,6 +705,15 @@ def _start_reminder_scheduler(app):
                         )
             except Exception as e:
                 logger.error(f"Error in UK fuel price scheduler: {e}")
+
+            try:
+                with app.app_context():
+                    from app.services import scheduled_backup
+                    backups_written = scheduled_backup.run_due()
+                    if backups_written:
+                        logger.info(f"Scheduled backup: {backups_written} written")
+            except Exception as e:
+                logger.error(f"Error in backup scheduler: {e}")
 
             try:
                 with app.app_context():

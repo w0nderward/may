@@ -5913,3 +5913,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Цены на топливо пока не записаны."
+
+msgid "Saved backups"
+msgstr "Сохранённые резервные копии"
+
+msgid "Back up now"
+msgstr "Создать копию сейчас"
+
+msgid "Delete this backup?"
+msgstr "Удалить эту резервную копию?"
+
+msgid "No saved backups yet."
+msgstr "Сохранённых резервных копий пока нет."
+
+msgid "Backup schedule"
+msgstr "Расписание резервного копирования"
+
+msgid "How often"
+msgstr "Как часто"
+
+msgid "Copies to keep"
+msgstr "Сколько копий хранить"
+
+msgid "Daily"
+msgstr "Ежедневно"
+
+msgid "Weekly"
+msgstr "Еженедельно"
+
+msgid "Save schedule"
+msgstr "Сохранить расписание"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Выберите, как часто делать резервные копии, и храните от 1 до %(max)d копий."
+
+msgid "Backup schedule saved"
+msgstr "Расписание резервного копирования сохранено"
+
+msgid "Backup saved"
+msgstr "Резервная копия сохранена"
+
+msgid "Backup deleted"
+msgstr "Резервная копия удалена"

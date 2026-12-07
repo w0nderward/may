@@ -5721,3 +5721,45 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+msgid "Saved backups"
+msgstr "已保存的备份"
+
+msgid "Back up now"
+msgstr "立即备份"
+
+msgid "Delete this backup?"
+msgstr "删除此备份？"
+
+msgid "No saved backups yet."
+msgstr "尚无已保存的备份。"
+
+msgid "Backup schedule"
+msgstr "备份计划"
+
+msgid "How often"
+msgstr "频率"
+
+msgid "Copies to keep"
+msgstr "保留的副本数"
+
+msgid "Daily"
+msgstr "每天"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Save schedule"
+msgstr "保存计划"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "请选择备份频率，并保留 1 至 %(max)d 份副本。"
+
+msgid "Backup schedule saved"
+msgstr "备份计划已保存"
+
+msgid "Backup saved"
+msgstr "备份已保存"
+
+msgid "Backup deleted"
+msgstr "备份已删除"

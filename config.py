@@ -182,6 +182,8 @@ class Config:
     SQLALCHEMY_DATABASE_URI = _database_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER') or str(basedir / 'data' / 'uploads')
+    # Scheduled backups live beside the database so a bind mount of ``data`` keeps them.
+    BACKUP_FOLDER = os.environ.get('BACKUP_FOLDER') or str(basedir / 'data' / 'backups')
     MAX_CONTENT_LENGTH = 300 * 1024 * 1024  # 300MB max upload
 
     # Behind a reverse proxy (Caddy, Nginx Proxy Manager, Traefik...) trust its

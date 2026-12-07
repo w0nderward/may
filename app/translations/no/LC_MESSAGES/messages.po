@@ -5891,3 +5891,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Ingen drivstoffpriser registrert ennå."
+
+msgid "Saved backups"
+msgstr "Lagrede sikkerhetskopier"
+
+msgid "Back up now"
+msgstr "Ta sikkerhetskopi nå"
+
+msgid "Delete this backup?"
+msgstr "Slette denne sikkerhetskopien?"
+
+msgid "No saved backups yet."
+msgstr "Ingen lagrede sikkerhetskopier ennå."
+
+msgid "Backup schedule"
+msgstr "Sikkerhetskopiplan"
+
+msgid "How often"
+msgstr "Hvor ofte"
+
+msgid "Copies to keep"
+msgstr "Kopier som skal beholdes"
+
+msgid "Daily"
+msgstr "Daglig"
+
+msgid "Weekly"
+msgstr "Ukentlig"
+
+msgid "Save schedule"
+msgstr "Lagre plan"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Velg hvor ofte det tas sikkerhetskopi, og behold mellom 1 og %(max)d kopier."
+
+msgid "Backup schedule saved"
+msgstr "Sikkerhetskopiplan lagret"
+
+msgid "Backup saved"
+msgstr "Sikkerhetskopi lagret"
+
+msgid "Backup deleted"
+msgstr "Sikkerhetskopi slettet"

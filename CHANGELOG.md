@@ -17,6 +17,19 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   and the dates covered, for all time or a chosen period. Only fill-ups on
   vehicles you can access count.
 
+- **Saved backups.** Settings → Data lists copies kept on the server, with Back up
+  now, Download and Delete. An admin can switch on a daily or weekly schedule and
+  choose how many copies to keep (1–30). Copies are the same ZIP as Full Backup,
+  stored per account in `data/backups` (or `BACKUP_FOLDER`), and removed with the
+  account. Adapted from OdoDash (MIT).
+
+### Fixed
+
+- **About page update check.** It now looks at this fork's releases and compares
+  the release's commit with the running one, instead of reporting upstream May.
+- **Installed iPhone app.** The page no longer sits under the status bar or notch.
+- **Fuel edit limits.** The edit form now enforces the same number limits as add.
+
 ### Changed
 
 - **Automatic releases.** Updating `main` now publishes the next release

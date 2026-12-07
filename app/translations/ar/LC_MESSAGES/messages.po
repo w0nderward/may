@@ -5825,3 +5825,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "لم يتم تسجيل أي أسعار وقود بعد."
+
+msgid "Saved backups"
+msgstr "النسخ الاحتياطية المحفوظة"
+
+msgid "Back up now"
+msgstr "احتفظ بنسخة الآن"
+
+msgid "Delete this backup?"
+msgstr "حذف هذه النسخة الاحتياطية؟"
+
+msgid "No saved backups yet."
+msgstr "لا توجد نسخ احتياطية محفوظة بعد."
+
+msgid "Backup schedule"
+msgstr "جدول النسخ الاحتياطي"
+
+msgid "How often"
+msgstr "عدد المرات"
+
+msgid "Copies to keep"
+msgstr "عدد النسخ المحتفظ بها"
+
+msgid "Daily"
+msgstr "يوميًا"
+
+msgid "Weekly"
+msgstr "أسبوعيًا"
+
+msgid "Save schedule"
+msgstr "حفظ الجدول"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "اختر عدد مرات النسخ الاحتياطي واحتفظ بما بين 1 و %(max)d نسخة."
+
+msgid "Backup schedule saved"
+msgstr "تم حفظ جدول النسخ الاحتياطي"
+
+msgid "Backup saved"
+msgstr "تم حفظ النسخة الاحتياطية"
+
+msgid "Backup deleted"
+msgstr "تم حذف النسخة الاحتياطية"

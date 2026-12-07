@@ -5898,3 +5898,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Zatím nejsou zaznamenány žádné ceny paliva."
+
+msgid "Saved backups"
+msgstr "Uložené zálohy"
+
+msgid "Back up now"
+msgstr "Zálohovat nyní"
+
+msgid "Delete this backup?"
+msgstr "Smazat tuto zálohu?"
+
+msgid "No saved backups yet."
+msgstr "Zatím žádné uložené zálohy."
+
+msgid "Backup schedule"
+msgstr "Plán zálohování"
+
+msgid "How often"
+msgstr "Jak často"
+
+msgid "Copies to keep"
+msgstr "Počet uchovávaných kopií"
+
+msgid "Daily"
+msgstr "Denně"
+
+msgid "Weekly"
+msgstr "Týdně"
+
+msgid "Save schedule"
+msgstr "Uložit plán"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Zvolte, jak často zálohovat, a ponechte 1 až %(max)d kopií."
+
+msgid "Backup schedule saved"
+msgstr "Plán zálohování uložen"
+
+msgid "Backup saved"
+msgstr "Záloha uložena"
+
+msgid "Backup deleted"
+msgstr "Záloha smazána"

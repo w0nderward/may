@@ -5930,3 +5930,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Még nem rögzítettek üzemanyag árat."
+
+msgid "Saved backups"
+msgstr "Mentett biztonsági másolatok"
+
+msgid "Back up now"
+msgstr "Mentés most"
+
+msgid "Delete this backup?"
+msgstr "Törli ezt a biztonsági másolatot?"
+
+msgid "No saved backups yet."
+msgstr "Még nincs mentett biztonsági másolat."
+
+msgid "Backup schedule"
+msgstr "Mentési ütemezés"
+
+msgid "How often"
+msgstr "Milyen gyakran"
+
+msgid "Copies to keep"
+msgstr "Megőrzendő másolatok"
+
+msgid "Daily"
+msgstr "Naponta"
+
+msgid "Weekly"
+msgstr "Hetente"
+
+msgid "Save schedule"
+msgstr "Ütemezés mentése"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Válassza ki, milyen gyakran készüljön mentés, és tartson meg 1–%(max)d másolatot."
+
+msgid "Backup schedule saved"
+msgstr "Mentési ütemezés elmentve"
+
+msgid "Backup saved"
+msgstr "Biztonsági másolat elmentve"
+
+msgid "Backup deleted"
+msgstr "Biztonsági másolat törölve"

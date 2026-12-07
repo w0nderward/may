@@ -729,6 +729,56 @@
                                     {{ _('Download ZIP') }}
                                 </a>
                             </div>
+
+                            <div class="py-3 border-t border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _('Saved backups') }}</h3>
+                                    </div>
+                                    <form method="POST" action="{{ url_for('backups.run_now') }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="w-36 text-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">{{ _('Back up now') }}</button>
+                                    </form>
+                                </div>
+                                {% if saved_backups %}
+                                <ul class="mt-3 divide-y divide-gray-200 dark:divide-gray-700">
+                                    {% for b in saved_backups %}
+                                    <li class="flex items-center justify-between py-2 text-sm">
+                                        <span class="text-gray-700 dark:text-gray-300">{{ b.created.strftime('%Y-%m-%d %H:%M') }} UTC &middot; {{ (b.size / 1048576)|round(1) }} MB</span>
+                                        <span class="flex items-center gap-3">
+                                            <a href="{{ url_for('backups.download', filename=b.filename) }}" class="text-primary-600 hover:underline">{{ _('Download') }}</a>
+                                            <form method="POST" action="{{ url_for('backups.delete', filename=b.filename) }}" onsubmit="return confirm('{{ _('Delete this backup?') }}')">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="text-red-600 hover:underline">{{ _('Delete') }}</button>
+                                            </form>
+                                        </span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                                {% else %}
+                                <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">{{ _('No saved backups yet.') }}</p>
+                                {% endif %}
+                            </div>
+
+                            {% if current_user.is_admin %}
+                            <form method="POST" action="{{ url_for('backups.schedule') }}" class="py-3 border-t border-gray-200 dark:border-gray-700">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _('Backup schedule') }}</h3>
+                                <div class="mt-3 flex flex-wrap items-end gap-3">
+                                    <label class="text-sm text-gray-700 dark:text-gray-300">{{ _('How often') }}
+                                        <select name="backup_frequency" class="mt-1 block rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm">
+                                            <option value="off" {% if backup_frequency == 'off' %}selected{% endif %}>{{ _('Off') }}</option>
+                                            <option value="daily" {% if backup_frequency == 'daily' %}selected{% endif %}>{{ _('Daily') }}</option>
+                                            <option value="weekly" {% if backup_frequency == 'weekly' %}selected{% endif %}>{{ _('Weekly') }}</option>
+                                        </select>
+                                    </label>
+                                    <label class="text-sm text-gray-700 dark:text-gray-300">{{ _('Copies to keep') }}
+                                        <input type="number" name="backup_keep" min="1" max="{{ backup_max_keep }}" value="{{ backup_keep }}" class="mt-1 block w-24 rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm">
+                                    </label>
+                                    <button type="submit" class="w-36 text-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">{{ _('Save schedule') }}</button>
+                                </div>
+                            </form>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

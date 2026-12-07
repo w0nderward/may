@@ -5732,3 +5732,45 @@ msgstr "消費トレンドを表示するデータが不足しています。満
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "まだ燃料価格が記録されていません。"
+
+msgid "Saved backups"
+msgstr "保存済みのバックアップ"
+
+msgid "Back up now"
+msgstr "今すぐバックアップ"
+
+msgid "Delete this backup?"
+msgstr "このバックアップを削除しますか？"
+
+msgid "No saved backups yet."
+msgstr "保存済みのバックアップはまだありません。"
+
+msgid "Backup schedule"
+msgstr "バックアップのスケジュール"
+
+msgid "How often"
+msgstr "頻度"
+
+msgid "Copies to keep"
+msgstr "保持するコピー数"
+
+msgid "Daily"
+msgstr "毎日"
+
+msgid "Weekly"
+msgstr "毎週"
+
+msgid "Save schedule"
+msgstr "スケジュールを保存"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "バックアップの頻度を選び、1〜%(max)d 個のコピーを保持してください。"
+
+msgid "Backup schedule saved"
+msgstr "バックアップのスケジュールを保存しました"
+
+msgid "Backup saved"
+msgstr "バックアップを保存しました"
+
+msgid "Backup deleted"
+msgstr "バックアップを削除しました"

@@ -5932,3 +5932,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Nog geen brandstofprijzen geregistreerd."
+
+msgid "Saved backups"
+msgstr "Opgeslagen back-ups"
+
+msgid "Back up now"
+msgstr "Nu back-up maken"
+
+msgid "Delete this backup?"
+msgstr "Deze back-up verwijderen?"
+
+msgid "No saved backups yet."
+msgstr "Nog geen opgeslagen back-ups."
+
+msgid "Backup schedule"
+msgstr "Back-upschema"
+
+msgid "How often"
+msgstr "Hoe vaak"
+
+msgid "Copies to keep"
+msgstr "Te bewaren kopieën"
+
+msgid "Daily"
+msgstr "Dagelijks"
+
+msgid "Weekly"
+msgstr "Wekelijks"
+
+msgid "Save schedule"
+msgstr "Schema opslaan"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Kies hoe vaak er een back-up wordt gemaakt en bewaar 1 tot %(max)d kopieën."
+
+msgid "Backup schedule saved"
+msgstr "Back-upschema opgeslagen"
+
+msgid "Backup saved"
+msgstr "Back-up opgeslagen"
+
+msgid "Backup deleted"
+msgstr "Back-up verwijderd"

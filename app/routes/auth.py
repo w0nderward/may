@@ -12,6 +12,7 @@ from app.security import (
     get_safe_redirect_url, validate_password_strength,
     validate_webhook_url, admin_required
 )
+from app.services import scheduled_backup
 from app.services.notifications import EMAIL_PROVIDERS, NotificationService
 from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO, GIT_SHA
 
@@ -431,6 +432,10 @@ def settings():
     registration_enabled = AppSettings.get('registration_enabled', 'true') == 'true'
 
     return render_template('auth/settings.html',
+                           saved_backups=scheduled_backup.list_backups(current_user),
+                           backup_frequency=scheduled_backup.get_frequency(),
+                           backup_keep=scheduled_backup.get_keep(),
+                           backup_max_keep=scheduled_backup.MAX_KEEP,
                            tread_units=TREAD_UNITS,
                            branding=branding,
                            smtp_settings=smtp_settings,
@@ -734,8 +739,10 @@ def toggle_admin(user_id):
 def delete_user(user_id):
     user = db.get_or_404(User, user_id)
     if user.id != current_user.id:
+        backup_folder = scheduled_backup.user_folder(user)
         db.session.delete(user)
         db.session.commit()
+        scheduled_backup.remove_all_backups(backup_folder)
         flash(_('User %(username)s deleted') % {'username': user.username}, 'success')
 
     return redirect(url_for('auth.users'))

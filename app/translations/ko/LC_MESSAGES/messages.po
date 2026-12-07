@@ -5739,3 +5739,45 @@ msgstr "소비 추이를 표시할 데이터가 충분하지 않습니다. 완�
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "아직 기록된 연료 가격이 없습니다."
+
+msgid "Saved backups"
+msgstr "저장된 백업"
+
+msgid "Back up now"
+msgstr "지금 백업"
+
+msgid "Delete this backup?"
+msgstr "이 백업을 삭제하시겠습니까?"
+
+msgid "No saved backups yet."
+msgstr "저장된 백업이 아직 없습니다."
+
+msgid "Backup schedule"
+msgstr "백업 일정"
+
+msgid "How often"
+msgstr "빈도"
+
+msgid "Copies to keep"
+msgstr "보관할 사본 수"
+
+msgid "Daily"
+msgstr "매일"
+
+msgid "Weekly"
+msgstr "매주"
+
+msgid "Save schedule"
+msgstr "일정 저장"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "백업 빈도를 선택하고 1~%(max)d개의 사본을 보관하세요."
+
+msgid "Backup schedule saved"
+msgstr "백업 일정이 저장되었습니다"
+
+msgid "Backup saved"
+msgstr "백업이 저장되었습니다"
+
+msgid "Backup deleted"
+msgstr "백업이 삭제되었습니다"

@@ -5911,3 +5911,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Henüz kaydedilmiş yakıt fiyatı yok."
+
+msgid "Saved backups"
+msgstr "Kayıtlı yedekler"
+
+msgid "Back up now"
+msgstr "Şimdi yedekle"
+
+msgid "Delete this backup?"
+msgstr "Bu yedek silinsin mi?"
+
+msgid "No saved backups yet."
+msgstr "Henüz kayıtlı yedek yok."
+
+msgid "Backup schedule"
+msgstr "Yedekleme zamanlaması"
+
+msgid "How often"
+msgstr "Ne sıklıkta"
+
+msgid "Copies to keep"
+msgstr "Saklanacak kopya sayısı"
+
+msgid "Daily"
+msgstr "Günlük"
+
+msgid "Weekly"
+msgstr "Haftalık"
+
+msgid "Save schedule"
+msgstr "Zamanlamayı kaydet"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Yedeklemenin ne sıklıkta yapılacağını seçin ve 1 ile %(max)d arasında kopya saklayın."
+
+msgid "Backup schedule saved"
+msgstr "Yedekleme zamanlaması kaydedildi"
+
+msgid "Backup saved"
+msgstr "Yedek kaydedildi"
+
+msgid "Backup deleted"
+msgstr "Yedek silindi"

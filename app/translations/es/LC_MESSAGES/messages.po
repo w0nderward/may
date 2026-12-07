@@ -5942,3 +5942,45 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Aún no se han registrado precios de combustible."
+
+msgid "Saved backups"
+msgstr "Copias guardadas"
+
+msgid "Back up now"
+msgstr "Hacer copia ahora"
+
+msgid "Delete this backup?"
+msgstr "¿Eliminar esta copia?"
+
+msgid "No saved backups yet."
+msgstr "Aún no hay copias guardadas."
+
+msgid "Backup schedule"
+msgstr "Programación de copias"
+
+msgid "How often"
+msgstr "Frecuencia"
+
+msgid "Copies to keep"
+msgstr "Copias a conservar"
+
+msgid "Daily"
+msgstr "Diaria"
+
+msgid "Weekly"
+msgstr "Semanal"
+
+msgid "Save schedule"
+msgstr "Guardar programación"
+
+msgid "Choose how often to back up, and keep between 1 and %(max)d copies."
+msgstr "Elija la frecuencia de las copias y conserve entre 1 y %(max)d."
+
+msgid "Backup schedule saved"
+msgstr "Programación de copias guardada"
+
+msgid "Backup saved"
+msgstr "Copia guardada"
+
+msgid "Backup deleted"
+msgstr "Copia eliminada"
