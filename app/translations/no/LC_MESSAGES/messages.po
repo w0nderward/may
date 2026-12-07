@@ -6110,3 +6110,60 @@ msgstr "Delvis"
 
 msgid "Worse than average"
 msgstr "Dårligere enn snittet"
+
+msgid "Any additional notes about this part..."
+msgstr "Flere notater om denne delen …"
+
+msgid "Custom label"
+msgstr "Egen etikett"
+
+msgid "Error connecting to server"
+msgstr "Feil ved tilkobling til serveren"
+
+msgid "Failed to fetch vehicles"
+msgstr "Kunne ikke hente kjøretøy"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Gi hver stasjon breddegrad og lengdegrad slik at den kan kobles"
+
+msgid "Latitude"
+msgstr "Breddegrad"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Henter kjøretøy fra Tessie …"
+
+msgid "Longitude"
+msgstr "Lengdegrad"
+
+msgid "More details"
+msgstr "Flere detaljer"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Fant ingen kjøretøy i Tessie-kontoen din"
+
+msgid "Notes and receipts"
+msgstr "Notater og kvitteringer"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Valgfri måleravlesning da kostnadsregistreringen startet, i kjøretøyets avstandsenhet eller i motortimer."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Valgfritt — registrerer vedlikeholdsplanen som utført på utgiftsdatoen"
+
+msgid "The date you bought this vehicle."
+msgstr "Datoen du kjøpte kjøretøyet."
+
+msgid "Unnamed Vehicle"
+msgstr "Kjøretøy uten navn"
+
+msgid "Value"
+msgstr "Verdi"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "f.eks. motorolje, oljefilter"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "f.eks. originalt eller uoriginalt delenummer"
+
+msgid "— none —"
+msgstr "— ingen —"

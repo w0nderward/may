@@ -6117,3 +6117,60 @@ msgstr "Částečné"
 
 msgid "Worse than average"
 msgstr "Horší než průměr"
+
+msgid "Any additional notes about this part..."
+msgstr "Další poznámky k tomuto dílu…"
+
+msgid "Custom label"
+msgstr "Vlastní popisek"
+
+msgid "Error connecting to server"
+msgstr "Chyba připojení k serveru"
+
+msgid "Failed to fetch vehicles"
+msgstr "Vozidla se nepodařilo načíst"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Zadejte u každé stanice zeměpisnou šířku a délku, aby ji bylo možné spárovat"
+
+msgid "Latitude"
+msgstr "Zeměpisná šířka"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Načítání vozidel z Tessie…"
+
+msgid "Longitude"
+msgstr "Zeměpisná délka"
+
+msgid "More details"
+msgstr "Další podrobnosti"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Ve vašem účtu Tessie nebyla nalezena žádná vozidla"
+
+msgid "Notes and receipts"
+msgstr "Poznámky a účtenky"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Volitelný stav při zahájení sledování nákladů, v jednotkách počítadla vozidla nebo v motohodinách."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Volitelné — zaznamená plán jako provedený k datu výdaje"
+
+msgid "The date you bought this vehicle."
+msgstr "Datum, kdy jste vozidlo koupili."
+
+msgid "Unnamed Vehicle"
+msgstr "Nepojmenované vozidlo"
+
+msgid "Value"
+msgstr "Hodnota"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "např. motorový olej, olejový filtr"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "např. originální nebo neoriginální číslo dílu"
+
+msgid "— none —"
+msgstr "— žádné —"

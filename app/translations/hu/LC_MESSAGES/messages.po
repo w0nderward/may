@@ -6149,3 +6149,60 @@ msgstr "Részleges"
 
 msgid "Worse than average"
 msgstr "Rosszabb az átlagnál"
+
+msgid "Any additional notes about this part..."
+msgstr "További megjegyzések az alkatrészről…"
+
+msgid "Custom label"
+msgstr "Egyéni címke"
+
+msgid "Error connecting to server"
+msgstr "Hiba a szerverhez való csatlakozáskor"
+
+msgid "Failed to fetch vehicles"
+msgstr "Nem sikerült lekérni a járműveket"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Add meg minden állomás szélességi és hosszúsági fokát, hogy társítható legyen"
+
+msgid "Latitude"
+msgstr "Szélesség"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Járművek betöltése a Tessie-ből…"
+
+msgid "Longitude"
+msgstr "Hosszúság"
+
+msgid "More details"
+msgstr "További részletek"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Nem található jármű a Tessie-fiókodban"
+
+msgid "Notes and receipts"
+msgstr "Jegyzetek és nyugták"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "A költségkövetés kezdetén rögzített, nem kötelező érték a jármű távolságmérőjének egységében vagy üzemórában."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Opcionális – a karbantartási ütemtervet az adott kiadás dátumán elvégzettként rögzíti"
+
+msgid "The date you bought this vehicle."
+msgstr "A jármű megvásárlásának dátuma."
+
+msgid "Unnamed Vehicle"
+msgstr "Névtelen jármű"
+
+msgid "Value"
+msgstr "Érték"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "pl. motorolaj, olajszűrő"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "pl. gyári vagy utángyártott cikkszám"
+
+msgid "— none —"
+msgstr "— nincs —"

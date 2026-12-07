@@ -6124,3 +6124,60 @@ msgstr "Delvis"
 
 msgid "Worse than average"
 msgstr "Sämre än genomsnittet"
+
+msgid "Any additional notes about this part..."
+msgstr "Övriga anteckningar om den här delen …"
+
+msgid "Custom label"
+msgstr "Egen etikett"
+
+msgid "Error connecting to server"
+msgstr "Fel vid anslutning till servern"
+
+msgid "Failed to fetch vehicles"
+msgstr "Det gick inte att hämta fordon"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Ange latitud och longitud för varje station så att den kan matchas"
+
+msgid "Latitude"
+msgstr "Latitud"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Hämtar fordon från Tessie …"
+
+msgid "Longitude"
+msgstr "Longitud"
+
+msgid "More details"
+msgstr "Fler detaljer"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Inga fordon hittades i ditt Tessie-konto"
+
+msgid "Notes and receipts"
+msgstr "Anteckningar och kvitton"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Valfri mätarställning när kostnadsuppföljningen började, i fordonets vägmätarenhet eller i motortimmar."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Valfritt — registrerar underhållet som utfört på utgiftens datum"
+
+msgid "The date you bought this vehicle."
+msgstr "Datumet då du köpte fordonet."
+
+msgid "Unnamed Vehicle"
+msgstr "Namnlöst fordon"
+
+msgid "Value"
+msgstr "Värde"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "t.ex. motorolja, oljefilter"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "t.ex. original- eller eftermarknadsnummer"
+
+msgid "— none —"
+msgstr "— ingen —"

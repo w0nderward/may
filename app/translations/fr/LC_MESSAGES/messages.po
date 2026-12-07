@@ -6163,3 +6163,60 @@ msgstr "Partiel"
 
 msgid "Worse than average"
 msgstr "Moins bon que la moyenne"
+
+msgid "Any additional notes about this part..."
+msgstr "Remarques supplémentaires sur cette pièce…"
+
+msgid "Custom label"
+msgstr "Libellé personnalisé"
+
+msgid "Error connecting to server"
+msgstr "Erreur de connexion au serveur"
+
+msgid "Failed to fetch vehicles"
+msgstr "Impossible de récupérer les véhicules"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Indiquez la latitude et la longitude de chaque station pour pouvoir l'associer"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Chargement des véhicules depuis Tessie…"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "More details"
+msgstr "Plus de détails"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Aucun véhicule trouvé dans votre compte Tessie"
+
+msgid "Notes and receipts"
+msgstr "Notes et justificatifs"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Relevé facultatif au début du suivi des coûts, dans l’unité du compteur du véhicule ou en heures moteur."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Facultatif — enregistre l'entretien comme effectué à la date de la dépense"
+
+msgid "The date you bought this vehicle."
+msgstr "La date à laquelle vous avez acheté ce véhicule."
+
+msgid "Unnamed Vehicle"
+msgstr "Véhicule sans nom"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "p. ex. huile moteur, filtre à huile"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "p. ex. référence d’origine ou adaptable"
+
+msgid "— none —"
+msgstr "— aucun —"

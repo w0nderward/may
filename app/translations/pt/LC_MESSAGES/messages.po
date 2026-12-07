@@ -6141,3 +6141,60 @@ msgstr "Parcial"
 
 msgid "Worse than average"
 msgstr "Pior que a média"
+
+msgid "Any additional notes about this part..."
+msgstr "Notas adicionais sobre esta peça…"
+
+msgid "Custom label"
+msgstr "Etiqueta personalizada"
+
+msgid "Error connecting to server"
+msgstr "Erro ao ligar ao servidor"
+
+msgid "Failed to fetch vehicles"
+msgstr "Não foi possível obter os veículos"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Informe a latitude e a longitude de cada posto para que possa ser associado"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "A carregar veículos do Tessie…"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "More details"
+msgstr "Mais detalhes"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Não foram encontrados veículos na sua conta Tessie"
+
+msgid "Notes and receipts"
+msgstr "Notas e recibos"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Leitura opcional no início do registo de custos, na unidade do conta-quilómetros do veículo ou em horas de motor."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Opcional — registra a manutenção como realizada na data da despesa"
+
+msgid "The date you bought this vehicle."
+msgstr "A data em que comprou este veículo."
+
+msgid "Unnamed Vehicle"
+msgstr "Veículo sem nome"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "ex.: óleo do motor, filtro de óleo"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "ex.: referência original ou aftermarket"
+
+msgid "— none —"
+msgstr "— nenhum —"

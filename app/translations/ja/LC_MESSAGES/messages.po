@@ -5951,3 +5951,60 @@ msgstr "部分給油"
 
 msgid "Worse than average"
 msgstr "平均より悪い"
+
+msgid "Any additional notes about this part..."
+msgstr "この部品に関するその他のメモ…"
+
+msgid "Custom label"
+msgstr "カスタムラベル"
+
+msgid "Error connecting to server"
+msgstr "サーバーへの接続エラー"
+
+msgid "Failed to fetch vehicles"
+msgstr "車両を取得できませんでした"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "照合できるよう、各スタンドに緯度と経度を入力してください"
+
+msgid "Latitude"
+msgstr "緯度"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Tessie から車両を読み込んでいます…"
+
+msgid "Longitude"
+msgstr "経度"
+
+msgid "More details"
+msgstr "詳細"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Tessie アカウントに車両が見つかりません"
+
+msgid "Notes and receipts"
+msgstr "メモと領収書"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "費用の記録を開始した時点の値（任意）。車両の走行距離計の単位またはエンジン稼働時間で入力します。"
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "任意 — 支出の日付でメンテナンス予定を実施済みとして記録します"
+
+msgid "The date you bought this vehicle."
+msgstr "この車両を購入した日付。"
+
+msgid "Unnamed Vehicle"
+msgstr "名前のない車両"
+
+msgid "Value"
+msgstr "値"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "例: エンジンオイル、オイルフィルター"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "例: 純正または社外品の部品番号"
+
+msgid "— none —"
+msgstr "— なし —"

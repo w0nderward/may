@@ -6001,3 +6001,79 @@ msgstr ""
 #: app/templates
 msgid "Worse than average"
 msgstr ""
+
+#: app/templates
+msgid "Any additional notes about this part..."
+msgstr ""
+
+#: app/templates
+msgid "Custom label"
+msgstr ""
+
+#: app/templates
+msgid "Error connecting to server"
+msgstr ""
+
+#: app/templates
+msgid "Failed to fetch vehicles"
+msgstr ""
+
+#: app/templates
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr ""
+
+#: app/templates
+msgid "Latitude"
+msgstr ""
+
+#: app/templates
+msgid "Loading vehicles from Tessie..."
+msgstr ""
+
+#: app/templates
+msgid "Longitude"
+msgstr ""
+
+#: app/templates
+msgid "More details"
+msgstr ""
+
+#: app/templates
+msgid "No vehicles found in your Tessie account"
+msgstr ""
+
+#: app/templates
+msgid "Notes and receipts"
+msgstr ""
+
+#: app/templates
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr ""
+
+#: app/templates
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr ""
+
+#: app/templates
+msgid "The date you bought this vehicle."
+msgstr ""
+
+#: app/templates
+msgid "Unnamed Vehicle"
+msgstr ""
+
+#: app/templates
+msgid "Value"
+msgstr ""
+
+#: app/templates
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr ""
+
+#: app/templates
+msgid "e.g., OEM or aftermarket part number"
+msgstr ""
+
+#: app/templates
+msgid "— none —"
+msgstr ""

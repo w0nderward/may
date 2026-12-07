@@ -5958,3 +5958,60 @@ msgstr "부분 주유"
 
 msgid "Worse than average"
 msgstr "평균보다 나쁨"
+
+msgid "Any additional notes about this part..."
+msgstr "이 부품에 대한 추가 메모…"
+
+msgid "Custom label"
+msgstr "사용자 지정 라벨"
+
+msgid "Error connecting to server"
+msgstr "서버 연결 오류"
+
+msgid "Failed to fetch vehicles"
+msgstr "차량을 가져오지 못했습니다"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "연결할 수 있도록 각 주유소에 위도와 경도를 입력하세요"
+
+msgid "Latitude"
+msgstr "위도"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Tessie에서 차량을 불러오는 중…"
+
+msgid "Longitude"
+msgstr "경도"
+
+msgid "More details"
+msgstr "추가 정보"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Tessie 계정에서 차량을 찾을 수 없습니다"
+
+msgid "Notes and receipts"
+msgstr "메모 및 영수증"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "비용 기록을 시작할 때의 수치입니다(선택 사항). 차량 주행 거리계 단위 또는 엔진 가동 시간으로 입력합니다."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "선택 사항 — 지출 날짜에 정비 일정을 완료된 것으로 기록합니다"
+
+msgid "The date you bought this vehicle."
+msgstr "이 차량을 구입한 날짜입니다."
+
+msgid "Unnamed Vehicle"
+msgstr "이름 없는 차량"
+
+msgid "Value"
+msgstr "값"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "예: 엔진 오일, 오일 필터"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "예: 순정 또는 애프터마켓 부품 번호"
+
+msgid "— none —"
+msgstr "— 없음 —"

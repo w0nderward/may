@@ -6132,3 +6132,60 @@ msgstr "Неполная"
 
 msgid "Worse than average"
 msgstr "Хуже среднего"
+
+msgid "Any additional notes about this part..."
+msgstr "Дополнительные заметки об этой детали…"
+
+msgid "Custom label"
+msgstr "Своя подпись"
+
+msgid "Error connecting to server"
+msgstr "Ошибка подключения к серверу"
+
+msgid "Failed to fetch vehicles"
+msgstr "Не удалось получить список автомобилей"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Укажите широту и долготу каждой станции, чтобы её можно было сопоставить"
+
+msgid "Latitude"
+msgstr "Широта"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Загрузка автомобилей из Tessie…"
+
+msgid "Longitude"
+msgstr "Долгота"
+
+msgid "More details"
+msgstr "Подробнее"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "В вашем аккаунте Tessie не найдено автомобилей"
+
+msgid "Notes and receipts"
+msgstr "Заметки и чеки"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Необязательное показание на момент начала учёта затрат в единицах одометра автомобиля или в моточасах."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Необязательно — отмечает график обслуживания как выполненный на дату расхода"
+
+msgid "The date you bought this vehicle."
+msgstr "Дата, когда вы купили это транспортное средство."
+
+msgid "Unnamed Vehicle"
+msgstr "Автомобиль без названия"
+
+msgid "Value"
+msgstr "Значение"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "например, моторное масло, масляный фильтр"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "например, оригинальный или неоригинальный номер детали"
+
+msgid "— none —"
+msgstr "— нет —"

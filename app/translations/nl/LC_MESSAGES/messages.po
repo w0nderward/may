@@ -6151,3 +6151,60 @@ msgstr "Gedeeltelijk"
 
 msgid "Worse than average"
 msgstr "Slechter dan gemiddeld"
+
+msgid "Any additional notes about this part..."
+msgstr "Aanvullende opmerkingen over dit onderdeel…"
+
+msgid "Custom label"
+msgstr "Eigen label"
+
+msgid "Error connecting to server"
+msgstr "Fout bij verbinden met de server"
+
+msgid "Failed to fetch vehicles"
+msgstr "Voertuigen konden niet worden opgehaald"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Geef elk station een breedte- en lengtegraad zodat het gekoppeld kan worden"
+
+msgid "Latitude"
+msgstr "Breedtegraad"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Voertuigen worden geladen uit Tessie…"
+
+msgid "Longitude"
+msgstr "Lengtegraad"
+
+msgid "More details"
+msgstr "Meer details"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Geen voertuigen gevonden in uw Tessie-account"
+
+msgid "Notes and receipts"
+msgstr "Notities en bonnen"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Optionele stand bij het begin van de kostenregistratie, in de afstandseenheid van het voertuig of in motoruren."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Optioneel — registreert het onderhoudsschema als uitgevoerd op de uitgavendatum"
+
+msgid "The date you bought this vehicle."
+msgstr "De datum waarop u dit voertuig hebt gekocht."
+
+msgid "Unnamed Vehicle"
+msgstr "Naamloos voertuig"
+
+msgid "Value"
+msgstr "Waarde"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "bijv. motorolie, oliefilter"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "bijv. OEM- of aftermarket-onderdeelnummer"
+
+msgid "— none —"
+msgstr "— geen —"

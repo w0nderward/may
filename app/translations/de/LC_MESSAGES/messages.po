@@ -6190,3 +6190,60 @@ msgstr "Teilbetankung"
 
 msgid "Worse than average"
 msgstr "Schlechter als der Durchschnitt"
+
+msgid "Any additional notes about this part..."
+msgstr "Weitere Hinweise zu diesem Teil …"
+
+msgid "Custom label"
+msgstr "Eigene Bezeichnung"
+
+msgid "Error connecting to server"
+msgstr "Verbindung zum Server fehlgeschlagen"
+
+msgid "Failed to fetch vehicles"
+msgstr "Fahrzeuge konnten nicht abgerufen werden"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Gib jeder Tankstelle Breiten- und Längengrad, damit sie zugeordnet werden kann"
+
+msgid "Latitude"
+msgstr "Breitengrad"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Fahrzeuge werden aus Tessie geladen …"
+
+msgid "Longitude"
+msgstr "Längengrad"
+
+msgid "More details"
+msgstr "Weitere Angaben"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "In Ihrem Tessie-Konto wurden keine Fahrzeuge gefunden"
+
+msgid "Notes and receipts"
+msgstr "Notizen und Belege"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Optionaler Zählerstand zu Beginn der Kostenerfassung, in der Entfernungseinheit des Fahrzeugs oder in Betriebsstunden."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Optional — erfasst den Wartungsplan als am Ausgabendatum durchgeführt"
+
+msgid "The date you bought this vehicle."
+msgstr "Das Datum, an dem Sie dieses Fahrzeug gekauft haben."
+
+msgid "Unnamed Vehicle"
+msgstr "Unbenanntes Fahrzeug"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "z. B. Motoröl, Ölfilter"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "z. B. OEM- oder Zubehör-Teilenummer"
+
+msgid "— none —"
+msgstr "— keine —"

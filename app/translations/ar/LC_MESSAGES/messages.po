@@ -6044,3 +6044,60 @@ msgstr "جزئي"
 
 msgid "Worse than average"
 msgstr "أسوأ من المتوسط"
+
+msgid "Any additional notes about this part..."
+msgstr "ملاحظات إضافية حول هذا الجزء…"
+
+msgid "Custom label"
+msgstr "تسمية مخصصة"
+
+msgid "Error connecting to server"
+msgstr "خطأ في الاتصال بالخادم"
+
+msgid "Failed to fetch vehicles"
+msgstr "تعذّر جلب المركبات"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "أدخل خط العرض وخط الطول لكل محطة حتى تمكن مطابقتها"
+
+msgid "Latitude"
+msgstr "خط العرض"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "جارٍ تحميل المركبات من Tessie…"
+
+msgid "Longitude"
+msgstr "خط الطول"
+
+msgid "More details"
+msgstr "مزيد من التفاصيل"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "لم يتم العثور على مركبات في حساب Tessie الخاص بك"
+
+msgid "Notes and receipts"
+msgstr "الملاحظات والإيصالات"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "قراءة اختيارية عند بدء تتبع التكاليف، بوحدة عداد المسافة للمركبة أو بساعات تشغيل المحرك."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "اختياري — يسجل جدول الصيانة كمنفذ في تاريخ المصروف"
+
+msgid "The date you bought this vehicle."
+msgstr "التاريخ الذي اشتريت فيه هذه المركبة."
+
+msgid "Unnamed Vehicle"
+msgstr "مركبة بدون اسم"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "مثال: زيت المحرك، فلتر الزيت"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "مثال: رقم القطعة الأصلية أو البديلة"
+
+msgid "— none —"
+msgstr "— بلا —"

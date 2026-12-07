@@ -6130,3 +6130,60 @@ msgstr "Kısmi"
 
 msgid "Worse than average"
 msgstr "Ortalamadan kötü"
+
+msgid "Any additional notes about this part..."
+msgstr "Bu parçayla ilgili ek notlar…"
+
+msgid "Custom label"
+msgstr "Özel etiket"
+
+msgid "Error connecting to server"
+msgstr "Sunucuya bağlanırken hata oluştu"
+
+msgid "Failed to fetch vehicles"
+msgstr "Araçlar alınamadı"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Eşleştirilebilmesi için her istasyona enlem ve boylam girin"
+
+msgid "Latitude"
+msgstr "Enlem"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Araçlar Tessie'den yükleniyor…"
+
+msgid "Longitude"
+msgstr "Boylam"
+
+msgid "More details"
+msgstr "Diğer ayrıntılar"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Tessie hesabınızda araç bulunamadı"
+
+msgid "Notes and receipts"
+msgstr "Notlar ve fişler"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Maliyet takibi başladığındaki isteğe bağlı değer; aracın mesafe sayacı birimi veya motor saati cinsinden girilir."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "İsteğe bağlı — bakım planını gider tarihinde yapılmış olarak kaydeder"
+
+msgid "The date you bought this vehicle."
+msgstr "Bu aracı satın aldığınız tarih."
+
+msgid "Unnamed Vehicle"
+msgstr "Adsız araç"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "ör. motor yağı, yağ filtresi"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "ör. orijinal veya yan sanayi parça numarası"
+
+msgid "— none —"
+msgstr "— yok —"

@@ -6114,3 +6114,60 @@ msgstr "Osittainen"
 
 msgid "Worse than average"
 msgstr "Keskiarvoa huonompi"
+
+msgid "Any additional notes about this part..."
+msgstr "Lisähuomioita tästä osasta…"
+
+msgid "Custom label"
+msgstr "Oma nimike"
+
+msgid "Error connecting to server"
+msgstr "Virhe yhdistettäessä palvelimeen"
+
+msgid "Failed to fetch vehicles"
+msgstr "Ajoneuvojen haku epäonnistui"
+
+msgid "Give each station its latitude and longitude so it can be matched"
+msgstr "Anna jokaiselle asemalle leveys- ja pituusaste, jotta se voidaan yhdistää"
+
+msgid "Latitude"
+msgstr "Leveysaste"
+
+msgid "Loading vehicles from Tessie..."
+msgstr "Ladataan ajoneuvoja Tessiestä…"
+
+msgid "Longitude"
+msgstr "Pituusaste"
+
+msgid "More details"
+msgstr "Lisätiedot"
+
+msgid "No vehicles found in your Tessie account"
+msgstr "Tessie-tililtäsi ei löytynyt ajoneuvoja"
+
+msgid "Notes and receipts"
+msgstr "Muistiinpanot ja kuitit"
+
+msgid "Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours."
+msgstr "Valinnainen lukema kustannusseurannan alkaessa ajoneuvon matkamittarin yksikössä tai moottorin käyttötunteina."
+
+msgid "Optional — records the schedule as performed on the expense date"
+msgstr "Valinnainen — merkitsee huoltosuunnitelman suoritetuksi kulun päivämääränä"
+
+msgid "The date you bought this vehicle."
+msgstr "Päivä, jona ostit ajoneuvon."
+
+msgid "Unnamed Vehicle"
+msgstr "Nimetön ajoneuvo"
+
+msgid "Value"
+msgstr "Arvo"
+
+msgid "e.g., Engine Oil, Oil Filter"
+msgstr "esim. moottoriöljy, öljynsuodatin"
+
+msgid "e.g., OEM or aftermarket part number"
+msgstr "esim. alkuperäis- tai tarvikeosan numero"
+
+msgid "— none —"
+msgstr "— ei mitään —"
