@@ -157,7 +157,7 @@
             </div>
             {% call field(_('Starting odometer'), 'starting_odometer', help=_('Optional reading when cost tracking began, in the vehicle’s odometer unit or engine hours.')) %}
             <input id="starting_odometer" name="starting_odometer" type="number" class="ds-control"
-                   min="0" step="any" aria-describedby="starting_odometer-help"
+                   min="0" step="any" aria-describedby="starting_odometer-help" placeholder="{{ _('e.g., 16000') }}"
                    value="{{ vehicle.starting_odometer if vehicle and vehicle.starting_odometer is not none else '' }}">
             {% endcall %}
         </div>
