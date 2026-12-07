@@ -5843,3 +5843,21 @@ msgstr "全期間 %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "月平均 %(amount)s"
+
+msgid "Delete this reminder?"
+msgstr "このリマインダーを削除しますか？"
+
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Expiring soon"
+msgstr "まもなく期限切れ"
+
+msgid "Mark as not completed"
+msgstr "未完了に戻す"
+
+msgid "No documents for this vehicle yet."
+msgstr "この車両の書類はまだありません。"
+
+msgid "No reminders match these filters."
+msgstr "この条件に一致するリマインダーはありません。"

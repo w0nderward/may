@@ -6082,3 +6082,21 @@ msgstr "insgesamt %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "Ø %(amount)s pro Monat"
+
+msgid "Delete this reminder?"
+msgstr "Diese Erinnerung löschen?"
+
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "Expiring soon"
+msgstr "Läuft bald ab"
+
+msgid "Mark as not completed"
+msgstr "Als nicht erledigt markieren"
+
+msgid "No documents for this vehicle yet."
+msgstr "Für dieses Fahrzeug gibt es noch keine Dokumente."
+
+msgid "No reminders match these filters."
+msgstr "Keine Erinnerungen entsprechen diesen Filtern."

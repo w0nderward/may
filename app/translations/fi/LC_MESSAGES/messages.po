@@ -6006,3 +6006,21 @@ msgstr "koko ajalta %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "keskim. %(amount)s kuukaudessa"
+
+msgid "Delete this reminder?"
+msgstr "Poistetaanko tämä muistutus?"
+
+msgid "Expired"
+msgstr "Vanhentunut"
+
+msgid "Expiring soon"
+msgstr "Vanhenee pian"
+
+msgid "Mark as not completed"
+msgstr "Merkitse keskeneräiseksi"
+
+msgid "No documents for this vehicle yet."
+msgstr "Tälle ajoneuvolle ei ole vielä asiakirjoja."
+
+msgid "No reminders match these filters."
+msgstr "Mikään muistutus ei vastaa näitä suodattimia."

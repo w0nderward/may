@@ -5857,3 +5857,27 @@ msgstr ""
 #: app/templates/dashboard.html
 msgid "avg %(amount)s a month"
 msgstr ""
+
+#: app/templates
+msgid "Delete this reminder?"
+msgstr ""
+
+#: app/templates
+msgid "Expired"
+msgstr ""
+
+#: app/templates
+msgid "Expiring soon"
+msgstr ""
+
+#: app/templates
+msgid "Mark as not completed"
+msgstr ""
+
+#: app/templates
+msgid "No documents for this vehicle yet."
+msgstr ""
+
+#: app/templates
+msgid "No reminders match these filters."
+msgstr ""

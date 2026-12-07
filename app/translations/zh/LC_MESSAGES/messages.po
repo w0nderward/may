@@ -5832,3 +5832,21 @@ msgstr "全部时间 %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "月均 %(amount)s"
+
+msgid "Delete this reminder?"
+msgstr "删除此提醒？"
+
+msgid "Expired"
+msgstr "已过期"
+
+msgid "Expiring soon"
+msgstr "即将过期"
+
+msgid "Mark as not completed"
+msgstr "标记为未完成"
+
+msgid "No documents for this vehicle yet."
+msgstr "该车辆暂无文档。"
+
+msgid "No reminders match these filters."
+msgstr "没有符合筛选条件的提醒。"

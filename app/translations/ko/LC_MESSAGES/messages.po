@@ -5850,3 +5850,21 @@ msgstr "전체 기간 %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "월평균 %(amount)s"
+
+msgid "Delete this reminder?"
+msgstr "이 알림을 삭제하시겠습니까?"
+
+msgid "Expired"
+msgstr "만료됨"
+
+msgid "Expiring soon"
+msgstr "곧 만료"
+
+msgid "Mark as not completed"
+msgstr "미완료로 표시"
+
+msgid "No documents for this vehicle yet."
+msgstr "이 차량의 문서가 아직 없습니다."
+
+msgid "No reminders match these filters."
+msgstr "이 필터와 일치하는 알림이 없습니다."

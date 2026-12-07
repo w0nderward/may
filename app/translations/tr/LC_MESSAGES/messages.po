@@ -6022,3 +6022,21 @@ msgstr "tüm zamanlar %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "aylık ort. %(amount)s"
+
+msgid "Delete this reminder?"
+msgstr "Bu hatırlatıcı silinsin mi?"
+
+msgid "Expired"
+msgstr "Süresi doldu"
+
+msgid "Expiring soon"
+msgstr "Yakında sona eriyor"
+
+msgid "Mark as not completed"
+msgstr "Tamamlanmadı olarak işaretle"
+
+msgid "No documents for this vehicle yet."
+msgstr "Bu araç için henüz belge yok."
+
+msgid "No reminders match these filters."
+msgstr "Bu filtrelerle eşleşen hatırlatıcı yok."

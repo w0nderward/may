@@ -6016,3 +6016,21 @@ msgstr "totalt %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "snitt %(amount)s i månaden"
+
+msgid "Delete this reminder?"
+msgstr "Ta bort den här påminnelsen?"
+
+msgid "Expired"
+msgstr "Utgånget"
+
+msgid "Expiring soon"
+msgstr "Går snart ut"
+
+msgid "Mark as not completed"
+msgstr "Markera som inte slutförd"
+
+msgid "No documents for this vehicle yet."
+msgstr "Inga dokument för det här fordonet ännu."
+
+msgid "No reminders match these filters."
+msgstr "Inga påminnelser matchar de här filtren."

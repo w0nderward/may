@@ -5936,3 +5936,21 @@ msgstr "منذ البداية %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "متوسط %(amount)s شهريًا"
+
+msgid "Delete this reminder?"
+msgstr "حذف هذا التذكير؟"
+
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+msgid "Expiring soon"
+msgstr "ينتهي قريبًا"
+
+msgid "Mark as not completed"
+msgstr "وضع علامة كغير مكتمل"
+
+msgid "No documents for this vehicle yet."
+msgstr "لا توجد مستندات لهذه المركبة بعد."
+
+msgid "No reminders match these filters."
+msgstr "لا توجد تذكيرات تطابق هذه المرشحات."

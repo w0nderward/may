@@ -6051,3 +6051,21 @@ msgstr "dall'inizio %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "media %(amount)s al mese"
+
+msgid "Delete this reminder?"
+msgstr "Eliminare questo promemoria?"
+
+msgid "Expired"
+msgstr "Scaduto"
+
+msgid "Expiring soon"
+msgstr "In scadenza"
+
+msgid "Mark as not completed"
+msgstr "Segna come non completato"
+
+msgid "No documents for this vehicle yet."
+msgstr "Ancora nessun documento per questo veicolo."
+
+msgid "No reminders match these filters."
+msgstr "Nessun promemoria corrisponde a questi filtri."

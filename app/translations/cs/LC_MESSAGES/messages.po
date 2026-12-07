@@ -6009,3 +6009,21 @@ msgstr "celkem %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "průměrně %(amount)s měsíčně"
+
+msgid "Delete this reminder?"
+msgstr "Smazat tuto připomínku?"
+
+msgid "Expired"
+msgstr "Platnost vypršela"
+
+msgid "Expiring soon"
+msgstr "Brzy vyprší"
+
+msgid "Mark as not completed"
+msgstr "Označit jako nesplněné"
+
+msgid "No documents for this vehicle yet."
+msgstr "Pro toto vozidlo zatím nejsou žádné dokumenty."
+
+msgid "No reminders match these filters."
+msgstr "Těmto filtrům neodpovídají žádné připomínky."

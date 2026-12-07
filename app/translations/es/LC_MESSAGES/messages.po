@@ -6053,3 +6053,21 @@ msgstr "desde el inicio %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "media de %(amount)s al mes"
+
+msgid "Delete this reminder?"
+msgstr "¿Eliminar este recordatorio?"
+
+msgid "Expired"
+msgstr "Caducado"
+
+msgid "Expiring soon"
+msgstr "Caduca pronto"
+
+msgid "Mark as not completed"
+msgstr "Marcar como no completado"
+
+msgid "No documents for this vehicle yet."
+msgstr "Aún no hay documentos para este vehículo."
+
+msgid "No reminders match these filters."
+msgstr "Ningún recordatorio coincide con estos filtros."

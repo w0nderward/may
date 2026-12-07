@@ -6024,3 +6024,21 @@ msgstr "за всё время %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "в среднем %(amount)s в месяц"
+
+msgid "Delete this reminder?"
+msgstr "Удалить это напоминание?"
+
+msgid "Expired"
+msgstr "Истёк"
+
+msgid "Expiring soon"
+msgstr "Скоро истекает"
+
+msgid "Mark as not completed"
+msgstr "Отметить как невыполненное"
+
+msgid "No documents for this vehicle yet."
+msgstr "Для этого автомобиля пока нет документов."
+
+msgid "No reminders match these filters."
+msgstr "Нет напоминаний, подходящих под эти фильтры."

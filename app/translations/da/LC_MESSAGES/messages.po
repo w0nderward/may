@@ -6016,3 +6016,21 @@ msgstr "i alt %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "gns. %(amount)s om måneden"
+
+msgid "Delete this reminder?"
+msgstr "Slet denne påmindelse?"
+
+msgid "Expired"
+msgstr "Udløbet"
+
+msgid "Expiring soon"
+msgstr "Udløber snart"
+
+msgid "Mark as not completed"
+msgstr "Markér som ikke udført"
+
+msgid "No documents for this vehicle yet."
+msgstr "Ingen dokumenter for dette køretøj endnu."
+
+msgid "No reminders match these filters."
+msgstr "Ingen påmindelser matcher disse filtre."

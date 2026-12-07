@@ -6043,3 +6043,21 @@ msgstr "sinds het begin %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "gem. %(amount)s per maand"
+
+msgid "Delete this reminder?"
+msgstr "Deze herinnering verwijderen?"
+
+msgid "Expired"
+msgstr "Verlopen"
+
+msgid "Expiring soon"
+msgstr "Verloopt binnenkort"
+
+msgid "Mark as not completed"
+msgstr "Markeer als niet voltooid"
+
+msgid "No documents for this vehicle yet."
+msgstr "Nog geen documenten voor dit voertuig."
+
+msgid "No reminders match these filters."
+msgstr "Geen herinneringen voldoen aan deze filters."

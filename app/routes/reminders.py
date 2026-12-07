@@ -32,6 +32,7 @@ def index():
 
     if filter_vehicle:
         query = query.filter_by(vehicle_id=filter_vehicle)
+    filtered = bool(filter_type or filter_vehicle or show_completed)
 
     # Split reminders into categories
     all_reminders = query.order_by(Reminder.due_date).all()
@@ -50,7 +51,8 @@ def index():
                            reminder_types=REMINDER_TYPES,
                            show_completed=show_completed,
                            filter_type=filter_type,
-                           filter_vehicle=filter_vehicle)
+                           filter_vehicle=filter_vehicle,
+                           filtered=filtered)
 
 
 @bp.route('/new', methods=['GET', 'POST'])

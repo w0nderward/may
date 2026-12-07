@@ -6055,3 +6055,21 @@ msgstr "depuis le début %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "moy. %(amount)s par mois"
+
+msgid "Delete this reminder?"
+msgstr "Supprimer ce rappel ?"
+
+msgid "Expired"
+msgstr "Expiré"
+
+msgid "Expiring soon"
+msgstr "Expire bientôt"
+
+msgid "Mark as not completed"
+msgstr "Marquer comme non effectué"
+
+msgid "No documents for this vehicle yet."
+msgstr "Aucun document pour ce véhicule pour l’instant."
+
+msgid "No reminders match these filters."
+msgstr "Aucun rappel ne correspond à ces filtres."

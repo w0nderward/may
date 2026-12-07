@@ -6041,3 +6041,21 @@ msgstr "a kezdetektől %(all_time)s"
 
 msgid "avg %(amount)s a month"
 msgstr "átl. %(amount)s havonta"
+
+msgid "Delete this reminder?"
+msgstr "Biztos, hogy törlöd ezt az emlékeztetőt?"
+
+msgid "Expired"
+msgstr "Lejárt"
+
+msgid "Expiring soon"
+msgstr "Hamarosan lejár"
+
+msgid "Mark as not completed"
+msgstr "Megjelölés nem teljesítettnek"
+
+msgid "No documents for this vehicle yet."
+msgstr "Ehhez a járműhöz még nincs dokumentum."
+
+msgid "No reminders match these filters."
+msgstr "Egy emlékeztető sem felel meg ezeknek a szűrőknek."
