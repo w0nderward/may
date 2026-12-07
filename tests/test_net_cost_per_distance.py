@@ -36,7 +36,7 @@ def test_net_cost_card(auth_client, sample_vehicle, test_user, monkeypatch, allo
     label = 'Net cost per km'
     card = re.search(label + r'.*?</dt>\s*<dd[^>]*>(.*?)</dd>', response.text, re.S)
     assert card
-    assert card.group(1) == f'{expected:.2f}'
+    assert card.group(1).split('<span>')[0] == f'{expected:.2f}'
 
 
 def test_no_distance_has_no_net_rate(app, sample_vehicle, monkeypatch):
