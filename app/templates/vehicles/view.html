@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import back_link %}
 {% block title %}{{ vehicle.name }}{% endblock %}
 
 {% block extra_scripts %}
@@ -9,9 +10,7 @@
 {% block content %}
 <p class="mb-4"><a class="text-primary-600 hover:underline" href="{{ url_for('maintenance.history', vehicle_id=vehicle.id) }}">{{ _('Maintenance History') }}</a></p>
 
-<div class="mb-6">
-    <a href="{{ url_for('vehicles.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Back to vehicles') }}</a>
-</div>
+{{ back_link(_('Back to vehicles'), url_for('vehicles.index')) }}
 
 {# Main image first, then the rest of the gallery (#147) #}
 {% set carousel = [] %}
@@ -56,30 +55,30 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <a href="{{ url_for('vehicles.report', vehicle_id=vehicle.id) }}"
-                       class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700"
+                       class="ds-btn ds-btn--secondary ds-btn--sm"
                        title="{{ _('Download PDF Report') }}">
-                        <svg class="-ml-0.5 mr-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
                         PDF
                     </a>
                     <a href="{{ url_for('vehicles.report', vehicle_id=vehicle.id, receipts=1) }}"
-                       class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700"
+                       class="ds-btn ds-btn--secondary ds-btn--sm"
                        title="{{ _('Download PDF Report with receipt images') }}">
-                        <svg class="-ml-0.5 mr-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
                         </svg>
                         {{ _('PDF + Receipts') }}
                     </a>
                     {% if can_write('vehicles') %}
                     <a href="{{ url_for('vehicles.edit', vehicle_id=vehicle.id) }}"
-                       class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700">
+                       class="ds-btn ds-btn--secondary ds-btn--sm">
                         {{ _('Edit') }}
                     </a>
                     {% endif %}
                     {% if can_write('vehicles') %}
                     <a href="{{ url_for('vehicles.share', vehicle_id=vehicle.id) }}"
-                       class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700">
+                       class="ds-btn ds-btn--secondary ds-btn--sm">
                         {{ _('Share') }}
                     </a>
                     {% endif %}
