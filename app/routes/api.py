@@ -1948,7 +1948,7 @@ def export_csv():
     filename = f'may_export_{timestamp}.zip'
 
     return Response(
-        buffer.getvalue(),
+        zip_buffer.getvalue(),
         mimetype='application/zip',
         headers={'Content-Disposition': f'attachment; filename={filename}'}
     )

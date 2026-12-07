@@ -89,7 +89,7 @@ def test_an_admin_can_change_the_schedule(admin_client, backup_dir):
     assert sb.get_keep() == 5
 
 
-def test_deleting_an_account_removes_its_copies(app, admin_client, backup_dir, test_user, sample_vehicle):
+def test_deleting_an_account_removes_its_copies(app, admin_client, backup_dir, test_user):
     sb.create_backup(test_user)
     folder = sb.user_folder(test_user)
     assert os.path.isdir(folder)

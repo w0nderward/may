@@ -155,7 +155,7 @@ def prune(user, keep):
 
 
 def _has_data(user):
-    return Vehicle.query.filter_by(user_id=user.id).first() is not None
+    return Vehicle.query.filter_by(owner_id=user.id).first() is not None
 
 
 def run_due(now=None):

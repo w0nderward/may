@@ -349,12 +349,12 @@ class TestDashboardHero:
         month = {1: 'January', 2: 'February', 3: 'March', 4: 'April', 5: 'May', 6: 'June', 7: 'July',
                  8: 'August', 9: 'September', 10: 'October', 11: 'November', 12: 'December'}[last.month]
         assert f'Driven in {month}' in html
-        # The vehicle logs km and the user reads miles: 800 km is 497 mi.
-        assert '497<span class="ds-stat__unit">mi</span>' in html
-        # 100 GBP over 497.1 mi last month; all time is the same spending over the same span.
+        # The vehicle logs km and the user reads miles: 500 km (fill-up to charge) is 311 mi.
+        assert '311<span class="ds-stat__unit">mi</span>' in html
+        # 100 GBP over 310.7 mi last month; all time is the same spending over the same span.
         # One line: last month's rate in the accent, then the all-time one after a dot.
         assert ('<p class="ds-stat__note ds-stat__note--split"><span class="ds-stat__note--accent">'
-                '0.20 GBP per mi</span> <span aria-hidden="true">·</span> <span>all time 0.20</span></p>') in html
+                '0.32 GBP per mi</span> <span aria-hidden="true">·</span> <span>all time 0.32</span></p>') in html
         assert 'Cost per mi' not in html
 
     def test_month_bars_cover_the_last_six_months(self, auth_client, test_user, sample_vehicle):
