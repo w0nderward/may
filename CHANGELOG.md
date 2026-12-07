@@ -12,6 +12,14 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ### Changed
 
+- **Look and feel.** Inter and JetBrains Mono are bundled, so no font loads from a
+  third party (both SIL OFL, licences in `app/static/fonts`). Cards become flat
+  with a hairline border, and charts get softer grids, gradient fills, rounder
+  tooltips and a dark-mode match, and still stand still for people who ask for
+  reduced motion. On wide screens (1024px and up) a left sidebar replaces the
+  top bar, with the same pages, menu settings, quick fuel button, notification
+  bell, search, settings and log out. Tablets keep the top bar. Styles follow
+  OdoDash (MIT).
 - **Forms.** Rounder fields with a clear focus ring, a red border once a touched
   field is invalid, and 16px text and larger tap targets on phones so iOS no
   longer zooms in. The Save and Cancel row on the add and edit forms stays

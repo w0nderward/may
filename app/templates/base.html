@@ -177,6 +177,8 @@
     </script>
     <!-- Chart.js - Only loaded on pages that need it via block -->
     {% block extra_scripts %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script src="{{ url_for('static', filename='js/charts-theme.js') }}" defer></script>
     <style>
         /* Critical dark mode styles - renders before Tailwind JS compiles */
         html.dark { color-scheme: dark; }
@@ -287,7 +289,7 @@
 <body class="h-full bg-gray-50 dark:bg-gray-900">
     {% if current_user.is_authenticated %}
     <div class="min-h-full">
-        <nav class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <nav class="lg:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 justify-between">
                     <div class="flex">
@@ -437,6 +439,7 @@
             </div>
         </nav>
 
+        {% include 'partials/desktop_nav.html' %}
         <main class="py-6">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 {% with messages = get_flashed_messages(with_categories=true) %}

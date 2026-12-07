@@ -1,0 +1,48 @@
+{#- Desktop sidebar, shown from the lg breakpoint (1024px) up, where it replaces
+    the top navigation bar. Tablets keep the top bar and phones the tab bar.
+    It follows the same menu-visibility settings and write permissions.
+
+    Layout and styles adapted from OdoDash (MIT, copyright moshiur-hridoy;
+    https://github.com/moshiur-hridoy/OdoDash), itself a fork of May. -#}
+{% import 'partials/nav_items.html' as nav with context %}
+{% set ep = nav.ep %}
+{% macro side_icon(path) -%}
+<svg class="side__icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg>
+{%- endmacro %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+<aside class="side hidden lg:flex" data-sidebar>
+    <a href="{{ url_for('main.index') }}" class="side__brand">
+        {% if APP_LOGO %}
+        <img src="{{ url_for('api.uploaded_file', filename=APP_LOGO) }}" alt="{{ APP_NAME }}" class="side__logo">
+        {% else %}
+        <span class="side__name">{{ APP_NAME }}</span>
+        {% endif %}
+    </a>
+    {% if current_user.show_quick_entry and can_write('fuel') %}
+    <a href="{{ url_for('fuel.quick') }}" class="side__add">
+        {{ side_icon(nav.nav_icons['plus']) }}<span>{{ _('Quick Fuel Entry') }}</span>
+    </a>
+    {% endif %}
+    <nav class="side__nav" aria-label="{{ _('Menu') }}">
+        <a href="{{ url_for('main.dashboard') }}" class="side__link{% if ep in ('main.dashboard', 'main.index') %} is-active{% endif %}"{% if ep in ('main.dashboard', 'main.index') %} aria-current="page"{% endif %}>
+            {{ side_icon(nav.nav_icons['grid']) }}<span>{{ _('Dashboard') }}</span>
+        </a>
+        {% for key, endpoint, label, active in nav.visible %}
+        <a href="{{ url_for(endpoint) }}" class="side__link{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+            {{ side_icon(nav.nav_icons[key]) }}<span>{{ label }}</span>
+        </a>
+        {% endfor %}
+    </nav>
+    <div class="side__foot">
+        <span class="side__user">{{ current_user.username }}</span>
+        <div class="side__actions">
+            <a href="{{ url_for('auth.inbox') }}" data-notification-bell class="side__action relative" title="{{ _('Notifications') }}" aria-label="{{ _('Notifications') }}{% if UNREAD_NOTIFICATIONS %} ({{ UNREAD_NOTIFICATIONS }}){% endif %}">
+                {{ side_icon(nav.nav_icons['bell']) }}
+                {% if UNREAD_NOTIFICATIONS %}<span class="side__badge">{{ UNREAD_NOTIFICATIONS if UNREAD_NOTIFICATIONS < 100 else '99+' }}</span>{% endif %}
+            </a>
+            <a href="{{ url_for('search.index') }}" class="side__action" title="{{ _('Search') }}" aria-label="{{ _('Search') }}">{{ side_icon(nav.nav_icons['search']) }}</a>
+            <a href="{{ url_for('auth.settings') }}" class="side__action{% if ep == 'auth.settings' %} is-active{% endif %}" title="{{ _('Settings') }}" aria-label="{{ _('Settings') }}">{{ side_icon(nav.nav_icons['settings']) }}</a>
+            <a href="{{ url_for('auth.logout') }}" class="side__action side__action--danger" title="{{ _('Logout') }}" aria-label="{{ _('Logout') }}">{{ side_icon(nav.nav_icons['logout']) }}</a>
+        </div>
+    </div>
+</aside>

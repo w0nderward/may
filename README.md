@@ -613,6 +613,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - [May](https://github.com/dannymcc/may) by Danny McClelland, the project this is forked from (MIT)
 - [OdoDash](https://github.com/moshiur-hridoy/OdoDash) by moshiur-hridoy, another May fork, whose mobile navigation and design are the model for GloveBox's restyle (MIT; its copyright notice is kept in `LICENSE` wherever its code is reused)
+- [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), bundled under the SIL Open Font License (licence texts in `app/static/fonts`)
 - App icon design by [@lancetm714](https://github.com/lancetm714)
 
 ---
