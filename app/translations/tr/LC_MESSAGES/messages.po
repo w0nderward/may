@@ -6058,3 +6058,6 @@ msgstr "Her ay"
 
 msgid "No trips match these filters."
 msgstr "Bu filtrelerle eşleşen yolculuk yok."
+
+msgid "Entries"
+msgstr "Kayıtlar"

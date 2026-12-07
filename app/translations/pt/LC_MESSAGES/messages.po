@@ -6069,3 +6069,6 @@ msgstr "Todos os meses"
 
 msgid "No trips match these filters."
 msgstr "Nenhuma viagem corresponde a estes filtros."
+
+msgid "Entries"
+msgstr "Registos"

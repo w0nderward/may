@@ -6060,3 +6060,6 @@ msgstr "Каждый месяц"
 
 msgid "No trips match these filters."
 msgstr "Нет поездок, подходящих под эти фильтры."
+
+msgid "Entries"
+msgstr "Записи"

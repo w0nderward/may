@@ -6077,3 +6077,6 @@ msgstr "Havonta"
 
 msgid "No trips match these filters."
 msgstr "Egy út sem felel meg ezeknek a szűrőknek."
+
+msgid "Entries"
+msgstr "Bejegyzések"

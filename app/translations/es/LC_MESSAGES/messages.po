@@ -6089,3 +6089,6 @@ msgstr "Cada mes"
 
 msgid "No trips match these filters."
 msgstr "Ningún viaje coincide con estos filtros."
+
+msgid "Entries"
+msgstr "Entradas"

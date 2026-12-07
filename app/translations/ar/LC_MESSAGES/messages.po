@@ -5972,3 +5972,6 @@ msgstr "كل شهر"
 
 msgid "No trips match these filters."
 msgstr "لا توجد رحلات تطابق هذه المرشحات."
+
+msgid "Entries"
+msgstr "الإدخالات"

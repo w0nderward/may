@@ -6045,3 +6045,6 @@ msgstr "Každý měsíc"
 
 msgid "No trips match these filters."
 msgstr "Těmto filtrům neodpovídají žádné jízdy."
+
+msgid "Entries"
+msgstr "Záznamy"

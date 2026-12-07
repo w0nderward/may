@@ -6038,3 +6038,6 @@ msgstr "Hver måned"
 
 msgid "No trips match these filters."
 msgstr "Ingen turer samsvarer med disse filtrene."
+
+msgid "Entries"
+msgstr "Oppføringer"

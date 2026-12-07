@@ -6052,3 +6052,6 @@ msgstr "Co miesiąc"
 
 msgid "No trips match these filters."
 msgstr "Żadna podróż nie pasuje do tych filtrów."
+
+msgid "Entries"
+msgstr "Wpisy"

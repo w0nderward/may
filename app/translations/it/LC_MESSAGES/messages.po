@@ -6087,3 +6087,6 @@ msgstr "Ogni mese"
 
 msgid "No trips match these filters."
 msgstr "Nessun viaggio corrisponde a questi filtri."
+
+msgid "Entries"
+msgstr "Voci"

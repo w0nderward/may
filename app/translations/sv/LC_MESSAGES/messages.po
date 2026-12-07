@@ -6052,3 +6052,6 @@ msgstr "Varje månad"
 
 msgid "No trips match these filters."
 msgstr "Inga resor matchar de här filtren."
+
+msgid "Entries"
+msgstr "Poster"

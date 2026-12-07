@@ -5868,3 +5868,6 @@ msgstr "每月"
 
 msgid "No trips match these filters."
 msgstr "没有符合筛选条件的行程。"
+
+msgid "Entries"
+msgstr "条目"

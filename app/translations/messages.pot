@@ -5905,3 +5905,7 @@ msgstr ""
 #: app/templates
 msgid "No trips match these filters."
 msgstr ""
+
+#: app/templates
+msgid "Entries"
+msgstr ""

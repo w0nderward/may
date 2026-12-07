@@ -5879,3 +5879,6 @@ msgstr "毎月"
 
 msgid "No trips match these filters."
 msgstr "この条件に一致するトリップはありません。"
+
+msgid "Entries"
+msgstr "件数"

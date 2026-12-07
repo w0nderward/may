@@ -6079,3 +6079,6 @@ msgstr "Elke maand"
 
 msgid "No trips match these filters."
 msgstr "Geen ritten voldoen aan deze filters."
+
+msgid "Entries"
+msgstr "Vermeldingen"

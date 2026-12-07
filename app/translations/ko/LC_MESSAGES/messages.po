@@ -5886,3 +5886,6 @@ msgstr "매월"
 
 msgid "No trips match these filters."
 msgstr "이 필터와 일치하는 운행이 없습니다."
+
+msgid "Entries"
+msgstr "항목"

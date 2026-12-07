@@ -6042,3 +6042,6 @@ msgstr "Kuukausittain"
 
 msgid "No trips match these filters."
 msgstr "Mikään matka ei vastaa näitä suodattimia."
+
+msgid "Entries"
+msgstr "Merkinnät"

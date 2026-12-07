@@ -6118,3 +6118,6 @@ msgstr "Jeden Monat"
 
 msgid "No trips match these filters."
 msgstr "Keine Fahrten entsprechen diesen Filtern."
+
+msgid "Entries"
+msgstr "Einträge"
