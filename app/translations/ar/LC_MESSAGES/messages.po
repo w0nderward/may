@@ -6023,3 +6023,24 @@ msgstr "شهر"
 
 msgid "year(s)"
 msgstr "سنة"
+
+msgid "All Categories"
+msgstr "كل الفئات"
+
+msgid "Better than average"
+msgstr "أفضل من المتوسط"
+
+msgid "By Category"
+msgstr "حسب الفئة"
+
+msgid "Filtered total"
+msgstr "الإجمالي بعد التصفية"
+
+msgid "No expenses match these filters."
+msgstr "لا توجد مصروفات تطابق عوامل التصفية هذه."
+
+msgid "Partial"
+msgstr "جزئي"
+
+msgid "Worse than average"
+msgstr "أسوأ من المتوسط"

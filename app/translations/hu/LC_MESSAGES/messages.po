@@ -6128,3 +6128,24 @@ msgstr "hónap"
 
 msgid "year(s)"
 msgstr "év"
+
+msgid "All Categories"
+msgstr "Minden kategória"
+
+msgid "Better than average"
+msgstr "Jobb az átlagnál"
+
+msgid "By Category"
+msgstr "Kategóriánként"
+
+msgid "Filtered total"
+msgstr "Szűrt összeg"
+
+msgid "No expenses match these filters."
+msgstr "Egy kiadás sem felel meg ezeknek a szűrőknek."
+
+msgid "Partial"
+msgstr "Részleges"
+
+msgid "Worse than average"
+msgstr "Rosszabb az átlagnál"

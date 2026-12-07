@@ -5930,3 +5930,24 @@ msgstr "か月"
 
 msgid "year(s)"
 msgstr "年"
+
+msgid "All Categories"
+msgstr "すべてのカテゴリ"
+
+msgid "Better than average"
+msgstr "平均より良い"
+
+msgid "By Category"
+msgstr "カテゴリ別"
+
+msgid "Filtered total"
+msgstr "絞り込み合計"
+
+msgid "No expenses match these filters."
+msgstr "この条件に一致する経費はありません。"
+
+msgid "Partial"
+msgstr "部分給油"
+
+msgid "Worse than average"
+msgstr "平均より悪い"

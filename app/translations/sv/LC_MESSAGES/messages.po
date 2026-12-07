@@ -6103,3 +6103,24 @@ msgstr "månad(er)"
 
 msgid "year(s)"
 msgstr "år"
+
+msgid "All Categories"
+msgstr "Alla kategorier"
+
+msgid "Better than average"
+msgstr "Bättre än genomsnittet"
+
+msgid "By Category"
+msgstr "Per kategori"
+
+msgid "Filtered total"
+msgstr "Filtrerad summa"
+
+msgid "No expenses match these filters."
+msgstr "Inga utgifter matchar de här filtren."
+
+msgid "Partial"
+msgstr "Delvis"
+
+msgid "Worse than average"
+msgstr "Sämre än genomsnittet"

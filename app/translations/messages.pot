@@ -5973,3 +5973,31 @@ msgstr ""
 #: app/templates
 msgid "year(s)"
 msgstr ""
+
+#: app/templates
+msgid "All Categories"
+msgstr ""
+
+#: app/templates
+msgid "Better than average"
+msgstr ""
+
+#: app/templates
+msgid "By Category"
+msgstr ""
+
+#: app/templates
+msgid "Filtered total"
+msgstr ""
+
+#: app/templates
+msgid "No expenses match these filters."
+msgstr ""
+
+#: app/templates
+msgid "Partial"
+msgstr ""
+
+#: app/templates
+msgid "Worse than average"
+msgstr ""

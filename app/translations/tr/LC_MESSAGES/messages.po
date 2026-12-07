@@ -6109,3 +6109,24 @@ msgstr "ay"
 
 msgid "year(s)"
 msgstr "yıl"
+
+msgid "All Categories"
+msgstr "Tüm kategoriler"
+
+msgid "Better than average"
+msgstr "Ortalamadan iyi"
+
+msgid "By Category"
+msgstr "Kategoriye göre"
+
+msgid "Filtered total"
+msgstr "Filtrelenmiş toplam"
+
+msgid "No expenses match these filters."
+msgstr "Bu filtrelere uyan gider yok."
+
+msgid "Partial"
+msgstr "Kısmi"
+
+msgid "Worse than average"
+msgstr "Ortalamadan kötü"

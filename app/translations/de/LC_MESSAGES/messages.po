@@ -6169,3 +6169,24 @@ msgstr "Monat(e)"
 
 msgid "year(s)"
 msgstr "Jahr(e)"
+
+msgid "All Categories"
+msgstr "Alle Kategorien"
+
+msgid "Better than average"
+msgstr "Besser als der Durchschnitt"
+
+msgid "By Category"
+msgstr "Nach Kategorie"
+
+msgid "Filtered total"
+msgstr "Gefilterte Summe"
+
+msgid "No expenses match these filters."
+msgstr "Keine Ausgaben entsprechen diesen Filtern."
+
+msgid "Partial"
+msgstr "Teilbetankung"
+
+msgid "Worse than average"
+msgstr "Schlechter als der Durchschnitt"

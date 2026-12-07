@@ -6093,3 +6093,24 @@ msgstr "kuukautta"
 
 msgid "year(s)"
 msgstr "vuotta"
+
+msgid "All Categories"
+msgstr "Kaikki kategoriat"
+
+msgid "Better than average"
+msgstr "Keskiarvoa parempi"
+
+msgid "By Category"
+msgstr "Kategorioittain"
+
+msgid "Filtered total"
+msgstr "Suodatettu summa"
+
+msgid "No expenses match these filters."
+msgstr "Mikään kulu ei vastaa näitä suodattimia."
+
+msgid "Partial"
+msgstr "Osittainen"
+
+msgid "Worse than average"
+msgstr "Keskiarvoa huonompi"

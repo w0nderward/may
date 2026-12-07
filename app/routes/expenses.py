@@ -1,6 +1,6 @@
 import os
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
@@ -10,8 +10,19 @@ from app import db
 from app.utils import parse_decimal
 from app.models import Vehicle, Expense, Attachment, MaintenanceSchedule, Reminder, EXPENSE_CATEGORIES
 from app.routes.reminders import complete_reminder
+from app.security import get_safe_redirect_url
 
 bp = Blueprint('expenses', __name__, url_prefix='/expenses')
+
+EXPENSES_PER_PAGE = 50
+
+
+def _month_start(value):
+    return date(value.year, value.month, 1)
+
+
+def _next_month(value):
+    return date(value.year + value.month // 12, value.month % 12 + 1, 1)
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf'}
 
@@ -124,26 +135,87 @@ def _open_reminder(reminder_id, vehicle_ids, vehicle_id=None):
 @bp.route('/')
 @login_required
 def index():
-    vehicles = current_user.get_all_vehicles()
-    vehicle_ids = [v.id for v in vehicles]
+    from app.utils import utcnow
 
-    # Get all expenses for user's vehicles
-    expenses = Expense.query.filter(
-        Expense.vehicle_id.in_(vehicle_ids)
-    ).order_by(Expense.date.desc()).all()
+    vehicles = current_user.get_all_vehicles()
+    # ?vehicle= narrows everything on the page to one vehicle.
+    selected_vehicle = next((v for v in vehicles if v.id == request.args.get('vehicle', type=int)), None)
+    vehicle_ids = [selected_vehicle.id] if selected_vehicle else [v.id for v in vehicles]
+    category_labels = dict(EXPENSE_CATEGORIES)
+    category = request.args.get('category') if request.args.get('category') in category_labels else None
+    year = request.args.get('year', type=int)
+
+    # Every figure on the page -- totals, months, categories, vendors --
+    # reads from this one filtered query, so they always agree with the list.
+    expense_query = Expense.query.filter(Expense.vehicle_id.in_(vehicle_ids))
+    if category:
+        expense_query = expense_query.filter(Expense.category == category)
+    if year:
+        expense_query = expense_query.filter(Expense.date >= date(year, 1, 1),
+                                             Expense.date < date(year + 1, 1, 1))
+
+    pagination = expense_query.order_by(Expense.date.desc(), Expense.id.desc()).paginate(
+        page=request.args.get('page', 1, type=int), per_page=EXPENSES_PER_PAGE, error_out=False)
+    expenses = pagination.items
+
+    def total_of(query):
+        return float(query.with_entities(func.sum(Expense.cost)).scalar() or 0)
+
+    this_month = _month_start(utcnow())
+    filtered_total = total_of(expense_query)
+    month_total = total_of(expense_query.filter(Expense.date >= this_month,
+                                                Expense.date < _next_month(this_month)))
+
+    # Month blocks: each month's total over every matching expense, not
+    # just the ones on this page.
+    months = sorted({_month_start(e.date) for e in expenses if e.date})
+    month_totals = {}
+    if months:
+        y, m = func.strftime('%Y', Expense.date), func.strftime('%m', Expense.date)
+        for row_year, row_month, total in expense_query.filter(
+                Expense.date >= months[0], Expense.date < _next_month(months[-1])
+        ).with_entities(y, m, func.sum(Expense.cost)).group_by(y, m).all():
+            month_totals[date(int(row_year), int(row_month), 1)] = round(total or 0, 2)
+    groups = []
+    for expense in expenses:
+        month = _month_start(expense.date) if expense.date else None
+        if not groups or groups[-1]['month'] != month:
+            groups.append({'month': month, 'total': month_totals.get(month), 'rows': []})
+        groups[-1]['rows'].append(expense)
+
+    by_category = [
+        {'key': key, 'label': category_labels.get(key, key), 'total': round(total or 0, 2), 'count': count}
+        for key, total, count in expense_query.with_entities(
+            Expense.category, func.sum(Expense.cost), func.count(Expense.id)
+        ).group_by(Expense.category).order_by(func.sum(Expense.cost).desc()).all()
+    ]
 
     # Spend per vendor (#213)
-    vendor_rows = db.session.query(
+    vendor_rows = expense_query.filter(
+        Expense.vendor.isnot(None), Expense.vendor != '',
+    ).with_entities(
         Expense.vendor, func.sum(Expense.cost), func.count(Expense.id)
-    ).filter(
-        Expense.vehicle_id.in_(vehicle_ids),
-        Expense.vendor.isnot(None),
-        Expense.vendor != '',
     ).group_by(Expense.vendor).order_by(func.sum(Expense.cost).desc()).all()
 
+    year_column = func.strftime('%Y', Expense.date)
+    years = [int(y) for (y,) in db.session.query(year_column).filter(
+        Expense.vehicle_id.in_(vehicle_ids), Expense.date.isnot(None)
+    ).distinct().order_by(year_column.desc()).all() if y]
+
     return render_template('expenses/index.html', expenses=expenses, vehicles=vehicles,
+                           selected_vehicle=selected_vehicle,
+                           pagination=pagination,
+                           groups=groups,
                            vendor_totals=vendor_rows,
-                           expense_attachments=_attachments_by_expense([e.id for e in expenses]))
+                           by_category=by_category,
+                           expense_attachments=_attachments_by_expense([e.id for e in expenses]),
+                           expense_categories=EXPENSE_CATEGORIES,
+                           selected_category=category,
+                           years=years,
+                           selected_year=year,
+                           filtered_total=filtered_total,
+                           month_total=month_total,
+                           expense_count=pagination.total)
 
 
 @bp.route('/new', methods=['GET', 'POST'])
@@ -319,7 +391,9 @@ def delete(expense_id):
     if request.args.get('return_to') == 'vehicle':
         return redirect(url_for('vehicles.view', vehicle_id=vehicle_id))
 
-    return redirect(url_for('expenses.index'))
+    # The list posts its own URL, so a delete keeps the filters and page.
+    next_url = get_safe_redirect_url(request.form.get('next'), default=None)
+    return redirect(next_url or url_for('expenses.index'))
 
 
 @bp.route('/<int:expense_id>/attachments/<int:attachment_id>/delete', methods=['POST'])

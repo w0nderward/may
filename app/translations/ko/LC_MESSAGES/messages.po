@@ -5937,3 +5937,24 @@ msgstr "개월"
 
 msgid "year(s)"
 msgstr "년"
+
+msgid "All Categories"
+msgstr "모든 카테고리"
+
+msgid "Better than average"
+msgstr "평균보다 좋음"
+
+msgid "By Category"
+msgstr "카테고리별"
+
+msgid "Filtered total"
+msgstr "필터 합계"
+
+msgid "No expenses match these filters."
+msgstr "이 필터에 맞는 지출이 없습니다."
+
+msgid "Partial"
+msgstr "부분 주유"
+
+msgid "Worse than average"
+msgstr "평균보다 나쁨"

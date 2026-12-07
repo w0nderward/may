@@ -6111,3 +6111,24 @@ msgstr "мес."
 
 msgid "year(s)"
 msgstr "г."
+
+msgid "All Categories"
+msgstr "Все категории"
+
+msgid "Better than average"
+msgstr "Лучше среднего"
+
+msgid "By Category"
+msgstr "По категориям"
+
+msgid "Filtered total"
+msgstr "Итог по фильтру"
+
+msgid "No expenses match these filters."
+msgstr "Нет расходов, подходящих под эти фильтры."
+
+msgid "Partial"
+msgstr "Неполная"
+
+msgid "Worse than average"
+msgstr "Хуже среднего"

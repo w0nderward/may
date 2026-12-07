@@ -6096,3 +6096,24 @@ msgstr "měsíc(e)"
 
 msgid "year(s)"
 msgstr "rok(y)"
+
+msgid "All Categories"
+msgstr "Všechny kategorie"
+
+msgid "Better than average"
+msgstr "Lepší než průměr"
+
+msgid "By Category"
+msgstr "Podle kategorie"
+
+msgid "Filtered total"
+msgstr "Filtrovaný součet"
+
+msgid "No expenses match these filters."
+msgstr "Těmto filtrům neodpovídají žádné výdaje."
+
+msgid "Partial"
+msgstr "Částečné"
+
+msgid "Worse than average"
+msgstr "Horší než průměr"

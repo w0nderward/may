@@ -5919,3 +5919,24 @@ msgstr "个月"
 
 msgid "year(s)"
 msgstr "年"
+
+msgid "All Categories"
+msgstr "所有类别"
+
+msgid "Better than average"
+msgstr "优于平均水平"
+
+msgid "By Category"
+msgstr "按类别"
+
+msgid "Filtered total"
+msgstr "筛选合计"
+
+msgid "No expenses match these filters."
+msgstr "没有符合这些筛选条件的支出。"
+
+msgid "Partial"
+msgstr "部分加油"
+
+msgid "Worse than average"
+msgstr "低于平均水平"

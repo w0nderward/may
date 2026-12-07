@@ -6130,3 +6130,24 @@ msgstr "maand(en)"
 
 msgid "year(s)"
 msgstr "jaar"
+
+msgid "All Categories"
+msgstr "Alle categorieën"
+
+msgid "Better than average"
+msgstr "Beter dan gemiddeld"
+
+msgid "By Category"
+msgstr "Per categorie"
+
+msgid "Filtered total"
+msgstr "Gefilterd totaal"
+
+msgid "No expenses match these filters."
+msgstr "Geen uitgaven voldoen aan deze filters."
+
+msgid "Partial"
+msgstr "Gedeeltelijk"
+
+msgid "Worse than average"
+msgstr "Slechter dan gemiddeld"
