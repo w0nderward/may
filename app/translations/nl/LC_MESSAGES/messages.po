@@ -6208,3 +6208,9 @@ msgstr "bijv. OEM- of aftermarket-onderdeelnummer"
 
 msgid "— none —"
 msgstr "— geen —"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Preferences"
+msgstr "Voorkeuren"

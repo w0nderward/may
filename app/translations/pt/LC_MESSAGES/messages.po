@@ -6198,3 +6198,9 @@ msgstr "ex.: referência original ou aftermarket"
 
 msgid "— none —"
 msgstr "— nenhum —"
+
+msgid "Account"
+msgstr "Conta"
+
+msgid "Preferences"
+msgstr "Preferências"

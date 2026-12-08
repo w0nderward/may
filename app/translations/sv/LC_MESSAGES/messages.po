@@ -6181,3 +6181,9 @@ msgstr "t.ex. original- eller eftermarknadsnummer"
 
 msgid "— none —"
 msgstr "— ingen —"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Preferences"
+msgstr "Inställningar"

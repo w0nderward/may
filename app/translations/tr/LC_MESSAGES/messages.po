@@ -6187,3 +6187,9 @@ msgstr "ör. orijinal veya yan sanayi parça numarası"
 
 msgid "— none —"
 msgstr "— yok —"
+
+msgid "Account"
+msgstr "Hesap"
+
+msgid "Preferences"
+msgstr "Tercihler"

@@ -6174,3 +6174,9 @@ msgstr "např. originální nebo neoriginální číslo dílu"
 
 msgid "— none —"
 msgstr "— žádné —"
+
+msgid "Account"
+msgstr "Účet"
+
+msgid "Preferences"
+msgstr "Předvolby"

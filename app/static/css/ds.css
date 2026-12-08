@@ -1830,3 +1830,24 @@ fieldset.ds-field > legend { padding: 0; margin-bottom: 6px; }
   .ds-main { padding-block: 32px 48px; padding-inline-start: var(--ds-sidebar-width); }
 }
 
+
+/* ---- Settings: the sections keep their own markup, so cards, headings and
+   buttons inside them are skinned here to match the rebuilt pages. --------- */
+.settings-section.hidden { display: none; }
+.settings-body .settings-section > div > .shadow,
+.settings-body .settings-section .shadow.rounded-lg,
+.settings-body .settings-section .shadow-lg.rounded-lg {
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-raised);
+}
+.settings-body .settings-section :is(.divide-y) > :not([hidden]) ~ :not([hidden]) { border-color: var(--ds-border-soft); }
+.settings-body .settings-section h2.text-lg { font-size: var(--ds-text-base); font-weight: 600; color: var(--ds-text); letter-spacing: -0.005em; }
+.settings-body .settings-section h2.text-red-600 { color: var(--ds-danger); }
+.settings-body .settings-section :is(h3, h4).font-medium { color: var(--ds-text); }
+.settings-body .settings-section :is(.text-gray-500, .text-gray-600) { color: var(--ds-text-muted); }
+.settings-body .settings-section button[type="submit"].bg-primary-600,
+.settings-body .settings-section a.bg-primary-600,
+.settings-body .settings-section button.bg-primary-600 {
+  border-radius: var(--ds-radius-md); font-weight: 600; box-shadow: none;
+}
+.settings-body .settings-section :is(.rounded-lg.border, .rounded-md.border):not(input, select, textarea) { border-color: var(--ds-border); }

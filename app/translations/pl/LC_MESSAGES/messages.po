@@ -6181,3 +6181,9 @@ msgstr "np. numer części oryginalnej lub zamiennika"
 
 msgid "— none —"
 msgstr "— brak —"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Preferences"
+msgstr "Preferencje"

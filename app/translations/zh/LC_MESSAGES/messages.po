@@ -5997,3 +5997,9 @@ msgstr "例如：原厂或副厂零件号"
 
 msgid "— none —"
 msgstr "— 无 —"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "Preferences"
+msgstr "偏好设置"

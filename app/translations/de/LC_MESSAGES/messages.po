@@ -6247,3 +6247,9 @@ msgstr "z. B. OEM- oder Zubehör-Teilenummer"
 
 msgid "— none —"
 msgstr "— keine —"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Preferences"
+msgstr "Einstellungen"

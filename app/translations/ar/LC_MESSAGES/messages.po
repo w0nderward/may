@@ -6101,3 +6101,9 @@ msgstr "مثال: رقم القطعة الأصلية أو البديلة"
 
 msgid "— none —"
 msgstr "— بلا —"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Preferences"
+msgstr "التفضيلات"

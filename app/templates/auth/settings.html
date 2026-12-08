@@ -1,94 +1,50 @@
 {% extends "base.html" %}
+{% from 'components/ui.html' import page_header %}
+{% from 'components/icons.html' import icon %}
 {% block title %}{{ _('Settings') }}{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto">
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">{{ _('Settings') }}</h1>
-    <p class="text-gray-500 dark:text-gray-400 mb-8">{{ _('Manage your preferences and account') }}</p>
+{%- macro nav_item(section, label, icon_name) -%}
+<a class="settings-nav__item" href="#{{ section }}" data-nav="{{ section }}" onclick="showSection('{{ section }}', event)">
+    <span class="settings-nav__icon" aria-hidden="true">{{ icon(icon_name, 18) }}</span>
+    <span class="settings-nav__label">{{ label }}</span>
+    <span class="settings-nav__chevron" aria-hidden="true">{{ icon('arrow-right', 14) }}</span>
+</a>
+{%- endmacro -%}
+<div class="ds settings" data-settings data-view="list">
+{{ page_header(_('Settings'), subtitle=_('Manage your preferences and account')) }}
 
-    <div class="flex flex-col lg:flex-row gap-8">
-        <!-- Sidebar Navigation -->
-        <nav class="lg:w-48 flex-shrink-0">
-            <ul class="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0">
-                <li>
-                    <a href="#units" class="settings-nav-item active flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('units', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                        </svg>
-                        {{ _('Units & Values') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#account" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('account', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                        {{ _('Account & Security') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#menu" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('menu', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                        {{ _('Menu & Navigation') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#integrations" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('integrations', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                        </svg>
-                        {{ _('Import / Export') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#api" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('api', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                        </svg>
-                        {{ _('API') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#services" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('services', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
-                        </svg>
-                        {{ _('Integrations') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="#notifications" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('notifications', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                        </svg>
-                        {{ _('Notifications') }}
-                    </a>
-                </li>
-                {% if current_user.is_admin %}
-                <li>
-                    <a href="#branding" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('branding', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                        </svg>
-                        {{ _('Branding') }}
-                    </a>
-                </li>
-                {% endif %}
-                <li>
-                    <a href="#about" class="settings-nav-item flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md whitespace-nowrap" onclick="showSection('about', event)">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        {{ _('About') }}
-                    </a>
-                </li>
-            </ul>
-        </nav>
+<div class="settings-layout">
+    <nav class="settings-nav" aria-label="{{ _('Settings') }}">
+        <div class="settings-nav__group">
+            <p class="settings-nav__heading">{{ _('Preferences') }}</p>
+            {{ nav_item('units', _('Units & Values'), 'gauge') }}
+            {{ nav_item('menu', _('Menu & Navigation'), 'menu') }}
+            {{ nav_item('notifications', _('Notifications'), 'bell') }}
+        </div>
+        <div class="settings-nav__group">
+            <p class="settings-nav__heading">{{ _('Account') }}</p>
+            {{ nav_item('account', _('Account & Security'), 'settings') }}
+            {{ nav_item('api', _('API'), 'link') }}
+        </div>
+        <div class="settings-nav__group">
+            <p class="settings-nav__heading">{{ _('Data') }}</p>
+            {{ nav_item('integrations', _('Import / Export'), 'upload') }}
+            {{ nav_item('services', _('Integrations'), 'bolt') }}
+        </div>
+        {% if current_user.is_admin %}
+        <div class="settings-nav__group">
+            <p class="settings-nav__heading">{{ _('Admin') }}</p>
+            {{ nav_item('branding', _('Branding'), 'sun') }}
+        </div>
+        {% endif %}
+        <div class="settings-nav__group">
+            {{ nav_item('about', _('About'), 'note') }}
+        </div>
+    </nav>
 
-        <!-- Content Area -->
-        <div class="flex-1 min-w-0">
+    <div class="settings-body">
+        <a class="settings-back" href="#" data-settings-back>{{ icon('arrow-left', 16) }} {{ _('Settings') }}</a>
             <form method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <!-- Units & Values Section -->
@@ -2238,60 +2194,53 @@ docker compose up -d</code>
     </div>
 </div>
 
-<style>
-    .settings-nav-item {
-        color: #6b7280;
-        transition: all 0.15s ease;
-    }
-    .settings-nav-item:hover {
-        color: #111827;
-        background-color: #f3f4f6;
-    }
-    .settings-nav-item.active {
-        color: #0284c7;
-        background-color: #e0f2fe;
-    }
-    .dark .settings-nav-item {
-        color: #9ca3af;
-    }
-    .dark .settings-nav-item:hover {
-        color: #f3f4f6;
-        background-color: #374151;
-    }
-    .dark .settings-nav-item.active {
-        color: #38bdf8;
-        background-color: #1e3a5f;
-    }
-</style>
 
 <script>
-function showSection(section, evt) {
-    // Hide all sections
-    document.querySelectorAll('.settings-section').forEach(el => {
-        el.classList.add('hidden');
-    });
+(function () {
+    var root = document.querySelector('[data-settings]');
+    var phone = window.matchMedia('(max-width: 1023px)');
+    var SECTIONS = ['units', 'account', 'menu', 'integrations', 'api', 'services', 'notifications', 'branding', 'about'];
 
-    // Show selected section
-    document.getElementById('section-' + section).classList.remove('hidden');
-
-    // Update nav active state
-    document.querySelectorAll('.settings-nav-item').forEach(el => {
-        el.classList.remove('active');
-    });
-    var target = (evt && evt.currentTarget) || document.querySelector('a[href="#' + section + '"]');
-    if (target) target.classList.add('active');
-
-    // Reset integrations view to overview when clicking the nav link
-    if (section === 'services') {
-        document.getElementById('integrations-list').classList.remove('hidden');
-        document.querySelectorAll('.integration-detail').forEach(el => {
-            el.classList.add('hidden');
+    function show(section) {
+        document.querySelectorAll('.settings-section').forEach(function (el) {
+            var on = el.id === 'section-' + section;
+            el.hidden = !on;
+            el.classList.toggle('hidden', !on);
         });
+        document.querySelectorAll('[data-nav]').forEach(function (a) {
+            if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        // Back on the overview of the integrations when its nav link is clicked
+        if (section === 'services') {
+            var list = document.getElementById('integrations-list');
+            if (list) list.classList.remove('hidden');
+            document.querySelectorAll('.integration-detail').forEach(function (el) { el.classList.add('hidden'); });
+        }
     }
-
-    // Update URL hash without scrolling
-    history.replaceState(null, null, '#' + section);
-}
+    function route() {
+        var hash = location.hash.slice(1).split('-')[0];  // #services-tessie opens Integrations
+        if (SECTIONS.indexOf(hash) === -1) {
+            // No section chosen: phones show the list, desktops the first section.
+            if (phone.matches) { root.dataset.view = 'list'; show(null); return; }
+            hash = 'units';
+        }
+        show(hash);
+        root.dataset.view = 'section';
+        if (phone.matches) window.scrollTo(0, 0);
+    }
+    window.showSection = function (section, evt) {
+        if (evt) evt.preventDefault();
+        if (location.hash.slice(1).split('-')[0] === section) route(); else location.hash = section;
+    };
+    window.addEventListener('hashchange', route);
+    phone.addEventListener('change', route);
+    document.querySelector('[data-settings-back]').addEventListener('click', function (event) {
+        event.preventDefault();
+        history.pushState(null, '', location.pathname);
+        route();
+    });
+    document.addEventListener('DOMContentLoaded', route);
+})();
 
 // Handle initial hash on page load
 document.addEventListener('DOMContentLoaded', function() {

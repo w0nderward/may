@@ -6181,3 +6181,9 @@ msgstr "f.eks. originalt eller uoriginalt reservedelsnummer"
 
 msgid "— none —"
 msgstr "— ingen —"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Preferences"
+msgstr "Præferencer"

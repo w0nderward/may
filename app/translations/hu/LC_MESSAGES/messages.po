@@ -6206,3 +6206,9 @@ msgstr "pl. gyári vagy utángyártott cikkszám"
 
 msgid "— none —"
 msgstr "— nincs —"
+
+msgid "Account"
+msgstr "Fiók"
+
+msgid "Preferences"
+msgstr "Beállítások"

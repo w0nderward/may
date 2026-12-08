@@ -6008,3 +6008,9 @@ msgstr "例: 純正または社外品の部品番号"
 
 msgid "— none —"
 msgstr "— なし —"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Preferences"
+msgstr "環境設定"

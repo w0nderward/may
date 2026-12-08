@@ -6167,3 +6167,9 @@ msgstr "f.eks. originalt eller uoriginalt delenummer"
 
 msgid "— none —"
 msgstr "— ingen —"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Preferences"
+msgstr "Innstillinger"

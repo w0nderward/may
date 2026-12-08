@@ -6015,3 +6015,9 @@ msgstr "예: 순정 또는 애프터마켓 부품 번호"
 
 msgid "— none —"
 msgstr "— 없음 —"
+
+msgid "Account"
+msgstr "계정"
+
+msgid "Preferences"
+msgstr "환경설정"

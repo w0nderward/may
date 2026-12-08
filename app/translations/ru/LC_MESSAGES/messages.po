@@ -6189,3 +6189,9 @@ msgstr "например, оригинальный или неоригиналь
 
 msgid "— none —"
 msgstr "— нет —"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Preferences"
+msgstr "Предпочтения"

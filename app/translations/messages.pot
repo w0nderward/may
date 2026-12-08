@@ -6077,3 +6077,11 @@ msgstr ""
 #: app/templates
 msgid "— none —"
 msgstr ""
+
+#: app/templates
+msgid "Account"
+msgstr ""
+
+#: app/templates
+msgid "Preferences"
+msgstr ""

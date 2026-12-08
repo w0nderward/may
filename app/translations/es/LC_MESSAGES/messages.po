@@ -6218,3 +6218,9 @@ msgstr "p. ej., referencia original o de recambio"
 
 msgid "— none —"
 msgstr "— ninguno —"
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "Preferences"
+msgstr "Preferencias"

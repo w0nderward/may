@@ -6171,3 +6171,9 @@ msgstr "esim. alkuperäis- tai tarvikeosan numero"
 
 msgid "— none —"
 msgstr "— ei mitään —"
+
+msgid "Account"
+msgstr "Tili"
+
+msgid "Preferences"
+msgstr "Asetukset"

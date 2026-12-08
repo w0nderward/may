@@ -6216,3 +6216,9 @@ msgstr "es. codice originale o aftermarket"
 
 msgid "— none —"
 msgstr "— nessuno —"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Preferences"
+msgstr "Preferenze"
