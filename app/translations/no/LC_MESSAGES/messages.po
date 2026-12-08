@@ -6173,3 +6173,63 @@ msgstr "Konto"
 
 msgid "Preferences"
 msgstr "Innstillinger"
+
+msgid "Auto-detect"
+msgstr "Gjenkjenn automatisk"
+
+msgid "Back to settings"
+msgstr "Tilbake til innstillinger"
+
+msgid "Back to upload"
+msgstr "Tilbake til opplasting"
+
+msgid "CSV Column"
+msgstr "CSV-kolonne"
+
+msgid "CSV File"
+msgstr "CSV-fil"
+
+msgid "Column Mapping"
+msgstr "Kolonnekobling"
+
+msgid "Data Preview"
+msgstr "Forhåndsvisning av data"
+
+msgid "Data Type"
+msgstr "Datatype"
+
+msgid "Date Format in CSV"
+msgstr "Datoformat i CSV"
+
+msgid "Import from CSV"
+msgstr "Importer fra CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importer fyllinger, utgifter, turer eller ladeøkter fra en hvilken som helst CSV-fil."
+
+msgid "Map CSV Columns"
+msgstr "Koble CSV-kolonner"
+
+msgid "Map Columns"
+msgstr "Koble kolonner"
+
+msgid "Map To"
+msgstr "Koble til"
+
+msgid "Map every required field before importing."
+msgstr "Koble alle obligatoriske felt før du importerer."
+
+msgid "Next: Map Columns"
+msgstr "Neste: koble kolonner"
+
+msgid "Required fields"
+msgstr "Obligatoriske felt"
+
+msgid "Rows"
+msgstr "Rader"
+
+msgid "Skip this column"
+msgstr "Hopp over denne kolonnen"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "De første %(num)s radene i filen, slik de ble lest."

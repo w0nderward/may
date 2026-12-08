@@ -6212,3 +6212,63 @@ msgstr "Fiók"
 
 msgid "Preferences"
 msgstr "Beállítások"
+
+msgid "Auto-detect"
+msgstr "Automatikus felismerés"
+
+msgid "Back to settings"
+msgstr "Vissza a beállításokhoz"
+
+msgid "Back to upload"
+msgstr "Vissza a feltöltéshez"
+
+msgid "CSV Column"
+msgstr "CSV-oszlop"
+
+msgid "CSV File"
+msgstr "CSV-fájl"
+
+msgid "Column Mapping"
+msgstr "Oszlop-hozzárendelés"
+
+msgid "Data Preview"
+msgstr "Adatok előnézete"
+
+msgid "Data Type"
+msgstr "Adattípus"
+
+msgid "Date Format in CSV"
+msgstr "Dátumformátum a CSV-ben"
+
+msgid "Import from CSV"
+msgstr "Importálás CSV-ből"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Tankolások, kiadások, utak vagy töltések importálása bármely CSV-fájlból."
+
+msgid "Map CSV Columns"
+msgstr "CSV-oszlopok hozzárendelése"
+
+msgid "Map Columns"
+msgstr "Oszlopok hozzárendelése"
+
+msgid "Map To"
+msgstr "Hozzárendelés ehhez"
+
+msgid "Map every required field before importing."
+msgstr "Importálás előtt rendelj hozzá minden kötelező mezőt."
+
+msgid "Next: Map Columns"
+msgstr "Tovább: oszlopok hozzárendelése"
+
+msgid "Required fields"
+msgstr "Kötelező mezők"
+
+msgid "Rows"
+msgstr "Sorok"
+
+msgid "Skip this column"
+msgstr "Oszlop kihagyása"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "A fájl első %(num)s sora, ahogy beolvastuk."

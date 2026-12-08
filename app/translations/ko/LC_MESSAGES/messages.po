@@ -6021,3 +6021,63 @@ msgstr "계정"
 
 msgid "Preferences"
 msgstr "환경설정"
+
+msgid "Auto-detect"
+msgstr "자동 감지"
+
+msgid "Back to settings"
+msgstr "설정으로 돌아가기"
+
+msgid "Back to upload"
+msgstr "업로드로 돌아가기"
+
+msgid "CSV Column"
+msgstr "CSV 열"
+
+msgid "CSV File"
+msgstr "CSV 파일"
+
+msgid "Column Mapping"
+msgstr "열 매핑 설정"
+
+msgid "Data Preview"
+msgstr "데이터 미리보기"
+
+msgid "Data Type"
+msgstr "데이터 유형"
+
+msgid "Date Format in CSV"
+msgstr "CSV의 날짜 형식"
+
+msgid "Import from CSV"
+msgstr "CSV에서 가져오기"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "어떤 CSV 파일에서든 주유 기록, 지출, 운행 기록, 충전 기록을 가져올 수 있습니다."
+
+msgid "Map CSV Columns"
+msgstr "CSV 열 매핑"
+
+msgid "Map Columns"
+msgstr "열 매핑"
+
+msgid "Map To"
+msgstr "매핑 대상"
+
+msgid "Map every required field before importing."
+msgstr "가져오기 전에 모든 필수 항목을 매핑하세요."
+
+msgid "Next: Map Columns"
+msgstr "다음: 열 매핑"
+
+msgid "Required fields"
+msgstr "필수 항목"
+
+msgid "Rows"
+msgstr "행 수"
+
+msgid "Skip this column"
+msgstr "이 열 건너뛰기"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "읽어 들인 그대로의 파일 처음 %(num)s개 행입니다."

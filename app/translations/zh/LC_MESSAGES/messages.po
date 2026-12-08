@@ -6003,3 +6003,63 @@ msgstr "账户"
 
 msgid "Preferences"
 msgstr "偏好设置"
+
+msgid "Auto-detect"
+msgstr "自动检测"
+
+msgid "Back to settings"
+msgstr "返回设置"
+
+msgid "Back to upload"
+msgstr "返回上传"
+
+msgid "CSV Column"
+msgstr "CSV 列"
+
+msgid "CSV File"
+msgstr "CSV 文件"
+
+msgid "Column Mapping"
+msgstr "列映射"
+
+msgid "Data Preview"
+msgstr "数据预览"
+
+msgid "Data Type"
+msgstr "数据类型"
+
+msgid "Date Format in CSV"
+msgstr "CSV 中的日期格式"
+
+msgid "Import from CSV"
+msgstr "从 CSV 导入"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "从任意 CSV 文件导入加油记录、支出、行程或充电记录。"
+
+msgid "Map CSV Columns"
+msgstr "映射 CSV 列"
+
+msgid "Map Columns"
+msgstr "映射列"
+
+msgid "Map To"
+msgstr "映射到"
+
+msgid "Map every required field before importing."
+msgstr "导入前请映射所有必填字段。"
+
+msgid "Next: Map Columns"
+msgstr "下一步：映射列"
+
+msgid "Required fields"
+msgstr "必填字段"
+
+msgid "Rows"
+msgstr "行数"
+
+msgid "Skip this column"
+msgstr "跳过此列"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "文件的前 %(num)s 行（按读取原样显示）。"

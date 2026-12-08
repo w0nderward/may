@@ -6253,3 +6253,63 @@ msgstr "Konto"
 
 msgid "Preferences"
 msgstr "Einstellungen"
+
+msgid "Auto-detect"
+msgstr "Automatisch erkennen"
+
+msgid "Back to settings"
+msgstr "Zurück zu den Einstellungen"
+
+msgid "Back to upload"
+msgstr "Zurück zum Hochladen"
+
+msgid "CSV Column"
+msgstr "CSV-Spalte"
+
+msgid "CSV File"
+msgstr "CSV-Datei"
+
+msgid "Column Mapping"
+msgstr "Spaltenzuordnung"
+
+msgid "Data Preview"
+msgstr "Datenvorschau"
+
+msgid "Data Type"
+msgstr "Datentyp"
+
+msgid "Date Format in CSV"
+msgstr "Datumsformat in der CSV"
+
+msgid "Import from CSV"
+msgstr "Aus CSV importieren"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importieren Sie Tankvorgänge, Ausgaben, Fahrten oder Ladevorgänge aus einer beliebigen CSV-Datei."
+
+msgid "Map CSV Columns"
+msgstr "CSV-Spalten zuordnen"
+
+msgid "Map Columns"
+msgstr "Spalten zuordnen"
+
+msgid "Map To"
+msgstr "Zuordnen zu"
+
+msgid "Map every required field before importing."
+msgstr "Ordnen Sie vor dem Import jedes Pflichtfeld zu."
+
+msgid "Next: Map Columns"
+msgstr "Weiter: Spalten zuordnen"
+
+msgid "Required fields"
+msgstr "Pflichtfelder"
+
+msgid "Rows"
+msgstr "Zeilen"
+
+msgid "Skip this column"
+msgstr "Diese Spalte überspringen"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "Die ersten %(num)s Zeilen der Datei, so wie sie gelesen wurden."

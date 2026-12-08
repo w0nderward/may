@@ -6204,3 +6204,63 @@ msgstr "Conta"
 
 msgid "Preferences"
 msgstr "Preferências"
+
+msgid "Auto-detect"
+msgstr "Detectar automaticamente"
+
+msgid "Back to settings"
+msgstr "Voltar às configurações"
+
+msgid "Back to upload"
+msgstr "Voltar ao envio"
+
+msgid "CSV Column"
+msgstr "Coluna do CSV"
+
+msgid "CSV File"
+msgstr "Arquivo CSV"
+
+msgid "Column Mapping"
+msgstr "Mapeamento de colunas"
+
+msgid "Data Preview"
+msgstr "Pré-visualização dos dados"
+
+msgid "Data Type"
+msgstr "Tipo de dados"
+
+msgid "Date Format in CSV"
+msgstr "Formato de data no CSV"
+
+msgid "Import from CSV"
+msgstr "Importar de CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importe abastecimentos, despesas, viagens ou sessões de carregamento de qualquer arquivo CSV."
+
+msgid "Map CSV Columns"
+msgstr "Mapear colunas do CSV"
+
+msgid "Map Columns"
+msgstr "Mapear colunas"
+
+msgid "Map To"
+msgstr "Mapear para"
+
+msgid "Map every required field before importing."
+msgstr "Mapeie todos os campos obrigatórios antes de importar."
+
+msgid "Next: Map Columns"
+msgstr "Próximo: mapear colunas"
+
+msgid "Required fields"
+msgstr "Campos obrigatórios"
+
+msgid "Rows"
+msgstr "Linhas"
+
+msgid "Skip this column"
+msgstr "Ignorar esta coluna"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "As primeiras %(num)s linhas do arquivo, como foram lidas."

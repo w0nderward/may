@@ -6187,3 +6187,63 @@ msgstr "Konto"
 
 msgid "Preferences"
 msgstr "Inställningar"
+
+msgid "Auto-detect"
+msgstr "Identifiera automatiskt"
+
+msgid "Back to settings"
+msgstr "Tillbaka till inställningar"
+
+msgid "Back to upload"
+msgstr "Tillbaka till uppladdning"
+
+msgid "CSV Column"
+msgstr "CSV-kolumn"
+
+msgid "CSV File"
+msgstr "CSV-fil"
+
+msgid "Column Mapping"
+msgstr "Kolumnmappning"
+
+msgid "Data Preview"
+msgstr "Förhandsgranskning av data"
+
+msgid "Data Type"
+msgstr "Datatyp"
+
+msgid "Date Format in CSV"
+msgstr "Datumformat i CSV"
+
+msgid "Import from CSV"
+msgstr "Importera från CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importera tankningar, utgifter, resor eller laddningar från valfri CSV-fil."
+
+msgid "Map CSV Columns"
+msgstr "Mappa CSV-kolumner"
+
+msgid "Map Columns"
+msgstr "Mappa kolumner"
+
+msgid "Map To"
+msgstr "Mappa till"
+
+msgid "Map every required field before importing."
+msgstr "Mappa alla obligatoriska fält innan du importerar."
+
+msgid "Next: Map Columns"
+msgstr "Nästa: mappa kolumner"
+
+msgid "Required fields"
+msgstr "Obligatoriska fält"
+
+msgid "Rows"
+msgstr "Rader"
+
+msgid "Skip this column"
+msgstr "Hoppa över den här kolumnen"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "De första %(num)s raderna i filen, så som de lästes in."

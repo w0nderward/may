@@ -6193,3 +6193,63 @@ msgstr "Hesap"
 
 msgid "Preferences"
 msgstr "Tercihler"
+
+msgid "Auto-detect"
+msgstr "Otomatik algıla"
+
+msgid "Back to settings"
+msgstr "Ayarlara dön"
+
+msgid "Back to upload"
+msgstr "Yüklemeye dön"
+
+msgid "CSV Column"
+msgstr "CSV sütunu"
+
+msgid "CSV File"
+msgstr "CSV dosyası"
+
+msgid "Column Mapping"
+msgstr "Sütun eşleştirme"
+
+msgid "Data Preview"
+msgstr "Veri önizlemesi"
+
+msgid "Data Type"
+msgstr "Veri türü"
+
+msgid "Date Format in CSV"
+msgstr "CSV’deki tarih biçimi"
+
+msgid "Import from CSV"
+msgstr "CSV’den içe aktar"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Yakıt alımlarını, giderleri, yolculukları veya şarj oturumlarını herhangi bir CSV dosyasından içe aktarın."
+
+msgid "Map CSV Columns"
+msgstr "CSV sütunlarını eşleştir"
+
+msgid "Map Columns"
+msgstr "Sütunları eşleştir"
+
+msgid "Map To"
+msgstr "Eşleştirilecek alan"
+
+msgid "Map every required field before importing."
+msgstr "İçe aktarmadan önce tüm zorunlu alanları eşleştirin."
+
+msgid "Next: Map Columns"
+msgstr "İleri: sütunları eşleştir"
+
+msgid "Required fields"
+msgstr "Zorunlu alanlar"
+
+msgid "Rows"
+msgstr "Satırlar"
+
+msgid "Skip this column"
+msgstr "Bu sütunu atla"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "Dosyanın ilk %(num)s satırı, okunduğu haliyle."

@@ -6177,3 +6177,63 @@ msgstr "Tili"
 
 msgid "Preferences"
 msgstr "Asetukset"
+
+msgid "Auto-detect"
+msgstr "Tunnista automaattisesti"
+
+msgid "Back to settings"
+msgstr "Takaisin asetuksiin"
+
+msgid "Back to upload"
+msgstr "Takaisin lataukseen"
+
+msgid "CSV Column"
+msgstr "CSV-sarake"
+
+msgid "CSV File"
+msgstr "CSV-tiedosto"
+
+msgid "Column Mapping"
+msgstr "Sarakkeiden yhdistäminen"
+
+msgid "Data Preview"
+msgstr "Tietojen esikatselu"
+
+msgid "Data Type"
+msgstr "Tietotyyppi"
+
+msgid "Date Format in CSV"
+msgstr "CSV:n päivämäärämuoto"
+
+msgid "Import from CSV"
+msgstr "Tuo CSV-tiedostosta"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Tuo tankkaukset, kulut, matkat tai lataukset mistä tahansa CSV-tiedostosta."
+
+msgid "Map CSV Columns"
+msgstr "Yhdistä CSV-sarakkeet"
+
+msgid "Map Columns"
+msgstr "Yhdistä sarakkeet"
+
+msgid "Map To"
+msgstr "Yhdistä kenttään"
+
+msgid "Map every required field before importing."
+msgstr "Yhdistä jokainen pakollinen kenttä ennen tuontia."
+
+msgid "Next: Map Columns"
+msgstr "Seuraava: yhdistä sarakkeet"
+
+msgid "Required fields"
+msgstr "Pakolliset kentät"
+
+msgid "Rows"
+msgstr "Rivit"
+
+msgid "Skip this column"
+msgstr "Ohita tämä sarake"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "Tiedoston ensimmäiset %(num)s riviä sellaisina kuin ne luettiin."

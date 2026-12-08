@@ -6107,3 +6107,63 @@ msgstr "الحساب"
 
 msgid "Preferences"
 msgstr "التفضيلات"
+
+msgid "Auto-detect"
+msgstr "اكتشاف تلقائي"
+
+msgid "Back to settings"
+msgstr "العودة إلى الإعدادات"
+
+msgid "Back to upload"
+msgstr "العودة إلى الرفع"
+
+msgid "CSV Column"
+msgstr "عمود CSV"
+
+msgid "CSV File"
+msgstr "ملف CSV"
+
+msgid "Column Mapping"
+msgstr "ربط الأعمدة بالحقول"
+
+msgid "Data Preview"
+msgstr "معاينة البيانات"
+
+msgid "Data Type"
+msgstr "نوع البيانات"
+
+msgid "Date Format in CSV"
+msgstr "تنسيق التاريخ في ملف CSV"
+
+msgid "Import from CSV"
+msgstr "استيراد من CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "استورد عمليات التزود بالوقود أو المصروفات أو الرحلات أو جلسات الشحن من أي ملف CSV."
+
+msgid "Map CSV Columns"
+msgstr "ربط أعمدة CSV"
+
+msgid "Map Columns"
+msgstr "ربط الأعمدة"
+
+msgid "Map To"
+msgstr "ربط بـ"
+
+msgid "Map every required field before importing."
+msgstr "اربط كل حقل مطلوب قبل الاستيراد."
+
+msgid "Next: Map Columns"
+msgstr "التالي: ربط الأعمدة"
+
+msgid "Required fields"
+msgstr "الحقول المطلوبة"
+
+msgid "Rows"
+msgstr "الصفوف"
+
+msgid "Skip this column"
+msgstr "تخطي هذا العمود"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "أول %(num)s صفوف من الملف كما تمت قراءتها."

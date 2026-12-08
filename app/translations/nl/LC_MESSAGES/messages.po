@@ -6214,3 +6214,63 @@ msgstr "Account"
 
 msgid "Preferences"
 msgstr "Voorkeuren"
+
+msgid "Auto-detect"
+msgstr "Automatisch herkennen"
+
+msgid "Back to settings"
+msgstr "Terug naar instellingen"
+
+msgid "Back to upload"
+msgstr "Terug naar uploaden"
+
+msgid "CSV Column"
+msgstr "CSV-kolom"
+
+msgid "CSV File"
+msgstr "CSV-bestand"
+
+msgid "Column Mapping"
+msgstr "Kolomkoppeling"
+
+msgid "Data Preview"
+msgstr "Gegevensvoorbeeld"
+
+msgid "Data Type"
+msgstr "Gegevenstype"
+
+msgid "Date Format in CSV"
+msgstr "Datumnotatie in CSV"
+
+msgid "Import from CSV"
+msgstr "Importeren uit CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importeer tankbeurten, uitgaven, ritten of laadsessies uit elk CSV-bestand."
+
+msgid "Map CSV Columns"
+msgstr "CSV-kolommen koppelen"
+
+msgid "Map Columns"
+msgstr "Kolommen koppelen"
+
+msgid "Map To"
+msgstr "Koppelen aan"
+
+msgid "Map every required field before importing."
+msgstr "Koppel elk verplicht veld voordat u importeert."
+
+msgid "Next: Map Columns"
+msgstr "Volgende: kolommen koppelen"
+
+msgid "Required fields"
+msgstr "Verplichte velden"
+
+msgid "Rows"
+msgstr "Rijen"
+
+msgid "Skip this column"
+msgstr "Deze kolom overslaan"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "De eerste %(num)s rijen van het bestand, zoals ze zijn ingelezen."

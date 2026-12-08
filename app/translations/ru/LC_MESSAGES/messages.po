@@ -6195,3 +6195,63 @@ msgstr "Аккаунт"
 
 msgid "Preferences"
 msgstr "Предпочтения"
+
+msgid "Auto-detect"
+msgstr "Определить автоматически"
+
+msgid "Back to settings"
+msgstr "Назад к настройкам"
+
+msgid "Back to upload"
+msgstr "Назад к загрузке"
+
+msgid "CSV Column"
+msgstr "Столбец CSV"
+
+msgid "CSV File"
+msgstr "CSV-файл"
+
+msgid "Column Mapping"
+msgstr "Сопоставление столбцов"
+
+msgid "Data Preview"
+msgstr "Предпросмотр данных"
+
+msgid "Data Type"
+msgstr "Тип данных"
+
+msgid "Date Format in CSV"
+msgstr "Формат даты в CSV"
+
+msgid "Import from CSV"
+msgstr "Импорт из CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Импортируйте заправки, расходы, поездки или сеансы зарядки из любого CSV-файла."
+
+msgid "Map CSV Columns"
+msgstr "Сопоставление столбцов CSV"
+
+msgid "Map Columns"
+msgstr "Сопоставить столбцы"
+
+msgid "Map To"
+msgstr "Сопоставить с"
+
+msgid "Map every required field before importing."
+msgstr "Перед импортом сопоставьте все обязательные поля."
+
+msgid "Next: Map Columns"
+msgstr "Далее: сопоставить столбцы"
+
+msgid "Required fields"
+msgstr "Обязательные поля"
+
+msgid "Rows"
+msgstr "Строки"
+
+msgid "Skip this column"
+msgstr "Пропустить этот столбец"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "Первые строки файла (%(num)s) в том виде, в каком они были прочитаны."

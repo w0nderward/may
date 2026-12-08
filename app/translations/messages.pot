@@ -6085,3 +6085,83 @@ msgstr ""
 #: app/templates
 msgid "Preferences"
 msgstr ""
+
+#: app/templates
+msgid "Auto-detect"
+msgstr ""
+
+#: app/templates
+msgid "Back to settings"
+msgstr ""
+
+#: app/templates
+msgid "Back to upload"
+msgstr ""
+
+#: app/templates
+msgid "CSV Column"
+msgstr ""
+
+#: app/templates
+msgid "CSV File"
+msgstr ""
+
+#: app/templates
+msgid "Column Mapping"
+msgstr ""
+
+#: app/templates
+msgid "Data Preview"
+msgstr ""
+
+#: app/templates
+msgid "Data Type"
+msgstr ""
+
+#: app/templates
+msgid "Date Format in CSV"
+msgstr ""
+
+#: app/templates
+msgid "Import from CSV"
+msgstr ""
+
+#: app/templates
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr ""
+
+#: app/templates
+msgid "Map CSV Columns"
+msgstr ""
+
+#: app/templates
+msgid "Map Columns"
+msgstr ""
+
+#: app/templates
+msgid "Map To"
+msgstr ""
+
+#: app/templates
+msgid "Map every required field before importing."
+msgstr ""
+
+#: app/templates
+msgid "Next: Map Columns"
+msgstr ""
+
+#: app/templates
+msgid "Required fields"
+msgstr ""
+
+#: app/templates
+msgid "Rows"
+msgstr ""
+
+#: app/templates
+msgid "Skip this column"
+msgstr ""
+
+#: app/templates
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr ""

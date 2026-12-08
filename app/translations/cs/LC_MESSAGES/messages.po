@@ -6180,3 +6180,63 @@ msgstr "Účet"
 
 msgid "Preferences"
 msgstr "Předvolby"
+
+msgid "Auto-detect"
+msgstr "Rozpoznat automaticky"
+
+msgid "Back to settings"
+msgstr "Zpět do nastavení"
+
+msgid "Back to upload"
+msgstr "Zpět k nahrání"
+
+msgid "CSV Column"
+msgstr "Sloupec CSV"
+
+msgid "CSV File"
+msgstr "Soubor CSV"
+
+msgid "Column Mapping"
+msgstr "Přiřazení sloupců"
+
+msgid "Data Preview"
+msgstr "Náhled dat"
+
+msgid "Data Type"
+msgstr "Typ dat"
+
+msgid "Date Format in CSV"
+msgstr "Formát data v CSV"
+
+msgid "Import from CSV"
+msgstr "Importovat z CSV"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "Importujte tankování, výdaje, jízdy nebo nabíjení z libovolného souboru CSV."
+
+msgid "Map CSV Columns"
+msgstr "Přiřadit sloupce CSV"
+
+msgid "Map Columns"
+msgstr "Přiřadit sloupce"
+
+msgid "Map To"
+msgstr "Přiřadit k"
+
+msgid "Map every required field before importing."
+msgstr "Před importem přiřaďte všechna povinná pole."
+
+msgid "Next: Map Columns"
+msgstr "Další: přiřadit sloupce"
+
+msgid "Required fields"
+msgstr "Povinná pole"
+
+msgid "Rows"
+msgstr "Řádky"
+
+msgid "Skip this column"
+msgstr "Přeskočit tento sloupec"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "Prvních řádků souboru (%(num)s) tak, jak byly načteny."

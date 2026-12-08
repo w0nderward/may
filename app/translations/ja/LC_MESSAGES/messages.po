@@ -6014,3 +6014,63 @@ msgstr "アカウント"
 
 msgid "Preferences"
 msgstr "環境設定"
+
+msgid "Auto-detect"
+msgstr "自動検出"
+
+msgid "Back to settings"
+msgstr "設定に戻る"
+
+msgid "Back to upload"
+msgstr "アップロードに戻る"
+
+msgid "CSV Column"
+msgstr "CSVの列"
+
+msgid "CSV File"
+msgstr "CSVファイル"
+
+msgid "Column Mapping"
+msgstr "列の割り当て"
+
+msgid "Data Preview"
+msgstr "データのプレビュー"
+
+msgid "Data Type"
+msgstr "データの種類"
+
+msgid "Date Format in CSV"
+msgstr "CSVの日付形式"
+
+msgid "Import from CSV"
+msgstr "CSVからインポート"
+
+msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file."
+msgstr "任意のCSVファイルから給油記録、経費、走行記録、充電記録をインポートします。"
+
+msgid "Map CSV Columns"
+msgstr "CSVの列を割り当て"
+
+msgid "Map Columns"
+msgstr "列を割り当て"
+
+msgid "Map To"
+msgstr "割り当て先"
+
+msgid "Map every required field before importing."
+msgstr "インポートする前に、すべての必須項目を割り当ててください。"
+
+msgid "Next: Map Columns"
+msgstr "次へ：列を割り当て"
+
+msgid "Required fields"
+msgstr "必須項目"
+
+msgid "Rows"
+msgstr "行数"
+
+msgid "Skip this column"
+msgstr "この列をスキップ"
+
+msgid "The first %(num)s rows of the file, as they were read."
+msgstr "読み込んだままのファイルの先頭 %(num)s 行です。"
