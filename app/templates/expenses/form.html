@@ -179,7 +179,7 @@
     <input type="hidden" name="return_to" value="vehicle">
     {% endif %}
 
-    <div class="form-actions">
+    <div class="form-actions form-actions--bar">
         {{ button(_('Cancel'), href=url_for('expenses.index'), variant='ghost') }}
         {{ button(_('Save Changes') if expense else _('Add Expense'), type='submit', icon_name='check') }}
     </div>
