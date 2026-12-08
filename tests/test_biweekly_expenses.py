@@ -1,3 +1,4 @@
+import re
 from datetime import date, timedelta
 
 from app import db
@@ -18,7 +19,7 @@ def test_biweekly_form_save_and_generate(auth_client, sample_vehicle):
     recurring = RecurringExpense.query.filter_by(name='Biweekly loan').one()
     assert recurring.frequency == 'biweekly'
     form = auth_client.get(f'/recurring/{recurring.id}/edit')
-    assert b'value="biweekly" selected' in form.data
+    assert re.search(rb'name="frequency" value="biweekly"[^>]*checked', form.data)
     response = auth_client.post(f'/recurring/{recurring.id}/generate')
     assert response.status_code == 302
     expense = Expense.query.filter_by(vehicle_id=sample_vehicle.id).one()

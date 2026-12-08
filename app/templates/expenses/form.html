@@ -134,13 +134,12 @@
         {% if not expense and maintenance_schedules %}
         <div class="ds-field" id="schedule-field">
             <label class="ds-field__label" for="maintenance_schedule_id">{{ _('Mark Maintenance as Performed') }}</label>
-            <select name="maintenance_schedule_id" id="maintenance_schedule_id" class="ds-control">
-                <option value="">{{ _('— none —') }}</option>
+            <select name="maintenance_schedule_id" id="maintenance_schedule_id" class="ds-control" multiple size="4">
                 {% for schedule in maintenance_schedules %}
                 <option value="{{ schedule.id }}" data-vehicle-id="{{ schedule.vehicle_id }}">{{ schedule.name }}</option>
                 {% endfor %}
             </select>
-            <p class="form-hint">{{ _('Optional — records the schedule as performed on the expense date') }}</p>
+            <p class="form-hint">{{ _('Optional — records each selected schedule as performed on the expense date') }}</p>
         </div>
         {% endif %}
     </section>
@@ -267,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const match = opt.dataset.vehicleId === vehicleId();
                 opt.hidden = !match;
                 if (match) visible++;
-                if (!match && opt.selected) scheduleSelect.value = '';
+                if (!match && opt.selected) opt.selected = false;
             });
             scheduleField.hidden = !visible;
         }

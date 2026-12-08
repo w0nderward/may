@@ -50,7 +50,7 @@
     delete_form names a separate <form> (outside this one) that a Delete
     button on the left submits after delete_confirm is accepted. -#}
 {%- macro form_actions(cancel_href, submit_label, delete_form=None, delete_confirm=None) -%}
-<div class="form-actions">
+<div class="form-actions form-actions--bar">
     {% if delete_form %}
     <div class="form-actions__start">
         {{ button(_('Delete'), type='submit', variant='danger', icon_name='trash',

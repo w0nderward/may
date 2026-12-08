@@ -1053,7 +1053,7 @@ class TestTiresExpenseCategory:
     def test_category_is_offered_and_saved(self, auth_client, sample_vehicle):
         from app.models import Expense
         body = auth_client.get('/expenses/new').get_data(as_text=True)
-        assert '<option value="tires"' in body
+        assert 'name="category" value="tires"' in body
         auth_client.post('/expenses/new', data={'vehicle_id': str(sample_vehicle.id), 'date': '2026-11-01',
                                                 'category': 'tires', 'description': 'Winter changeover',
                                                 'cost': '40'})
