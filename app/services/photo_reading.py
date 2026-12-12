@@ -212,6 +212,233 @@ def row_numbers(data):
     return rows
 
 
+# -- finding the display in a wider photo ------------------------------------------
+#
+# A photo taken at the pump or in the car shows much more than the display: the
+# pump's body, grade buttons, stickers, the steering wheel. Thresholding the whole
+# photo at one level then loses the digits, and splitting it into full-width
+# bands mixes them with everything beside them. So first look for lines of large,
+# similar-sized characters anywhere in the photo, each judged against its own
+# surroundings, and read each line on its own.
+
+FIND_SIZE = 720           # longest side of the copy the search runs on
+MAX_LINES = 10            # candidate lines read with OCR, largest first
+
+
+def _local_ink(gray, dark=True, offset=14):
+    """Black-on-white map of what is darker (``dark``) or lighter than its
+    neighbourhood, so a dim display and a bright sticker don't need one level."""
+    from PIL import ImageChops, ImageFilter
+    radius = max(4, max(gray.size) // 18)
+    local = gray.filter(ImageFilter.BoxBlur(radius))
+    diff = ImageChops.subtract(local, gray) if dark else ImageChops.subtract(gray, local)
+    return diff.point(lambda p: 0 if p > offset else 255)
+
+
+def _components(bw):
+    """Bounding boxes and ink counts of the connected dark areas of ``bw``."""
+    w, h = bw.size
+    ink = bytearray(1 if p < 128 else 0 for p in bw.tobytes())
+    seen = bytearray(w * h)
+    boxes = []
+    for start in range(w * h):
+        if not ink[start] or seen[start]:
+            continue
+        seen[start] = 1
+        stack = [start]
+        x0 = x1 = start % w
+        y0 = y1 = start // w
+        count = 0
+        while stack:
+            i = stack.pop()
+            count += 1
+            x, y = i % w, i // w
+            if x < x0:
+                x0 = x
+            elif x > x1:
+                x1 = x
+            if y < y0:
+                y0 = y
+            elif y > y1:
+                y1 = y
+            for j in ((i - 1) if x > 0 else -1, (i + 1) if x < w - 1 else -1,
+                      i - w, i + w):
+                if 0 <= j < w * h and ink[j] and not seen[j]:
+                    seen[j] = 1
+                    stack.append(j)
+        boxes.append((x0, y0, x1 + 1, y1 + 1, count))
+    return boxes
+
+
+def _char_boxes(bw, plain=None):
+    """Components of ``bw`` shaped like a large character, or a few run
+    together. How solid each one is comes from ``plain``, the map before its
+    gaps were closed, so a small 8 doesn't pass for a solid block."""
+    w, h = bw.size
+    plain = plain or bw
+    out = []
+    for x0, y0, x1, y1, count in _components(bw):
+        bw_, bh = x1 - x0, y1 - y0
+        if plain is not bw and 0.025 * h <= bh:
+            count = sum(plain.crop((x0, y0, x1, y1)).histogram()[:128])
+        if not (0.025 * h <= bh <= 0.45 * h) or bw_ < 2:
+            continue
+        if bh / bw_ > 15:                       # a thin line, not a character
+            continue
+        if bw_ > 12 * bh:                       # an edge or a long bar
+            continue
+        fill = count / (bw_ * bh)
+        if fill < 0.08:                         # outlines
+            continue
+        if fill > 0.9 and bh < 3 * bw_:         # solid blocks (a seven-segment 1 is a solid bar)
+            continue
+        out.append((x0, y0, x1, y1))
+    return out
+
+
+def _group_lines(boxes):
+    """Join character boxes of similar height that sit side by side into lines."""
+    parent = list(range(len(boxes)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    order = sorted(range(len(boxes)), key=lambda i: boxes[i][0])
+    for a_pos, a in enumerate(order):
+        ax0, ay0, ax1, ay1 = boxes[a]
+        ah = ay1 - ay0
+        for b in order[a_pos + 1:]:
+            bx0, by0, bx1, by1 = boxes[b]
+            bh = by1 - by0
+            tall = max(ah, bh)
+            if bx0 - ax1 > 1.2 * tall:
+                continue
+            if not 0.6 <= ah / bh <= 1.65:
+                continue
+            if abs((ay0 + ay1) - (by0 + by1)) / 2 > 0.35 * tall:
+                continue
+            parent[find(a)] = find(b)
+    groups = {}
+    for i in range(len(boxes)):
+        groups.setdefault(find(i), []).append(boxes[i])
+    lines = []
+    for members in groups.values():
+        x0 = min(b[0] for b in members)
+        y0 = min(b[1] for b in members)
+        x1 = max(b[2] for b in members)
+        y1 = max(b[3] for b in members)
+        height = sorted(b[3] - b[1] for b in members)[len(members) // 2]
+        # Three digits or more: wide enough for them, as separate characters
+        # or run together.
+        if x1 - x0 >= 1.3 * height:
+            lines.append((x0, y0, x1, y1, height, len(members)))
+    return lines
+
+
+def _area(box):
+    return (box[2] - box[0]) * (box[3] - box[1])
+
+
+def _overlap(a, b):
+    """How much of the smaller box lies inside the other, 0 to 1."""
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    smaller = min(_area(a), _area(b))
+    return ix * iy / smaller if smaller else 0
+
+
+def _join_vertical(bw, reach):
+    """Grow ink up and down by ``reach`` pixels, closing the gap between the
+    upper and lower segments of a seven-segment digit without joining rows."""
+    from PIL import Image, ImageChops
+    w, h = bw.size
+    out = bw
+    for k in range(1, reach + 1):
+        up = Image.new('L', (w, h), 255)
+        up.paste(bw.crop((0, k, w, h)), (0, 0))
+        down = Image.new('L', (w, h), 255)
+        down.paste(bw.crop((0, 0, w, h - k)), (0, k))
+        out = ImageChops.darker(out, ImageChops.darker(up, down))
+    return out
+
+
+def display_lines(gray):
+    """Boxes (in ``gray``'s pixels) around lines of large characters, top to
+    bottom, whether the digits are dark on a light screen or lit on a dark one."""
+    from PIL import ImageFilter
+    small = gray.copy()
+    small.thumbnail((FIND_SIZE, FIND_SIZE))
+    scale = gray.width / small.width
+    found = []
+    for dark in (True, False):
+        bw = _local_ink(small, dark=dark)
+        bw = bw.filter(ImageFilter.MedianFilter(3))       # speckle
+        bw = bw.filter(ImageFilter.MinFilter(3))          # join seven-segment gaps
+        joined = _join_vertical(bw, 3)                    # a 1 is two segments one above the other
+        found += _group_lines(_char_boxes(joined, plain=bw))
+    # A frame around the display, or a dial with the odometer inside it, can
+    # pass for one or two big characters. One that holds a line of much smaller
+    # characters is a container, not text: drop it so the line inside is read.
+    # (A real row of digits is three or more characters; the holes inside its
+    # 8s and 9s can make a smaller line inside it, which must not count.)
+    found = [line for line in found
+             if line[5] > 2 or not any(other[4] < 0.75 * line[4] and _overlap(line, other) > 0.8
+                                       and _area(other) < _area(line) for other in found)]
+    # Lines of several characters before single blobs, then largest first.
+    found.sort(key=lambda line: (line[5] > 1, line[4]), reverse=True)
+    kept = []
+    for line in found:
+        if all(_overlap(line, other) < 0.5 for other in kept):
+            kept.append(line)
+        if len(kept) == MAX_LINES:
+            break
+    kept.sort(key=lambda line: line[1])
+    return [tuple(int(v * scale) for v in line[:5]) for line in kept]
+
+
+def _line_crop(gray, line, target_height=64):
+    """One line, black on white, scaled to a size Tesseract reads well."""
+    from PIL import ImageOps
+    x0, y0, x1, y1, height = line
+    pad_x, pad_y = int(height * 0.35), int(height * 0.25)
+    crop = gray.crop((max(0, x0 - pad_x), max(0, y0 - pad_y),
+                      min(gray.width, x1 + pad_x), min(gray.height, y1 + pad_y)))
+    scale = target_height / max(1, height)
+    crop = crop.resize((max(1, int(crop.width * scale)), max(1, int(crop.height * scale))))
+    crop = _threshold(ImageOps.autocontrast(crop, cutoff=2))
+    return ImageOps.expand(crop, border=20, fill=255)
+
+
+def display_readings(data):
+    """For each line of large characters found anywhere in the photo, the raw
+    OCR texts read from it. Lines are top to bottom."""
+    from PIL import ImageFilter
+    gray = _resize(_load(data))
+    readings = []
+    for line in display_lines(gray):
+        crop = _line_crop(gray, line)
+        texts = []
+        for prepared in (crop, crop.filter(ImageFilter.MinFilter(3))):
+            png = _png(prepared)
+            # The colon lets a clock be recognised and skipped on the dashboard.
+            texts.append(_tesseract(png, 'eng', 7, whitelist='0123456789.,:'))
+            if ssd_available():
+                texts.append(_tesseract(png, SSD_LANG, 7, whitelist='0123456789.', ssd=True))
+        texts = [t for t in texts if t and t.strip()]
+        if texts:
+            readings.append(texts)
+    return readings
+
+
+def _row_tokens(texts):
+    """Every number read from one line, repeats kept: how many passes agree on
+    a reading helps choose between readings that each add up."""
+    return [token for text in texts for token in _numbers(text.replace(' ', ''))]
+
+
 # -- the pump ----------------------------------------------------------------------
 
 def _numbers(text):
@@ -271,14 +498,17 @@ def _digits(value, decimals):
 
 def _near_miss(value, decimals, tokens):
     """Does a row show ``value`` with at most one digit misread? Allows the
-    last digit to be off by a little, since pumps round."""
+    last digit to be off by a little, since pumps round. Returns the value the
+    row most likely shows (worked out from it, not rounded from ``value``), or
+    False."""
     step = 10 ** -decimals
-    wanted = {_digits(value + k * step, decimals) for k in (-2, -1, 0, 1, 2)}
-    for token in tokens:
-        got = re.sub(r'\D', '', token)
-        for w in wanted:
+    for k in (0, -1, 1, -2, 2):                 # nearest to the worked-out value first
+        candidate = round(value + k * step, decimals)
+        w = _digits(candidate, decimals)
+        for token in tokens:
+            got = re.sub(r'\D', '', token)
             if len(got) == len(w) and sum(a != b for a, b in zip(got, w)) <= 1:
-                return True
+                return candidate
     return False
 
 
@@ -305,6 +535,16 @@ def _role_readings(tokens, role):
         if rng[0] <= value <= rng[1]:
             out.add(round(value, decimals))
     return out
+
+
+def _doubt(tokens, role, value):
+    """0 when every pass read ``value`` on this row, up to 0.02 when few did.
+    Small enough to only choose between clean matches."""
+    readings = [_role_readings([token], role) for token in tokens]
+    readings = [r for r in readings if r]          # fragments don't count either way
+    if not readings:
+        return 0.02
+    return 0.02 * (1 - sum(value in r for r in readings) / len(readings))
 
 
 # Typical US pump layout: sale on top, then gallons, then price.
@@ -340,18 +580,23 @@ def pump_from_rows(rows, expected_price=None):
                 product = v * p
                 for t in ts:
                     if abs(product - t) <= 0.015:
-                        consider(v, p, t, abs(product - t) / t, order)
-                if TOTAL_RANGE[0] <= product <= TOTAL_RANGE[1] and _near_miss(product, 2, rows[it]):
-                    consider(v, p, round(product, 2), 0.4, order)
+                        doubt = (_doubt(rows[iv], 'volume', v) + _doubt(rows[ip], 'price', p)
+                                 + _doubt(rows[it], 'total', t))
+                        consider(v, p, t, abs(product - t) / t + doubt, order)
+                shown = TOTAL_RANGE[0] <= product <= TOTAL_RANGE[1] and _near_miss(product, 2, rows[it])
+                if shown:
+                    consider(v, p, shown, 0.4, order)
             for t in ts:
                 price = t / v
-                if PRICE_RANGE[0] <= price <= PRICE_RANGE[1] and _near_miss(price, 3, rows[ip]):
-                    consider(v, round(price, 3), t, 0.4, order)
+                shown = PRICE_RANGE[0] <= price <= PRICE_RANGE[1] and _near_miss(price, 3, rows[ip])
+                if shown:
+                    consider(v, shown, t, 0.4, order)
         for p in ps:
             for t in ts:
                 volume = t / p
-                if VOLUME_RANGE[0] <= volume <= VOLUME_RANGE[1] and _near_miss(volume, 3, rows[iv]):
-                    consider(round(volume, 3), p, t, 0.4, order)
+                shown = VOLUME_RANGE[0] <= volume <= VOLUME_RANGE[1] and _near_miss(volume, 3, rows[iv])
+                if shown:
+                    consider(shown, p, t, 0.4, order)
     if best:
         v, p, t = best
         return {'volume': v, 'price_per_unit': p, 'total_cost': t, 'consistent': best_score < 0.35}
@@ -371,12 +616,26 @@ def pump_from_rows(rows, expected_price=None):
 
 
 def read_pump(data, expected_price=None):
-    """Row by row first; whole-photo reading as a fallback."""
+    """The display's lines found anywhere in the photo first, then full-width
+    rows, then the whole photo. The first answer whose figures agree wins;
+    otherwise the first answer found, flagged as a guess."""
     if not tesseract_available():
         raise ReceiptScanError('Photo reading is not installed on this server.')
-    found = pump_from_rows(row_numbers(data), expected_price=expected_price)
-    if not found:
-        found = pump_from_texts(read_texts(data), expected_price=expected_price)
+    guess = {}
+    for rows in (lambda: [_row_tokens(texts) for texts in display_readings(data)],
+                 lambda: row_numbers(data)):
+        found = pump_from_rows([row for row in rows() if row], expected_price=expected_price)
+        if found.get('consistent'):
+            return _complete_pump(found)
+        guess = guess or found
+    if guess:
+        # Reading the whole photo again is slow and rarely beats a row answer.
+        return _complete_pump(guess)
+    return _complete_pump(pump_from_texts(read_texts(data), expected_price=expected_price))
+
+
+def _complete_pump(found):
+    """Work out the third figure when only two were read."""
     if not found:
         return {}
     v, p, t = found.get('volume'), found.get('price_per_unit'), found.get('total_cost')
@@ -439,4 +698,12 @@ def odometer_from_texts(texts, last_odometer=None):
 
 
 def read_odometer(data, last_odometer=None):
-    return odometer_from_texts(read_texts(data), last_odometer=last_odometer)
+    """Lines of large digits found anywhere in the photo first; the whole photo
+    (which also finds the ODO label and the unit) only when they don't settle it."""
+    if not tesseract_available():
+        raise ReceiptScanError('Photo reading is not installed on this server.')
+    texts = [text for line in display_readings(data) for text in line]
+    found = odometer_from_texts(texts, last_odometer=last_odometer)
+    if found:
+        return found
+    return odometer_from_texts(texts + read_texts(data), last_odometer=last_odometer)
